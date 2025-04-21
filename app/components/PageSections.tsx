@@ -1,8 +1,8 @@
-// components/PageSections.tsx
-
 import {Banner} from './Banner';
 import {Blockquote} from './Blockquote';
 import {TwoBlockContent} from './TwoBlockContent';
+import {GridSimple} from './GridSimple';
+import {HeroImage} from './HeroImage';
 
 export function PageSections({sections}: {sections: any[]}) {
   return (
@@ -24,7 +24,21 @@ export function PageSections({sections}: {sections: any[]}) {
             )
               return null;
 
-            const bannerMedia =
+            const bannerMedia:
+              | {
+                  __typename: 'MediaImage';
+                  image: {
+                    url: string;
+                    altText: string;
+                    width: number;
+                    height: number;
+                  };
+                }
+              | {
+                  __typename: 'Video';
+                  sources: {mimeType: string; url: string}[];
+                }
+              | null =
               fieldMap.media.__typename === 'MediaImage'
                 ? {
                     __typename: 'MediaImage',
@@ -40,7 +54,7 @@ export function PageSections({sections}: {sections: any[]}) {
             return (
               <Banner
                 key={idx}
-                media={bannerMedia}
+                media={bannerMedia!}
                 title={fieldMap.title}
                 text={fieldMap.text}
               />
@@ -54,6 +68,27 @@ export function PageSections({sections}: {sections: any[]}) {
                 block2={fieldMap.block_2}
               />
             );
+          case 'grid_simple':
+            const items = (
+              section.fields.find((f: any) => f.key === 'items')?.references
+                ?.nodes || []
+            ).map((item: any) => {
+              const itemFields = Object.fromEntries(
+                item.fields.map((f: any) => {
+                  const isMedia = f.type === 'file_reference' && f.reference;
+                  return [f.key, isMedia ? f.reference : f.value];
+                }),
+              );
+              return {
+                title: itemFields.title,
+                image: itemFields.image?.image,
+                url: itemFields.url,
+              };
+            });
+            return <GridSimple key={idx} items={items} />;
+          case 'hero_image':
+            if (!fieldMap.image) return null;
+            return <HeroImage key={idx} image={fieldMap.image.image} />;
           default:
             return null;
         }
