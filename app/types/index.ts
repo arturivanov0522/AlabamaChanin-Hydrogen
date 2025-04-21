@@ -57,3 +57,14 @@ export interface TwoBlockContentProps {
   block1: RichText;
   block2: RichText;
 }
+
+export interface GridSimpleItem {
+  title: string;
+  image: {
+    url: string;
+    altText?: string;
+    width?: number;
+    height?: number;
+  };
+  url: string;
+}
