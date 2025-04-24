@@ -25,7 +25,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main ${withDiscount ? 'with-discount' : ''}`;
+  const className = `cart-main ${withDiscount ? 'with-discount' : ''}fixed top-0 right-0 h-full bg-white z-[1] translate-x-full transition-transform duration-200 ease-in max-w-[500px]`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
 
   return (
@@ -61,7 +61,7 @@ function CartEmpty({
       </p>
       <br />
       <Link to="/collections" onClick={close} prefetch="viewport">
-        Continue shopping →
+        Continue shopping ?
       </Link>
     </div>
   );

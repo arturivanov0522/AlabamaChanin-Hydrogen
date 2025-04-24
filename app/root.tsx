@@ -8,7 +8,7 @@ import {
 } from '@remix-run/react';
 import favicon from '~/assets/favicon.svg';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
-
+import './styles/tailwind.css';
 export type RootLoader = typeof loader;
 
 /**

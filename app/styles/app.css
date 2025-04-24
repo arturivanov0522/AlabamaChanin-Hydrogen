@@ -162,6 +162,7 @@ button.reset:hover:not(:has(> *)) {
   background: #fff;
   display: flex;
   height: var(--header-height);
+  height: auto;
   padding: 0 1rem;
   position: sticky;
   top: 0;
@@ -507,4 +508,22 @@ button.reset:hover:not(:has(> *)) {
 
 .account-logout {
   display: inline-block;
+}
+
+@media screen and (min-width: 768px) {
+  .header-menu-item__dropdown {
+    background: #fffffff2;
+    width: 400px;
+    padding: 2rem 34px 8px;
+    height: calc(100vh - 143px);
+    opacity: 0;
+    visibility: hidden;
+    transition: all .4s cubic-bezier(.77,0,.175,1);
+    top: 53px;
+  }
+
+  .header-menu-item__dropdown.active {
+    opacity: 1;
+    visibility: visible;
+  }
 }
