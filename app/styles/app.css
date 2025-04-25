@@ -1,3 +1,5 @@
+
+
 :root {
   --aside-width: 400px;
   --cart-aside-summary-height-with-discount: 300px;
@@ -6,6 +8,62 @@
   --header-height: 64px;
   --color-dark: #000;
   --color-light: #fff;
+  --font-light:       'Avenir-Light',sans-serif;
+  --font-medium:      'Avenir-Medium',sans-serif;
+  --font-roman:       'Avenir-Roman',sans-serif;
+  --font-book:        'Avenir-Book',sans-serif;
+}
+
+@font-face {
+  font-family: 'Avenir-Medium';
+  src: url(/fonts/33DF31_0_0.eot);
+  src: url(/fonts/33DF31_0_0.eot?#iefix) format("embedded-opentype"),url(/fonts/33DF31_0_0.woff2) format("woff2"),url(/fonts/33DF31_0_0.woff) format("woff"),url(/fonts/33DF31_0_0.ttf) format("truetype")
+}
+
+@font-face {
+  font-family: 'Avenir-Roman';
+  src: url(/fonts/33DF31_1_0.eot);
+  src: url(/fonts/33DF31_1_0.eot?#iefix) format("embedded-opentype"),url(/fonts/33DF31_1_0.woff2) format("woff2"),url(/fonts/33DF31_1_0.woff) format("woff"),url(/fonts/33DF31_1_0.ttf) format("truetype")
+}
+
+@font-face {
+  font-family: 'Avenir-Light';
+  src: url(/fonts/33DF31_2_0.eot);
+  src: url(/fonts/33DF31_2_0.eot?#iefix) format("embedded-opentype"),url(/fonts/33DF31_2_0.woff2) format("woff2"),url(/fonts/33DF31_2_0.woff) format("woff"),url(/fonts/33DF31_2_0.ttf) format("truetype")
+}
+
+@font-face {
+  font-family: 'Avenir-Book';
+  src: url(/fonts/33DF31_3_0.eot);
+  src: url(/fonts/33DF31_3_0.eot?#iefix) format("embedded-opentype"),url(/fonts/33DF31_3_0.woff2) format("woff2"),url(/fonts/33DF31_3_0.woff) format("woff"),url(/fonts/33DF31_3_0.ttf) format("truetype")
+}
+
+body * {
+  font-family: var(--font-light);
+}
+
+.font-display {
+  font-family: var(--font-light);
+}
+
+.font-body {
+  font-family: var(--font-light);
+}
+
+.font-primary {
+  font-family: var(--font-light);
+}
+
+.font-secondary {
+  font-family: var(--font-medium);
+}
+
+.font-book {
+  font-family: var(--font-book);
+}
+
+.font-roman {
+  font-family: var(--font-roman);
 }
 
 img {
@@ -30,7 +88,7 @@ img {
 aside {
   background: var(--color-light);
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
-  height: 100vh;
+  height: 100%;
   max-width: var(--aside-width);
   min-width: var(--aside-width);
   position: fixed;
@@ -178,7 +236,11 @@ button.reset:hover:not(:has(> *)) {
 .header-menu-mobile {
   display: flex;
   flex-direction: column;
-  grid-gap: 1rem;
+  grid-gap: 4px;
+
+  @media screen and (min-width: 48em) {
+    grid-gap: 1rem;
+  }
 }
 
 .header-menu-desktop {
@@ -193,12 +255,13 @@ button.reset:hover:not(:has(> *)) {
 
 .header-menu-item {
   cursor: pointer;
+  font-weight: 400 !important;
+  text-transform: uppercase;
 }
 
 .header-ctas {
   align-items: center;
   display: flex;
-  grid-gap: 1rem;
   margin-left: auto;
 }
 
@@ -510,20 +573,78 @@ button.reset:hover:not(:has(> *)) {
   display: inline-block;
 }
 
+.header-menu-item__dropdown-link {
+  text-transform: uppercase;
+  padding: 8px 0 2.5px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.header-menu-item__dropdown-link.http {
+  font-weight: 600;
+}
+
+.header-menu-item__dropdown-link:last-of-type {
+  padding-bottom: 0;
+}
+
+.header-menu-item__dropdown {
+  cursor: pointer;
+}
+
 @media screen and (min-width: 768px) {
   .header-menu-item__dropdown {
     background: #fffffff2;
     width: 400px;
-    padding: 2rem 34px 8px;
+    padding: 20px 34px 8px;
     height: calc(100vh - 143px);
     opacity: 0;
     visibility: hidden;
     transition: all .4s cubic-bezier(.77,0,.175,1);
-    top: 53px;
+    top: 45px;
   }
 
   .header-menu-item__dropdown.active {
     opacity: 1;
     visibility: visible;
+  }
+}
+
+.header-menu-mobile-toggle {
+  background: url(/assets/hamburger@2x.png) no-repeat 0;
+  width: 14px;
+  background-size: 14px auto;
+  height: 14px;
+  margin: 19px 0;
+}
+
+@media (max-width: 767px) {
+  .header-menu-mobile-toggle  {
+    position: absolute;
+    left: 0;
+  }
+
+  .header .header-ctas {
+    position: absolute;
+    right: 0;
+  }
+
+  .header-menu-item__dropdown {
+    display: none;
+    opacity: 1;
+    visibility: visible;
+  }
+
+  .header-menu-item__dropdown.active {
+    display: flex;
+    margin-bottom: 10px;
+  }
+
+  .header-menu-item__dropdown {
+    padding-left: 20px;
+  }
+
+  .header-menu-item__dropdown-link {
+    padding-left: 20px;
   }
 }
