@@ -1,4 +1,4 @@
-import {Suspense} from 'react';
+import {Suspense, useState} from 'react';
 import {Await, NavLink, useAsyncValue} from '@remix-run/react';
 import {
   type CartViewPayload,
@@ -25,17 +25,19 @@ export function Header({
 }: HeaderProps) {
   const {shop, menu} = header;
   return (
-    <header className="header">
+    <header className="header overflow-visible">
       <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
         <strong>{shop.name}</strong>
       </NavLink>
-      <HeaderMenu
-        menu={menu}
-        viewport="desktop"
-        primaryDomainUrl={header.shop.primaryDomain.url}
-        publicStoreDomain={publicStoreDomain}
-      />
       <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+      <div>
+        <HeaderMenu
+          menu={menu}
+          viewport="desktop"
+          primaryDomainUrl={header.shop.primaryDomain.url}
+          publicStoreDomain={publicStoreDomain}
+        />
+      </div>
     </header>
   );
 }
@@ -53,9 +55,10 @@ export function HeaderMenu({
 }) {
   const className = `header-menu-${viewport}`;
   const {close} = useAside();
+  const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
-    <nav className={className} role="navigation">
+    <nav className={`${className} overflow-visible`} role="navigation">
       {viewport === 'mobile' && (
         <NavLink
           end
@@ -69,26 +72,67 @@ export function HeaderMenu({
       )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
-
-        // if the url is internal, we strip the domain
         const url =
           item.url.includes('myshopify.com') ||
           item.url.includes(publicStoreDomain) ||
           item.url.includes(primaryDomainUrl)
             ? new URL(item.url).pathname
             : item.url;
+        const hasSubmenu = item.items && item.items.length > 0;
         return (
-          <NavLink
-            className="header-menu-item"
-            end
+          <div
             key={item.id}
-            onClick={close}
-            prefetch="intent"
-            style={activeLinkStyle}
-            to={url}
+            className="header-menu-item-wrapper relative"
+            onMouseEnter={() => setHoveredId(item.id)}
+            onMouseLeave={() => setHoveredId(null)}
           >
-            {item.title}
-          </NavLink>
+            <NavLink
+              className="header-menu-item"
+              end
+              onClick={close}
+              prefetch="intent"
+              style={activeLinkStyle}
+              to={url}
+            >
+              {item.title}
+            </NavLink>
+            {hasSubmenu && hoveredId === item.id && (
+              <div className="header-submenu absolute top-full left-0 bg-white text-black z-50 p-2 shadow flex flex-col min-w-[350px]">
+                {item.items.map((subItem) => {
+                  const isSpacer = subItem.title.startsWith('(SPACER) ');
+                  const title = isSpacer
+                    ? subItem.title.replace('(SPACER) ', '')
+                    : subItem.title;
+                  const subUrl =
+                    subItem.url.includes('myshopify.com') ||
+                    subItem.url.includes(publicStoreDomain) ||
+                    subItem.url.includes(primaryDomainUrl)
+                      ? new URL(subItem.url).pathname
+                      : subItem.url;
+                  return isSpacer ? (
+                    <div
+                      key={subItem.id}
+                      className="header-submenu-heading mt-4 font-semibold"
+                    >
+                      {title}
+                    </div>
+                  ) : (
+                    <NavLink
+                      key={subItem.id}
+                      className="header-submenu-item py-1"
+                      end
+                      onClick={close}
+                      prefetch="intent"
+                      style={activeLinkStyle}
+                      to={subUrl}
+                    >
+                      {title}
+                    </NavLink>
+                  );
+                })}
+              </div>
+            )}
+          </div>
         );
       })}
     </nav>
