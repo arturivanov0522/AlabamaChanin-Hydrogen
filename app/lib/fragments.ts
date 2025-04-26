@@ -213,10 +213,25 @@ export const HEADER_QUERY = `#graphql
       ...Shop
     }
     menu(handle: $headerMenuHandle) {
-      ...Menu
+      id
+      items {
+        id
+        resourceId
+        tags
+        title
+        type
+        url
+        items {
+          id
+          resourceId
+          tags
+          title
+          type
+          url
+        }
+      }
     }
   }
-  ${MENU_FRAGMENT}
 ` as const;
 
 export const FOOTER_QUERY = `#graphql
