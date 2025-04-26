@@ -30,9 +30,17 @@ export function PaginatedResourceSection<NodesType>({
             ) : (
               resourcesMarkup
             )}
-            <NextLink>
-              {isLoading ? 'Loading...' : <span>Load more ↓</span>}
-            </NextLink>
+            <div className="text-center py-4">
+              <NextLink>
+                {isLoading ? (
+                  'Loading...'
+                ) : (
+                  <span className="inline-block mx-auto py-2 px-32 hover:font-secondary bg-secondary">
+                    Load more
+                  </span>
+                )}
+              </NextLink>
+            </div>
           </div>
         );
       }}
