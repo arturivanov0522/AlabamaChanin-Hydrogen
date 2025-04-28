@@ -98,7 +98,7 @@ export const IconStar: React.FC = () => {
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-5 h-5"
+      className="w-6 h-6"
       role="presentation"
     >
       <path
@@ -117,7 +117,7 @@ export const IconUser: React.FC = () => {
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-5 h-5"
+      className="w-6 h-6"
       role="presentation"
     >
       <path
@@ -136,7 +136,7 @@ export const IconBag: React.FC = () => {
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-5 h-5"
+      className="w-6 h-6"
       role="presentation"
     >
       <path
@@ -155,7 +155,7 @@ export const IconCart: React.FC = () => {
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-5 h-5"
+      className="w-6 h-6"
       role="presentation"
     >
       <path
@@ -174,7 +174,7 @@ export const IconSearch: React.FC = () => {
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-5 h-5"
+      className="w-6 h-6"
       role="presentation"
     >
       <path
