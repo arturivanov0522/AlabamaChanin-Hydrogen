@@ -25,6 +25,9 @@ query DynamicPageSections(
   $language: LanguageCode
 ) @inContext(country: $country, language: $language) {
   metaobject(handle: { type: $metaobjectType, handle: $handle }) {
+    id
+    handle
+    type
     fields {
       key
       type

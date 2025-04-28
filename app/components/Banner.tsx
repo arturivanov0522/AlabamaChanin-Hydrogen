@@ -2,6 +2,7 @@ import React from 'react';
 import classNames from 'classnames';
 import styles from '~/styles/banner.module.css';
 import {RichText, Image} from '@shopify/hydrogen';
+import {IconArrow} from '~/assets/icons';
 
 function findFirstLink(node: any): string | null {
   if (Array.isArray(node)) {
@@ -40,13 +41,17 @@ export interface BannerProps {
   /** Rich text content as JSON string from Shopify */
   text?: string;
   /** Optional flag to invert colors */
-  invertColor?: boolean;
+  invertColor?: boolean | string;
 }
 
 /**
  * Renders a banner with optional media, title, and rich text content.
  */
-export function Banner({media, title, text, invertColor}: BannerProps) {
+export function Banner(props: BannerProps) {
+  console.log(`props >>> `, props);
+  const {media, title, text, invertColor} = props;
+  const isInverted = invertColor === true || invertColor === 'true';
+
   let href: string | undefined;
   if (text) {
     try {
@@ -89,8 +94,8 @@ export function Banner({media, title, text, invertColor}: BannerProps) {
           `p-5`,
           `pb-5`,
           `w-full`,
-          invertColor ? 'text-black' : 'text-white',
           styles.bannerContent,
+          isInverted ? 'text-black' : 'text-white',
           // {[styles.middleBannerContent]: props.hasMiddleText},
         )}
       >
@@ -100,7 +105,12 @@ export function Banner({media, title, text, invertColor}: BannerProps) {
             components={{
               root({node}) {
                 return (
-                  <div className={styles.bannerContentRoot}>
+                  <div
+                    className={classNames(
+                      styles.bannerContentRoot,
+                      isInverted ? 'text-black' : 'text-white',
+                    )}
+                  >
                     {node.children}
                   </div>
                 );
@@ -120,13 +130,18 @@ export function Banner({media, title, text, invertColor}: BannerProps) {
                 return (
                   <a
                     href={node.url}
-                    className="uppercase sm:text-10px md:text-xxs font-secondary tracking-xwide"
+                    className={classNames(
+                      'uppercase sm:text-10px md:text-xxs font-secondary tracking-xwide',
+                      isInverted ? 'text-black' : 'text-white',
+                    )}
                   >
                     {node.children}
-                    <img
-                      src="https://alabamachanin.com/assets/cta-arrow-white.png"
-                      className="inline sm:ml-3 light"
-                      alt=""
+                    <IconArrow
+                      width={12}
+                      height={12}
+                      invert={isInverted}
+                      className="inline sm:ml-3"
+                      aria-hidden="true"
                     />
                   </a>
                 );

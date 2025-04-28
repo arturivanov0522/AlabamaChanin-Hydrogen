@@ -72,7 +72,7 @@ export const Wheel: React.FC<{
   return (
     <svg
       className={classNames(`fill-current`, `mx-auto`, styles.wheel)}
-      // stroke={invert ? '#ffffff' : '#231f20'}
+      stroke={invert ? '#ffffff' : '#231f20'}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 207.65 223.59"
       role="presentation"
@@ -90,6 +90,25 @@ export const Wheel: React.FC<{
     </svg>
   );
 };
+
+/**
+ * CTA arrow icon converted to SVG.
+ */
+export function IconArrow({
+  invert = false,
+  ...props
+}: {invert?: boolean} & React.SVGProps<SVGSVGElement>) {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      viewBox="0 0 24 24"
+      fill={invert ? 'black' : 'white'}
+      {...props}
+    >
+      <path d="M9.29 6.71a1 1 0 011.42-1.42l5 5a1 1 0 010 1.42l-5 5a1 1 0 11-1.42-1.42L13.59 12 9.29 6.71z" />
+    </svg>
+  );
+}
 
 export const IconStar: React.FC = () => {
   return (
