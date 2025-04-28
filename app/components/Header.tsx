@@ -281,7 +281,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <IconCart />
+      <IconBag />
       {/* {count === null ? <span>&nbsp;</span> : count} */}
     </a>
   );
