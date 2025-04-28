@@ -79,14 +79,10 @@ export function Header({
     >
       {useBanner && bannerText && (
         <div
-          className={classNames(
-            styles.siteBanner,
-            `sm:text-11px lg+1:text-11px xl:text-xxs uppercase`,
-            {
-              [styles.invert]: headerConfig.invert,
-              [styles.nav_open]: isOpen,
-            },
-          )}
+          className={classNames(styles.siteBanner, {
+            [styles.invert]: headerConfig.invert,
+            [styles.nav_open]: isOpen,
+          })}
         >
           <div
             className={classNames(
@@ -142,26 +138,14 @@ export function HeaderMenu({
         `sm:justify-center`,
         `sm:items-center`,
         `sm:gap-4`,
-        `sm:text-11px`,
-        `lg+1:text-11px`,
-        `xl:text-xxs`,
+        `text-11px`,
+        `tracking-[1.5px]`,
         `uppercase`,
-        `m-3`,
         viewport === 'desktop' && `hidden`,
+        viewport === 'mobile' && `py-0 px-8`,
       )}
       role="navigation"
     >
-      {viewport === 'mobile' && (
-        <NavLink
-          end
-          onClick={close}
-          prefetch="intent"
-          style={activeLinkStyle}
-          to="/"
-        >
-          Home
-        </NavLink>
-      )}
       {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
         if (!item.url) return null;
         const url =
@@ -179,7 +163,10 @@ export function HeaderMenu({
             onMouseLeave={() => setHoveredId(null)}
           >
             <NavLink
-              className="header-menu-item"
+              className={classNames(
+                'header-menu-item',
+                'relative inline-block p-[13px] align-middle',
+              )}
               end
               onClick={close}
               prefetch="intent"
@@ -189,7 +176,7 @@ export function HeaderMenu({
               {item.title}
             </NavLink>
             {hasSubmenu && hoveredId === item.id && (
-              <div className="header-submenu absolute top-full left-0 bg-white text-black z-50 p-2 shadow flex flex-col min-w-[350px]">
+              <div className="header-submenu absolute top-full left-0 bg-white p-16 pt-8 z-50 flex flex-col min-w-[350px]">
                 {item.items.map((subItem) => {
                   const isSpacer = subItem.title.startsWith('(SPACER) ');
                   const title = isSpacer
@@ -204,14 +191,14 @@ export function HeaderMenu({
                   return isSpacer ? (
                     <div
                       key={subItem.id}
-                      className="header-submenu-heading mt-4 font-semibold"
+                      className="header-submenu-heading mt-12 mb-4 font-semibold"
                     >
                       {title}
                     </div>
                   ) : (
                     <NavLink
                       key={subItem.id}
-                      className="header-submenu-item py-1"
+                      className="header-submenu-item py-[4px]"
                       end
                       onClick={close}
                       prefetch="intent"
@@ -240,7 +227,6 @@ function HeaderCtas({
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            {/* {(isLoggedIn) => (isLoggedIn ? 'Account' : 'Sign in')} */}
             <IconUser />
           </Await>
         </Suspense>
