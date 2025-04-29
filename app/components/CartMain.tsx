@@ -27,7 +27,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
   const className = `cart-main ${withDiscount ? 'with-discount' : ''}`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
-
+  const { close } = useAside();
   return (
     <div className={className}>
       <CartHeader cart={cart}></CartHeader>

@@ -7,7 +7,8 @@ import {
   ScrollRestoration,
   Outlet,
 } from '@remix-run/react';
-import resetStyles from '~/styles/reset.css?url';
+// import resetStyles from '~/styles/reset.css?url';
+import resetStyles from '~/styles/reset-backup.css?url'
 import appStyles from '~/styles/app.css?url';
 import tailwindCss from './styles/tailwind.css?url';
 import {PageLayout} from '~/components/PageLayout';

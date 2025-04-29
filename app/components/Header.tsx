@@ -92,7 +92,7 @@
               ? new URL(item.url).pathname
               : item.url;
           return (
-            <div className="relative pl-[15px]" key={index}>
+            <div className="relative pl-[15px]" key={item.id}>
               <NavLink
                 className="header-menu-item flex py-[4px] md:py-[15px] text-[7px] md:text-xs tracking-[1.5px]"
                 end

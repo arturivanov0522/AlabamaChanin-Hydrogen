@@ -89,7 +89,7 @@ export function Banner(props: BannerProps) {
 
       <figcaption
         className={classNames(
-          `absolute`,
+          `relative`,
           `wrapper`,
           `p-5`,
           `pb-5`,
