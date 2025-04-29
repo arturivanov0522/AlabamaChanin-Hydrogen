@@ -57,7 +57,6 @@
     viewport: Viewport;
     publicStoreDomain: HeaderProps['publicStoreDomain'];
   }) {
-    console.log('menu = ', menu)
     const className = `header-menu-${viewport}`;
     const {close} = useAside();
 
@@ -82,7 +81,7 @@
             Home
           </NavLink>
         )}
-        {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
+        {(menu || FALLBACK_HEADER_MENU).items.map((item, idx) => {
           if (!item.url) return null;
 
           // if the url is internal, we strip the domain
@@ -93,7 +92,7 @@
               ? new URL(item.url).pathname
               : item.url;
           return (
-            <div className="relative" key={item.id}>
+            <div className="relative" key={idx}>
               <NavLink
                 className="header-menu-item flex py-[8px] md:py-[15px] text-xs tracking-[1.5px]"
                 end
