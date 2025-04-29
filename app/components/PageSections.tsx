@@ -57,6 +57,7 @@ export function PageSections({sections}: {sections: any[]}) {
                 media={bannerMedia!}
                 title={fieldMap.title}
                 text={fieldMap.text}
+                invertColor={fieldMap.invert_color}
               />
             );
           }

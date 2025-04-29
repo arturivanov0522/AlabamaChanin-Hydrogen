@@ -1,0 +1,134 @@
+.bannerContent {
+  bottom: 0;
+  left: 0;
+  padding: 34px !important;
+}
+.bannerImg {
+  object-fit: cover;
+  object-position: center;
+  height: 33vw;
+}
+.bannerContent .banner-heading {
+  font-size: 3.6rem;
+  line-height: 4rem;
+}
+.middleBannerContent {
+  margin: 0 auto;
+  text-align: center;
+  bottom: 35%;
+}
+.middleBannerContent .banner-heading {
+  padding-bottom: 30px;
+}
+.quoteBanner {
+  line-height: 1.6;
+  letter-spacing: 0.08em;
+  padding-bottom: 1.875rem;
+}
+.quoteBanner h2 {
+  font-size: 2.2rem;
+  line-height: 3.5rem;
+}
+.quoteImageBanner {
+  background-repeat: no-repeat;
+  background-position: center center;
+  background-size: cover;
+  position: relative;
+  height: 504.333px;
+}
+.quoteImageBanner p {
+  width: 50%;
+  font-size: 2.2rem;
+  line-height: 3.5rem;
+  letter-spacing: 0.08em;
+  color: #fff;
+  text-align: center;
+}
+
+@media (min-width: 1365px) {
+  .middleBannerContent .banner-heading {
+    font-size: 2.2rem !important;
+    line-height: 3.5rem !important;
+  }
+  .bannerContent .banner-heading {
+    max-width: 38%;
+  }
+  .bannerContent .banner-heading.fullWidth {
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1365px) {
+  .bannerContent {
+    padding: 20px !important;
+  }
+  .bannerContent .banner-heading {
+    font-size: 2.5rem;
+    line-height: 2.8rem;
+  }
+  .bannerContent p {
+    font-size: 1.1rem;
+    line-height: 1.1rem;
+  }
+  .middleBannerContent .banner-heading {
+    font-size: 1.8rem;
+    line-height: 2.6rem;
+    letter-spacing: 0.08em;
+  }
+}
+
+@media (max-width: 1024px) {
+  .bannerImg {
+    height: 44.5vw;
+  }
+  .bannerContent .banner-heading {
+    font-size: 2.2rem;
+    line-height: 2.6rem;
+  }
+  .quoteBanner h2 {
+    font-size: 1.8rem;
+    line-height: 2.9rem;
+  }
+  .middleBannerContent .banner-heading {
+    font-size: 1.8rem;
+    line-height: 2.9rem;
+  }
+}
+
+@media (max-width: 749px) {
+  .quoteImageBanner p {
+    width: 90%;
+  }
+}
+
+@media (max-width: 640px) {
+  .bannerContent {
+    padding: 18px !important;
+    margin-bottom: 5%;
+  }
+  .bannerContent .banner-heading {
+    font-size: 1.7rem;
+    line-height: 2.1rem;
+    max-width: 53%;
+  }
+  .bannerContent p {
+    font-size: 1.1rem;
+  }
+  .bannerContent {
+    position: relative;
+    color: black;
+  }
+  .bannerImg {
+    height: 57vw;
+  }
+  .middleBannerContent .banner-heading {
+    padding-bottom: 10px;
+    padding-top: 25px;
+  }
+  .quoteBanner {
+    width: 100%;
+    padding-left: 20px;
+    padding-right: 20px;
+    padding-top: 10px;
+  }
+}

@@ -81,7 +81,7 @@
             Home
           </NavLink>
         )} */}
-        {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
+        {(menu || FALLBACK_HEADER_MENU).items.map((item, index) => {
           if (!item.url) return null;
 
           // if the url is internal, we strip the domain
@@ -92,7 +92,7 @@
               ? new URL(item.url).pathname
               : item.url;
           return (
-            <div className="relative pl-[15px]" key={item.id}>
+            <div className="relative pl-[15px]" key={index}>
               <NavLink
                 className="header-menu-item flex py-[4px] md:py-[15px] text-[7px] md:text-xs tracking-[1.5px]"
                 end
