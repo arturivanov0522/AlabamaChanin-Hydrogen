@@ -204,7 +204,10 @@ function SearchResultsPredictiveProducts({
 
   return (
     <div className="predictive-search-result" key="products">
-      <h5>Products</h5>
+      <div className='flex flex-col gap-[5px] pb-4'>
+        <div className='m-0 text-[14px] tracking-[0.3px]'>Shop</div>
+        <span className='text-[7px] tracking-[1.4px] uppercase'>{products.length} Results</span>
+      </div>
       <ul>
         {products.map((product) => {
           const productUrl = urlWithTrackingParams({
@@ -222,13 +225,13 @@ function SearchResultsPredictiveProducts({
                   <Image
                     alt={image.altText ?? ''}
                     src={image.url}
-                    width={50}
-                    height={50}
+                    width={'auto'}
+                    height={'auto'}
                   />
                 )}
-                <div>
-                  <p>{product.title}</p>
-                  <small>{price && <Money data={price} />}</small>
+                <div className='predictive-search-result-item__content'>
+                  <p className='font-roman'>{product.title}</p>
+                  <small className='font-roman'>{price && <Money data={price} />}</small>
                 </div>
               </Link>
             </li>
@@ -268,9 +271,9 @@ function SearchResultsPredictiveEmpty({
   }
 
   return (
-    <p>
+    <div className='px-[16px]'>
       No results found for <q>{term.current}</q>
-    </p>
+    </div>
   );
 }
 

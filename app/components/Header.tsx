@@ -57,7 +57,6 @@
     viewport: Viewport;
     publicStoreDomain: HeaderProps['publicStoreDomain'];
   }) {
-    console.log('menu = ', menu)
     const className = `header-menu-${viewport}`;
     const {close} = useAside();
 
@@ -72,7 +71,7 @@
 
     return (
       <nav className={className} role="navigation">
-        {viewport === 'mobile' && (
+        {/* {viewport === 'mobile' && (
           <NavLink
             end
             onClick={close}
@@ -81,7 +80,7 @@
           >
             Home
           </NavLink>
-        )}
+        )} */}
         {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
           if (!item.url) return null;
 
@@ -93,9 +92,9 @@
               ? new URL(item.url).pathname
               : item.url;
           return (
-            <div className="relative" key={item.id}>
+            <div className="relative pl-[15px]" key={item.id}>
               <NavLink
-                className="header-menu-item flex py-[8px] md:py-[15px] text-xs tracking-[1.5px]"
+                className="header-menu-item flex py-[4px] md:py-[15px] text-[7px] md:text-xs tracking-[1.5px]"
                 end
                 key={item.id}
                 onClick={() => {
@@ -139,9 +138,9 @@
 
                       if (child.type == 'HTTP' && child.title.includes('(SPACER)')) {
                         return (
-                          <div className="flex mt-4 ml-[-15px] md:ml-0">
+                          <div className="flex mt-4 ml-[-15px] md:ml-0" key={child.id}>
                             <NavLink
-                              className="header-menu-item__dropdown-link http  text-[10px] md:text-xs tracking-[1.5px]"
+                              className="header-menu-item__dropdown-link http text-[7px] md:text-xs tracking-[1.5px]"
                               end
                               key={child.id}
                               onClick={close}
@@ -155,7 +154,7 @@
                       } else {
                         return (
                           <NavLink
-                            className="header-menu-item__dropdown-link  text-[10px] text-xs tracking-[1.5px]"
+                            className="header-menu-item__dropdown-link text-[7px] md:text-xs tracking-[1.5px]"
                             end
                             key={child.id}
                             onClick={close}
@@ -191,7 +190,7 @@
                         return (
                           <div className="flex mt-4 ml-[-15px] md:ml-0">
                             <NavLink
-                              className="header-menu-item__dropdown-link http text-[10px] md:text-xs tracking-[1.5px]"
+                              className="header-menu-item__dropdown-link http text-[7px] md:text-xs tracking-[1.5px]"
                               end
                               key={child.id}
                               onClick={close}
@@ -205,7 +204,7 @@
                       } else {
                         return (
                           <NavLink
-                            className="header-menu-item__dropdown-link  text-[10px] md:text-xs tracking-[1.5px]"
+                            className="header-menu-item__dropdown-link  text-[7px] md:text-xs tracking-[1.5px]"
                             end
                             key={child.id}
                             onClick={close}

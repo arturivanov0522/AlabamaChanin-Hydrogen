@@ -5,7 +5,7 @@ import type {
   FooterQuery,
   HeaderQuery,
 } from 'storefrontapi.generated';
-import {Aside} from '~/components/Aside';
+import {Aside, useAside} from '~/components/Aside';
 import {Footer} from '~/components/Footer';
 import {Header, HeaderMenu} from '~/components/Header';
 import {CartMain} from '~/components/CartMain';
@@ -58,7 +58,7 @@ export function PageLayout({
 function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
   return (
     <Aside type="cart" heading="CART">
-      <Suspense fallback={<p>Loading cart ...</p>}>
+      <Suspense fallback={<p className='px-[16px]'>Loading cart ...</p>}>
         <Await resolve={cart}>
           {(cart) => {
             return <CartMain cart={cart} layout="aside" />;
@@ -71,6 +71,7 @@ function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
 
 function SearchAside() {
   const queriesDatalistId = useId();
+  const {close} = useAside();
   return (
     <Aside type="search" heading="SEARCH">
       <div className="predictive-search">
@@ -78,6 +79,9 @@ function SearchAside() {
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <>
+              <div className='absolute top-1/2 -translate-y-1/2 left-0 w-5'>
+                <img src="/assets/search-btn@2x.png" alt="Search Icon"/>
+              </div>
               <input
                 name="q"
                 onChange={fetchResults}
@@ -85,10 +89,17 @@ function SearchAside() {
                 placeholder="Search"
                 ref={inputRef}
                 type="search"
-                list={queriesDatalistId}
+                // list={queriesDatalistId}
+                className='appearance-none'
               />
-              &nbsp;
-              <button onClick={goToSearch}>Search</button>
+
+              <div className='absolute top-1/2 -translate-y-1/2 right-0 w-[14px]'>
+                <button onClick={close}>
+                  <img src="/assets/close-b@2x.png" alt="Search Icon"/>
+                </button>
+              </div>
+              {/* &nbsp; */}
+              {/* <button onClick={goToSearch}>Search</button> */}
             </>
           )}
         </SearchFormPredictive>
@@ -98,7 +109,7 @@ function SearchAside() {
             const {articles, collections, pages, products, queries} = items;
 
             if (state === 'loading' && term.current) {
-              return <div>Loading...</div>;
+              return <div className="pl-[16px]">Loading...</div>;
             }
 
             if (!total) {
@@ -131,7 +142,7 @@ function SearchAside() {
                   closeSearch={closeSearch}
                   term={term}
                 />
-                {term.current && total ? (
+                {/* {term.current && total ? (
                   <Link
                     onClick={closeSearch}
                     to={`${SEARCH_ENDPOINT}?q=${term.current}`}
@@ -141,7 +152,7 @@ function SearchAside() {
                       &nbsp; →
                     </p>
                   </Link>
-                ) : null}
+                ) : null} */}
               </>
             );
           }}
