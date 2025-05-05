@@ -67,12 +67,12 @@ export function Header({
       className={classNames(
         'sticky',
         'top-0',
+        'z-9',
         'w-full',
         'text-[var(--color-text)]',
         'lg:text-black',
         'bg-transparent',
         'lg:bg-white',
-        'z-10',
         'transition-all',
         'duration-[750ms]',
         'border-b',
@@ -80,8 +80,8 @@ export function Header({
         'lg:border-0',
         'text-[1.1rem]',
         'font-weight-[500]',
-        // 'font-[var(--font-medium)]',
         'font-medium',
+        'wrapper',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -121,7 +121,7 @@ export function Header({
         </div>
       )}
 
-      <div className={classNames('relative', 'flex', 'wrapper')}>
+      <div className={classNames('relative', 'flex')}>
         <div
           className={classNames(
             'flex',
@@ -137,26 +137,9 @@ export function Header({
             <Wheel />
           </NavLink>
         </figure>
-        <div
-          className={classNames(
-            'flex',
-            'justify-end',
-            'w-full',
-            'align-items-center',
-          )}
-        >
-          <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
-        </div>
+        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div
-        className={classNames(
-          'hidden',
-          'sm:block',
-          'relative',
-          'clearfix',
-          'wrapper',
-        )}
-      >
+      <div className="relative hidden clearfix sm:block">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -295,16 +278,25 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="navUtils" role="navigation">
-      <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
+    <nav className="flex items-center justify-end w-full" role="navigation">
+      <NavLink
+        className="flex items-center justify-center w-10 h-10"
+        prefetch="intent"
+        to="/account"
+        style={activeLinkStyle}
+      >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
             <IconUser color="dark" />
           </Await>
         </Suspense>
       </NavLink>
-      <SearchToggle />
-      <CartToggle cart={cart} />
+      <div className="flex items-center justify-center w-10 h-10">
+        <SearchToggle />
+      </div>
+      <div className="flex items-center justify-center w-10 h-10">
+        <CartToggle cart={cart} />
+      </div>
     </nav>
   );
 }
