@@ -850,7 +850,7 @@ template {
  * Removes the default spacing and border for appropriate elements.
  */
 
-/* blockquote, */
+blockquote,
 dl,
 dd,
 h1,

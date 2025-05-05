@@ -48,7 +48,6 @@ export interface BannerProps {
  * Renders a banner with optional media, title, and rich text content.
  */
 export function Banner(props: BannerProps) {
-  console.log(`props >>> `, props);
   const {media, title, text, invertColor} = props;
   const isInverted = invertColor === true || invertColor === 'true';
 
@@ -121,7 +120,7 @@ export function Banner(props: BannerProps) {
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
                 return (
-                  <Tag className="banner-heading text-4xl leading-tight pb-3">
+                  <Tag className="pb-3 text-4xl leading-tight banner-heading">
                     {node.children}
                   </Tag>
                 );
@@ -139,7 +138,7 @@ export function Banner(props: BannerProps) {
                     <IconArrow
                       width={12}
                       height={12}
-                      invert={isInverted}
+                      color={isInverted ? 'dark' : 'light'}
                       className="inline sm:ml-3"
                       aria-hidden="true"
                     />

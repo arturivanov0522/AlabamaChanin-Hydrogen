@@ -1,10 +1,10 @@
-import classNames from 'classnames';
 import styles from '~/styles/header.module.css';
+import classNames from 'classnames';
 
 export const Logo: React.FC = () => {
   return (
     <svg
-      className={classNames(`fill-current`, `mx-auto`, styles.logo)}
+      className={classNames('fill-current', 'mx-auto', styles.logo)}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1903.07 140.46"
       role="presentation"
@@ -19,7 +19,7 @@ export const Logo: React.FC = () => {
         transform="translate(-11.45 -43.49)"
       />
       <path
-        d="M384.84,181.7c-6.95,0-29.43.2-29.43.2v-6.13c11,0,16.35-3.27,16.35-9.81,0-7.36-13.29-35.37-13.29-35.37H308s-2.66,7.57-5.52,15.74c-5.52,15.95-5.93,18-5.93,20.85,0,5.73,7,8.59,16.55,8.59v6.13s-17.78-.2-28.41-.2c-9.4,0-19.83.2-19.83.2v-6.13c7.16,0,11.65-3.27,18.2-14.31,4.9-8.59,15.13-34.55,27.39-65.62,9.61-24.12,20-49.47,21.05-51.72a23.15,23.15,0,0,1,5.11-.61,25.47,25.47,0,0,1,5.93.61c1.43,3.07,19.83,48.24,32.1,77.89,12.47,30.25,21.47,47.22,26,50.49,3.89,2.66,9.82,3.27,9.82,3.27v6.13S390,181.7,384.84,181.7ZM333.33,68.24l-21.67,53h42.51Z"
+        d="M384.84,181.7c-6.95,0-29.43.2-29.43.2v-6.13c11,0,16.35-3.27,16.35-9.81,0-7.36-13.29-35.37-13.29-35.37H308s-2.66,7.57-5.52,15.74c-5.52,15.95-5.93,18-5.93,20.85,0,5.73,7,8.59,16.55,8.59v6.13s-17.78-.2-28.41-.2c-9.4,0-19.83.2-19.83.2v-6.13c7.16,0,11.65-3.27,18.2-14.31,4.9-8.59,15.13-34.55,27.39-65.62,9.61-24.12,20-49.47,21.05-51.72,a23.15,23.15,0,0,1,5.11-.61,25.47,25.47,0,0,1,5.93.61c1.43,3.07,19.83,48.24,32.1,77.89,12.47,30.25,21.47,47.22,26,50.49,3.89,2.66,9.82,3.27,9.82,3.27v6.13S390,181.7,384.84,181.7ZM333.33,68.24l-21.67,53h42.51Z"
         transform="translate(-11.45 -43.49)"
       />
       <path
@@ -66,12 +66,10 @@ export const Logo: React.FC = () => {
   );
 };
 
-export const Wheel: React.FC<{
-  invert?: boolean | undefined;
-}> = ({invert}) => {
+export const Wheel: React.FC<{invert?: boolean | undefined}> = ({invert}) => {
   return (
     <svg
-      className={classNames(`fill-current`, `mx-auto`, styles.wheel)}
+      className={classNames('fill-current', 'mx-auto', styles.wheel)}
       stroke={invert ? '#ffffff' : '#231f20'}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 207.65 223.59"
@@ -95,14 +93,14 @@ export const Wheel: React.FC<{
  * CTA arrow icon converted to SVG.
  */
 export function IconArrow({
-  invert = false,
+  color = 'light',
   ...props
-}: {invert?: boolean} & React.SVGProps<SVGSVGElement>) {
+}: {color?: 'dark' | 'light'} & React.SVGProps<SVGSVGElement>) {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      fill={invert ? 'black' : 'white'}
+      className={classNames(color === 'dark' ? 'fill-black' : 'fill-white')}
       {...props}
     >
       <path d="M9.29 6.71a1 1 0 011.42-1.42l5 5a1 1 0 010 1.42l-5 5a1 1 0 11-1.42-1.42L13.59 12 9.29 6.71z" />
@@ -110,14 +108,19 @@ export function IconArrow({
   );
 }
 
-export const IconStar: React.FC = () => {
+export const IconStar: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-6 h-6"
+      className={classNames(
+        'w-6 h-6',
+        color === 'dark' ? 'stroke-black' : 'stroke-white',
+      )}
       role="presentation"
     >
       <path
@@ -129,14 +132,19 @@ export const IconStar: React.FC = () => {
   );
 };
 
-export const IconUser: React.FC = () => {
+export const IconUser: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-6 h-6"
+      className={classNames(
+        'w-6 h-6',
+        color === 'dark' ? 'stroke-black' : 'stroke-white',
+      )}
       role="presentation"
     >
       <path
@@ -148,14 +156,19 @@ export const IconUser: React.FC = () => {
   );
 };
 
-export const IconBag: React.FC = () => {
+export const IconBag: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-6 h-6"
+      className={classNames(
+        'w-6 h-6',
+        color === 'dark' ? 'stroke-black' : 'stroke-white',
+      )}
       role="presentation"
     >
       <path
@@ -167,14 +180,19 @@ export const IconBag: React.FC = () => {
   );
 };
 
-export const IconCart: React.FC = () => {
+export const IconCart: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-6 h-6"
+      className={classNames(
+        'w-6 h-6',
+        color === 'dark' ? 'stroke-black' : 'stroke-white',
+      )}
       role="presentation"
     >
       <path
@@ -186,14 +204,19 @@ export const IconCart: React.FC = () => {
   );
 };
 
-export const IconSearch: React.FC = () => {
+export const IconSearch: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className="w-6 h-6"
+      className={classNames(
+        'w-6 h-6',
+        color === 'dark' ? 'stroke-black' : 'stroke-white',
+      )}
       role="presentation"
     >
       <path

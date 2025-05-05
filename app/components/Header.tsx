@@ -8,7 +8,6 @@ import {
 import type {HeaderQuery, CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import classNames from 'classnames';
-import styles from '~/styles/header.module.css';
 import {
   Wheel,
   IconStar,
@@ -66,44 +65,94 @@ export function Header({
   return (
     <header
       className={classNames(
-        styles.siteHeader,
-        `border-b`,
-        `border-gray-200`,
-        `lg:border-0`,
+        'sticky',
+        'top-0',
+        'w-full',
+        'text-[var(--color-text)]',
+        'lg:text-black',
+        'bg-transparent',
+        'lg:bg-white',
+        'z-10',
+        'transition-all',
+        'duration-[750ms]',
+        'border-b',
+        'border-gray-200',
+        'lg:border-0',
         {
-          [styles.invert]: headerConfig.invert,
-          [styles.alpha]: headerConfig.alpha,
-          [styles.nav_open]: isOpen,
+          'text-[var(--color-text)] lg:text-white': headerConfig.invert,
+          'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
+            headerConfig.alpha,
+          'bg-white text-[var(--color-text)]': isOpen,
         },
       )}
     >
       {useBanner && bannerText && (
         <div
-          className={classNames(styles.siteBanner, {
-            [styles.invert]: headerConfig.invert,
-            [styles.nav_open]: isOpen,
-          })}
+          className={classNames(
+            'bg-[#f7f7f7]',
+            'w-full',
+            'text-[var(--color-text)]',
+            'font-medium',
+            'font-[var(--font-medium)]',
+            // 'text-[0.45rem]',
+            'leading-[1.25]',
+            'tracking-[1px]',
+            'z-10',
+            'transition-all',
+            'duration-[750ms]',
+            'text-center',
+            // 'lg:text-[1.1rem]',
+            'lg:leading-[1.5]',
+            'lg:tracking-[1.5px]',
+            {
+              'text-[var(--color-text)] lg:text-white': headerConfig.invert,
+              'bg-white text-[var(--color-text)]': isOpen,
+            },
+          )}
         >
           <div
-            className={classNames(
-              styles.siteBannerFlex,
-              `flex justify-center py-2`,
-            )}
+            className="flex justify-center py-2"
             dangerouslySetInnerHTML={{__html: bannerText || ''}}
           />
         </div>
       )}
 
-      <div className={classNames(styles.siteNavMain, `relative flex wrapper`)}>
-        <HeaderMenuMobileToggle />
-        <figure className={styles.logoWrapper} role="none">
+      <div className={classNames('relative', 'flex', 'wrapper')}>
+        <div
+          className={classNames(
+            'flex',
+            'justify-start',
+            'w-full',
+            'align-items-center',
+          )}
+        >
+          <HeaderMenuMobileToggle />
+        </div>
+        <figure className="w-[80px]" role="none">
           <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
             <Wheel />
           </NavLink>
         </figure>
-        <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+        <div
+          className={classNames(
+            'flex',
+            'justify-end',
+            'w-full',
+            'align-items-center',
+          )}
+        >
+          <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
+        </div>
       </div>
-      <div className="relative clearfix wrapper">
+      <div
+        className={classNames(
+          'hidden',
+          'sm:block',
+          'relative',
+          'clearfix',
+          'wrapper',
+        )}
+      >
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -133,16 +182,15 @@ export function HeaderMenu({
   return (
     <nav
       className={classNames(
-        styles.navMain,
-        `sm:flex`,
-        `sm:justify-center`,
-        `sm:items-center`,
-        `sm:gap-4`,
-        `text-11px`,
-        `tracking-[1.5px]`,
-        `uppercase`,
-        viewport === 'desktop' && `hidden`,
-        viewport === 'mobile' && `py-0 px-8`,
+        'sm:flex',
+        'sm:justify-center',
+        'sm:items-center',
+        'sm:gap-4',
+        // 'text-11px',
+        'tracking-[1.5px]',
+        'uppercase',
+        viewport === 'desktop' && 'hidden',
+        viewport === 'mobile' && 'py-0 px-8',
       )}
       role="navigation"
     >
@@ -158,14 +206,17 @@ export function HeaderMenu({
         return (
           <div
             key={item.id}
-            className="header-menu-item-wrapper relative"
+            className={classNames('relative', 'header-menu-item-wrapper')}
             onMouseEnter={() => setHoveredId(item.id)}
             onMouseLeave={() => setHoveredId(null)}
           >
             <NavLink
               className={classNames(
                 'header-menu-item',
-                'relative inline-block p-[13px] align-middle',
+                'relative',
+                'inline-block',
+                'p-[13px]',
+                'align-middle',
               )}
               end
               onClick={close}
@@ -176,7 +227,21 @@ export function HeaderMenu({
               {item.title}
             </NavLink>
             {hasSubmenu && hoveredId === item.id && (
-              <div className="header-submenu absolute top-full left-0 bg-white p-16 pt-8 z-50 flex flex-col min-w-[350px]">
+              <div
+                className={classNames(
+                  'header-submenu',
+                  'absolute',
+                  'top-full',
+                  'left-0',
+                  'bg-white',
+                  'p-16',
+                  'pt-8',
+                  'z-50',
+                  'flex',
+                  'flex-col',
+                  'min-w-[350px]',
+                )}
+              >
                 {item.items.map((subItem) => {
                   const isSpacer = subItem.title.startsWith('(SPACER) ');
                   const title = isSpacer
@@ -191,14 +256,14 @@ export function HeaderMenu({
                   return isSpacer ? (
                     <div
                       key={subItem.id}
-                      className="header-submenu-heading mt-12 mb-4 font-semibold"
+                      className="mt-12 mb-4 font-semibold header-submenu-heading"
                     >
                       {title}
                     </div>
                   ) : (
                     <NavLink
                       key={subItem.id}
-                      className="header-submenu-item py-[4px]"
+                      className={classNames('header-submenu-item', 'py-[4px]')}
                       end
                       onClick={close}
                       prefetch="intent"
@@ -227,7 +292,7 @@ function HeaderCtas({
       <NavLink prefetch="intent" to="/account" style={activeLinkStyle}>
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <IconUser />
+            <IconUser color="dark" />
           </Await>
         </Suspense>
       </NavLink>
@@ -242,14 +307,37 @@ function HeaderMenuMobileToggle() {
   return (
     <>
       <button
-        className="header-menu-mobile-toggle reset"
+        className={classNames(
+          'header-menu-mobile-toggle',
+          'reset',
+          'block',
+          'sm:hidden',
+        )}
         onClick={() => open('mobile')}
       >
-        <span className="block w-5 h-[1px] bg-current mb-[5px]"></span>
-        <span className="block w-5 h-[1px] bg-current mb-[5px]"></span>
-        <span className="block w-5 h-[1px] bg-current"></span>
+        <span
+          className={classNames(
+            'block',
+            'w-5',
+            'h-[1px]',
+            'bg-current',
+            'mb-[5px]',
+          )}
+        ></span>
+        <span
+          className={classNames(
+            'block',
+            'w-5',
+            'h-[1px]',
+            'bg-current',
+            'mb-[5px]',
+          )}
+        ></span>
+        <span
+          className={classNames('block', 'w-5', 'h-[1px]', 'bg-current')}
+        ></span>
       </button>
-      <div className="hidden sm:block"></div>
+      <div className={classNames('hidden', 'sm:block')}></div>
     </>
   );
 }
@@ -258,7 +346,7 @@ function SearchToggle() {
   const {open} = useAside();
   return (
     <button className="reset" onClick={() => open('search')}>
-      <IconSearch />
+      <IconSearch color="dark" />
     </button>
   );
 }
@@ -281,7 +369,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <IconBag />
+      <IconBag color="dark" />
       {/* {count === null ? <span>&nbsp;</span> : count} */}
     </a>
   );

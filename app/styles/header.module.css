@@ -103,14 +103,14 @@
   .logo {
     fill: #000;
   }
-  /* .siteHeader,
+  .siteHeader,
   .invert {
     color: var(--color-text);
-  } */
-  /* .alpha {
+  }
+  .alpha {
     background: rgba(255, 255, 255, 0.95);
     color: var(--color-text);
-  } */
+  }
   .logo {
     height: 10px;
   }
