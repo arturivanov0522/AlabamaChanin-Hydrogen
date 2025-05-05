@@ -6,7 +6,7 @@ import type {BlockquoteProps} from '../types/index';
  */
 export function Blockquote({text}: BlockquoteProps) {
   return (
-    <blockquote className="text-2xl text-center whitespace-pre-line m-88 leading-12 md:m-30 md:text-5xl md:leading-18">
+    <blockquote className="my-12 text-2xl text-center whitespace-pre-line leading-12 md:text-5xl md:leading-18">
       {text}
     </blockquote>
   );
