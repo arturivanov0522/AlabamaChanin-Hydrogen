@@ -1,6 +1,8 @@
-import {Suspense} from 'react';
+import {Suspense, useEffect, useState} from 'react';
 import {Await, NavLink} from '@remix-run/react';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
+import classNames from 'classnames';
+import { Newsletter } from './Newsletter';
 
 interface FooterProps {
   footer: Promise<FooterQuery | null>;
@@ -17,7 +19,17 @@ export function Footer({
     <Suspense>
       <Await resolve={footerPromise}>
         {(footer) => (
-          <footer className="footer">
+          <footer className={classNames(
+            'mt-auto',
+            'bg-transparent',
+            'border-gray-200',
+            'border-t',
+            'md:px-[34px]'
+          )}>
+          <BackToTop></BackToTop>
+
+          <div className='flex flex-col md:flex-row'>
+            <Newsletter></Newsletter>
             {footer?.menu && header.shop.primaryDomain?.url && (
               <FooterMenu
                 menu={footer.menu}
@@ -25,10 +37,62 @@ export function Footer({
                 publicStoreDomain={publicStoreDomain}
               />
             )}
+          </div>
           </footer>
         )}
       </Await>
     </Suspense>
+  );
+}
+
+function BackToTop() {
+  const [isVisible, setIsVisible] = useState(false);
+  useEffect(() => {
+    function toggleVisibility() {
+      if (window.scrollY > 300) {
+        setIsVisible(true);
+      } else {
+        setIsVisible(false);
+      }
+    }
+
+    window.addEventListener('scroll', toggleVisibility);
+    return () => window.removeEventListener('scroll', toggleVisibility);
+  }, []);
+
+  const scrollToTop = () => {
+    window.scrollTo({
+      top: 0,
+      behavior: 'smooth', // smooth scroll
+    });
+  };
+
+  return (
+    <>
+      {isVisible && (
+        <button
+          onClick={scrollToTop}
+          className={classNames(
+            'flex',
+            'items-end',
+            'justify-center',
+            'md:justify-end',
+            'text-[0.9rem]',
+            'md:text-[1.1rem]',
+            'text-center',
+            'mt-[10px]',
+            'uppercase',
+            'w-full',
+            'md:px-[8px]',
+            'md:mt-[16px]',
+            'md:py-[12px]'
+          )}
+        >
+          Back to Top
+          <img src="/assets/back-to-top-arrow@2x.png" className='w-[12px] ml-[2px] md:ml-[5px]' alt="Back To Top Icon"/>
+        </button>
+      )}
+    </>
   );
 }
 
@@ -41,8 +105,19 @@ function FooterMenu({
   primaryDomainUrl: FooterProps['header']['shop']['primaryDomain']['url'];
   publicStoreDomain: string;
 }) {
+
   return (
-    <nav className="footer-menu" role="navigation">
+    <nav 
+      className={classNames(
+        'footer-menu',
+        'flex-col',
+        'items-center',
+        'md:flex-row',
+        'md:w-[60%]',
+        'md:justify-end'
+      )} 
+      role="navigation"
+    >
       {(menu || FALLBACK_FOOTER_MENU).items.map((item) => {
         if (!item.url) return null;
         // if the url is internal, we strip the domain
@@ -54,7 +129,7 @@ function FooterMenu({
             : item.url;
         const isExternal = !url.startsWith('/');
         return isExternal ? (
-          <a href={url} key={item.id} rel="noopener noreferrer" target="_blank">
+          <a href={url} key={item.id} rel="noopener noreferrer" target="_blank" className='!text-black md:!text-[1.1rem] uppercase'>
             {item.title}
           </a>
         ) : (
@@ -62,8 +137,9 @@ function FooterMenu({
             end
             key={item.id}
             prefetch="intent"
-            style={activeLinkStyle}
+            // style={activeLinkStyle}
             to={url}
+            className={`md:!text-[1.1rem] !text-black uppercase`}
           >
             {item.title}
           </NavLink>

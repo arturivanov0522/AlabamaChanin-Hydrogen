@@ -139,7 +139,7 @@ button.reset {
 }
 
 button.reset > * {
-  margin: 0;
+  /* margin: 0; */
 }
 
 button.reset:not(:has(> *)) {
