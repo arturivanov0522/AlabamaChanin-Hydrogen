@@ -78,6 +78,10 @@ export function Header({
         'border-b',
         'border-gray-200',
         'lg:border-0',
+        'text-[1.1rem]',
+        'font-weight-[500]',
+        // 'font-[var(--font-medium)]',
+        'font-medium',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -92,8 +96,8 @@ export function Header({
             'bg-[#f7f7f7]',
             'w-full',
             'text-[var(--color-text)]',
-            'font-medium',
-            'font-[var(--font-medium)]',
+            // 'font-medium',
+            // 'font-[var(--font-medium)]',
             // 'text-[0.45rem]',
             'leading-[1.25]',
             'tracking-[1px]',
@@ -215,7 +219,7 @@ export function HeaderMenu({
                 'header-menu-item',
                 'relative',
                 'inline-block',
-                'p-[13px]',
+                'p-[15px]',
                 'align-middle',
               )}
               end
@@ -224,7 +228,9 @@ export function HeaderMenu({
               style={activeLinkStyle}
               to={url}
             >
-              {item.title}
+              <span className="hover:underline hover:underline-offset-[5px]">
+                {item.title}
+              </span>
             </NavLink>
             {hasSubmenu && hoveredId === item.id && (
               <div
@@ -232,7 +238,7 @@ export function HeaderMenu({
                   'header-submenu',
                   'absolute',
                   'top-full',
-                  'left-0',
+                  '-left-8',
                   'bg-white',
                   'p-16',
                   'pt-8',
@@ -240,6 +246,7 @@ export function HeaderMenu({
                   'flex',
                   'flex-col',
                   'min-w-[350px]',
+                  'bg-red-50',
                 )}
               >
                 {item.items.map((subItem) => {
@@ -263,7 +270,7 @@ export function HeaderMenu({
                   ) : (
                     <NavLink
                       key={subItem.id}
-                      className={classNames('header-submenu-item', 'py-[4px]')}
+                      className={classNames('header-submenu-item', 'py-[5px]')}
                       end
                       onClick={close}
                       prefetch="intent"
