@@ -1,17 +1,13 @@
 import React from 'react';
-
-export interface BlockquoteProps {
-  /** Text for the blockquote title or quote content */
-  title: string;
-}
+import type {BlockquoteProps} from '../types/index';
 
 /**
  * Simple blockquote component for displaying quoted text.
  */
-export function Blockquote({title}: BlockquoteProps) {
+export function Blockquote({text}: BlockquoteProps) {
   return (
-    <blockquote className="mx-32 my-16 text-5xl text-center">
-      <h2>{title}</h2>
+    <blockquote className="text-2xl text-center whitespace-pre-line m-88 leading-12 md:m-30 md:text-5xl md:leading-18">
+      {text}
     </blockquote>
   );
 }

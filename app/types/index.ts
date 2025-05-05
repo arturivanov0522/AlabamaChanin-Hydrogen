@@ -48,6 +48,7 @@ export interface BannerProps {
  */
 export interface BlockquoteProps {
   title: string;
+  text: RichText;
 }
 
 /** A block of HTML-rich text from Shopify */

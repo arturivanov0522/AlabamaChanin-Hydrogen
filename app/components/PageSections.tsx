@@ -16,7 +16,13 @@ export function PageSections({sections}: {sections: any[]}) {
         );
         switch (section.type) {
           case 'blockquote':
-            return <Blockquote key={idx} title={fieldMap.title} />;
+            return (
+              <Blockquote
+                key={idx}
+                title={fieldMap.title}
+                text={fieldMap.text}
+              />
+            );
           case 'banner': {
             if (
               !fieldMap.media ||
