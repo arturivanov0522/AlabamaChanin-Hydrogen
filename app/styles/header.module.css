@@ -1,5 +1,5 @@
 .siteHeader {
-  position: fixed;
+  position: sticky;
   top: 0;
   width: 100%;
   color: var(--color-text);

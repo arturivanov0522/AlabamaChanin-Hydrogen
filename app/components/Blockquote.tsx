@@ -10,7 +10,7 @@ export interface BlockquoteProps {
  */
 export function Blockquote({title}: BlockquoteProps) {
   return (
-    <blockquote>
+    <blockquote className="mx-32 my-16 text-5xl text-center">
       <h2>{title}</h2>
     </blockquote>
   );
