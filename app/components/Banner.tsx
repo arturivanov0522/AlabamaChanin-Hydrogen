@@ -88,14 +88,8 @@ export function Banner(props: BannerProps) {
 
       <figcaption
         className={classNames(
-          `absolute`,
-          `wrapper`,
-          `p-5`,
-          `pb-5`,
-          `w-full`,
-          styles.bannerContent,
+          'absolute bottom-0 left-0 px-5 py-8 pb-5 xxl:px-8 w-full leading-none',
           isInverted ? 'text-black' : 'text-white',
-          // {[styles.middleBannerContent]: props.hasMiddleText},
         )}
       >
         {text && (
@@ -104,12 +98,7 @@ export function Banner(props: BannerProps) {
             components={{
               root({node}) {
                 return (
-                  <div
-                    className={classNames(
-                      styles.bannerContentRoot,
-                      isInverted ? 'text-black' : 'text-white',
-                    )}
-                  >
+                  <div className={styles.bannerContentRoot}>
                     {node.children}
                   </div>
                 );
@@ -129,10 +118,7 @@ export function Banner(props: BannerProps) {
                 return (
                   <a
                     href={node.url}
-                    className={classNames(
-                      'uppercase sm:text-10px md:text-xxs font-secondary tracking-xwide',
-                      isInverted ? 'text-black' : 'text-white',
-                    )}
+                    className="uppercase sm:text-10px md:text-xxs font-secondary tracking-xwide"
                   >
                     {node.children}
                     <IconArrow

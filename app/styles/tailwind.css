@@ -26,4 +26,13 @@
 
   /* Screens (for custom breakpoints) */
   --screen-lg-1: 1025px;
+
+  /* Font families */
+  --font-display: 'Avenir-Light', sans-serif;
+  --font-body: 'Avenir-Light', sans-serif;
+  --font-primary: 'Avenir-Light', sans-serif;
+  --font-medium: 'Avenir-Medium', sans-serif;
+  --font-secondary: 'Avenir-Medium', sans-serif;
+  --font-book: 'Avenir-Book', sans-serif;
+  --font-roman: 'Avenir-Roman', sans-serif;
 }

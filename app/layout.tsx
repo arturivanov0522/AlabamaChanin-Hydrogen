@@ -28,7 +28,7 @@ export default function Layout() {
         <Meta />
         <Links />
       </head>
-      <body>
+      <body className="antialiased">
         {data ? (
           <Analytics.Provider
             cart={data.cart}

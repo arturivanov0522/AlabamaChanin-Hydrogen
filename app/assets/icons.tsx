@@ -1,10 +1,15 @@
-import styles from '~/styles/header.module.css';
 import classNames from 'classnames';
 
 export const Logo: React.FC = () => {
   return (
     <svg
-      className={classNames('fill-current', 'mx-auto', styles.logo)}
+      className={classNames(
+        'mx-auto',
+        'h-[10px]',
+        'lg:h-[14px]',
+        'fill-black',
+        'lg:fill-current',
+      )}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 1903.07 140.46"
       role="presentation"
@@ -69,8 +74,22 @@ export const Logo: React.FC = () => {
 export const Wheel: React.FC<{invert?: boolean | undefined}> = ({invert}) => {
   return (
     <svg
-      className={classNames('fill-current', 'mx-auto', styles.wheel)}
+      className={classNames(
+        'mx-auto',
+        'h-[52px]',
+        'p-[6px]',
+        'fill-none',
+        'stroke-[3px]',
+        'stroke-linecap-butt',
+        'stroke-linejoin-miter',
+        '[stroke-miterlimit:4]',
+        '[stroke-dasharray:none]',
+        'stroke-opacity-100',
+        'lg:h-[64px]',
+        'lg:p-[8px]',
+      )}
       stroke={invert ? '#ffffff' : '#231f20'}
+      fill={invert ? '#ffffff' : '#231f20'}
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 207.65 223.59"
       role="presentation"
@@ -100,7 +119,7 @@ export function IconArrow({
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      className={classNames(color === 'dark' ? 'fill-black' : 'fill-white')}
+      fill={color === 'dark' ? '#000000' : '#ffffff'}
       {...props}
     >
       <path d="M9.29 6.71a1 1 0 011.42-1.42l5 5a1 1 0 010 1.42l-5 5a1 1 0 11-1.42-1.42L13.59 12 9.29 6.71z" />
