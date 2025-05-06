@@ -15,6 +15,7 @@ export function PageSections({sections}: {sections: any[]}) {
             return [f.key, isMedia ? f.reference : f.value];
           }),
         );
+
         switch (section.type) {
           case 'blockquote':
             return (
@@ -97,21 +98,27 @@ export function PageSections({sections}: {sections: any[]}) {
           case 'hero_image':
             if (!fieldMap.image) return null;
             return <HeroImage key={idx} image={fieldMap.image.image} />;
-          case 'carousel':
-            const carouselItems =
-              fieldMap.items?.references?.nodes.map((item: any) => {
-                const itemFields = Object.fromEntries(
-                  item.fields.map((f: any) => {
-                    const isMedia = f.type === 'file_reference' && f.reference;
-                    return [f.key, isMedia ? f.reference : f.value];
-                  }),
-                );
-                return {
-                  title: itemFields.title,
-                  image: itemFields.image?.image,
-                  text: itemFields.text,
-                };
-              }) || [];
+          case 'carousel': {
+            // Find the original 'items' field object to access its references
+            const itemsField = section.fields.find(
+              (f: any) => f.key === 'items',
+            );
+            const nodes = itemsField?.references?.nodes || [];
+            const carouselItems = nodes.map((item: any) => {
+              const itemFields = Object.fromEntries(
+                item.fields.map((f: any) => {
+                  const isMedia =
+                    f.type === 'file_reference' &&
+                    f.reference?.__typename === 'MediaImage';
+                  return [f.key, isMedia ? f.reference.image : f.value];
+                }),
+              );
+              return {
+                title: itemFields.title,
+                image: itemFields.image,
+                text: itemFields.text,
+              };
+            });
             return (
               <Carousel
                 key={idx}
@@ -119,6 +126,7 @@ export function PageSections({sections}: {sections: any[]}) {
                 items={carouselItems}
               />
             );
+          }
           default:
             return null;
         }

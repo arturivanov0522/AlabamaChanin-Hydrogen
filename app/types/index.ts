@@ -26,9 +26,9 @@ export interface MetaobjectNode {
 }
 
 /**
- * The shape of the data returned by the DynamicPageSections GraphQL query.
+ * The shape of the data returned by the HomePageSections GraphQL query.
  */
-export interface DynamicPageSectionsData {
+export interface HomePageSectionsData {
   metaobject?: {
     fields: MetaobjectField[];
   } | null;

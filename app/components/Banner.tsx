@@ -70,7 +70,7 @@ export function Banner(props: BannerProps) {
         </video>
       )}
 
-      {title && (
+      {title && !text && (
         <div className="absolute inset-0 flex items-center justify-center text-center px-4">
           <h2
             className={classNames(
