@@ -109,8 +109,8 @@ export default function Cart() {
   const cart = useLoaderData<typeof loader>();
 
   return (
-    <div className="cart">
-      <h1>Cart</h1>
+    <div className="cart wrapper">
+      <h1>Shopping Bag</h1>
       <CartMain layout="page" cart={cart} />
     </div>
   );

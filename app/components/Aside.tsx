@@ -61,14 +61,14 @@ export function Aside({
     >
       <button className="close-outside" onClick={close} />
       <aside>
-        <header>
-          <h3>{heading}</h3>
+        <header className="wrapper">
+          {type == 'cart' && <h3>{heading}</h3>}
           <button
-            className="close reset justify-right"
+            className="close reset absolute right-[18px] top-[18px]"
             onClick={close}
             aria-label="Close"
           >
-            <IconClose color="dark" />
+            <IconClose color="neutral" />
           </button>
         </header>
         <main>{children}</main>

@@ -52,7 +52,7 @@ export const Logo: React.FC = () => {
         transform="translate(-11.45 -43.49)"
       />
       <path
-        d="M1474.09,181.1c-6.92,0-29.32.2-29.32.2v-6.09c11,0,16.3-3.27,16.3-9.78,0-7.33-13.24-35.22-13.24-35.22h-50.28s-2.64,7.54-5.5,15.67c-5.49,15.88-5.89,17.92-5.89,20.77,0,5.69,6.91,8.56,16.49,8.56v6.09s-17.72-.2-28.3-.2c-9.37,0-19.74.2-19.74.2v-6.09c7.11,0,11.59-3.27,18.11-14.26,4.89-8.55,15.06-34.4,27.28-65.35,9.57-24,19.94-49.25,21-51.49a22.27,22.27,0,0,1,5.09-.62,24.74,24.74,0,0,1,5.92.62c1.42,3,19.72,48,31.94,77.55,12.42,30.13,21.38,47,25.86,50.28,3.86,2.64,9.77,3.27,9.77,3.27v6.09S1479.19,181.1,1474.09,181.1Zm-51.3-113-21.57,52.72h42.34Z"
+        d="M1474.09,181.1c-6.92,0-29.32.2-29.32.2v-6.09c11,0,16.3-3.27,16.3-9.78,0-7.33-13.24-35.22-13.24-35.22h-50.28s-2.64,7.54-5.5,15.67c-5.49,15.88-5.89,17.92-5.89,20.77,0,5.69,6.91,8.56,16.49,8.56v6.09s-17.72-.2-28.3-.2c-9.37,0-19.74.2-19.74.2v-6.09c7.11,0,11.59-3.27,18.11-14.26,4.89-8.55,15.06-34.4,27.28-65.35,9.57-24,19.94-49.25,21-51.49,a22.27,22.27,0,0,1,5.09-.62,24.74,24.74,0,0,1,5.92.62c1.42,3,19.72,48,31.94,77.55,12.42,30.13,21.38,47,25.86,50.28,3.86,2.64,9.77,3.27,9.77,3.27v6.09S1479.19,181.1,1474.09,181.1Zm-51.3-113-21.57,52.72h42.34Z"
         transform="translate(-11.45 -43.49)"
       />
       <path
@@ -119,7 +119,7 @@ export function IconArrow({
     <svg
       xmlns="http://www.w3.org/2000/svg"
       viewBox="0 0 24 24"
-      fill={color === 'dark' ? '#000000' : '#ffffff'}
+      style={{fill: `var(--color-${color})`}}
       {...props}
     >
       <path d="M9.29 6.71a1 1 0 011.42-1.42l5 5a1 1 0 010 1.42l-5 5a1 1 0 11-1.42-1.42L13.59 12 9.29 6.71z" />
@@ -127,19 +127,18 @@ export function IconArrow({
   );
 }
 
-export const IconStar: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconStar: React.FC<{
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  size?: number;
+}> = ({color = 'primary', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className={classNames(
-        'w-6 h-6',
-        color === 'dark' ? 'stroke-black' : 'stroke-white',
-      )}
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
       <path
@@ -151,19 +150,19 @@ export const IconStar: React.FC<{color?: 'dark' | 'light'}> = ({
   );
 };
 
-export const IconUser: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconUser: React.FC<{
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  size?: number;
+}> = ({color = 'primary', size = 6}) => {
+  console.log(`color >>> `, color);
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className={classNames(
-        'w-6 h-6',
-        color === 'dark' ? 'stroke-black' : 'stroke-white',
-      )}
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
       <path
@@ -175,19 +174,18 @@ export const IconUser: React.FC<{color?: 'dark' | 'light'}> = ({
   );
 };
 
-export const IconBag: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconBag: React.FC<{
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  size?: number;
+}> = ({color = 'primary', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className={classNames(
-        'w-6 h-6',
-        color === 'dark' ? 'stroke-black' : 'stroke-white',
-      )}
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
       <path
@@ -199,19 +197,18 @@ export const IconBag: React.FC<{color?: 'dark' | 'light'}> = ({
   );
 };
 
-export const IconCart: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconCart: React.FC<{
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  size?: number;
+}> = ({color = 'primary', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       strokeWidth="1"
-      className={classNames(
-        'w-6 h-6',
-        color === 'dark' ? 'stroke-black' : 'stroke-white',
-      )}
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
       <path
@@ -224,19 +221,17 @@ export const IconCart: React.FC<{color?: 'dark' | 'light'}> = ({
 };
 
 export const IconSearch: React.FC<{
-  color?: 'dark' | 'light';
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
   size?: number;
-}> = ({color = 'light', size = 6}) => {
+}> = ({color = 'primary', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      viewBox="0 0 6 6"
+      viewBox="0 0 24 24"
       strokeWidth="1"
-      className={classNames(
-        `w-[${size}px] h-[${size}px]`,
-        color === 'dark' ? 'stroke-black' : 'stroke-white',
-      )}
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
       <path
@@ -248,22 +243,21 @@ export const IconSearch: React.FC<{
   );
 };
 
-export const IconClose: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconClose: React.FC<{
+  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  size?: number;
+}> = ({color = 'primary', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      viewBox="0 0 14 14"
-      className={classNames(
-        'w-[14px] h-[14px]',
-        color === 'dark' ? 'stroke-neutral' : 'stroke-white',
-      )}
+      viewBox="0 0 24 24"
+      style={{stroke: `var(--color-${color})`}}
+      className={`w-${size} h-${size}`}
       role="presentation"
     >
-      <line x1="0" y1="0" x2="14" y2="14" strokeWidth="1" />
-      <line x1="14" y1="0" x2="0" y2="14" strokeWidth="1" />
+      <line x1="0" y1="0" x2="24" y2="24" strokeWidth="1" />
+      <line x1="24" y1="0" x2="0" y2="24" strokeWidth="1" />
     </svg>
   );
 };
