@@ -18,10 +18,8 @@
   /* Colors */
   --color-primary: #ffffff;
   --color-secondary: #ebebeb;
-  --color-neutral: #989898;
+  --color-tertiary: #989898;
   --color-text: #000000;
-  --color-B5B9A0: #b5b9a0;
-  --color-f7f7f7: #f7f7f7;
 
   /* Font sizes */
   --text-xxs: 1rem;
@@ -43,13 +41,17 @@
     font-family: var(--font-body);
   }
 
+  .wrapper-sm {
+    @apply px-5 mx-auto max-w-[1024px];
+  }
+
+  .wrapper-md {
+    @apply px-5 mx-auto max-w-[1280px];
+  }
+
   @media (max-width: 1024px) {
     .wrapper {
       @apply px-5;
     }
-  }
-
-  .wrapper-sm {
-    @apply px-5 mx-auto;
   }
 }

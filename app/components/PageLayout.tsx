@@ -89,7 +89,7 @@ function SearchAside() {
                 className="flex-1 h-16"
               />
               <button onClick={goToSearch} className="h-16">
-                <IconSearch color="neutral" size={10} />
+                <IconSearch color="secondary" size={10} />
               </button>
             </div>
           )}

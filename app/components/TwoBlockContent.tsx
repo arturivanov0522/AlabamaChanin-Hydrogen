@@ -7,7 +7,7 @@ import type {TwoBlockContentProps} from '../types/index';
  */
 export function TwoBlockContent({block1, block2}: TwoBlockContentProps) {
   return (
-    <div className="two-block-content">
+    <div className="two-block-content wrapper-md">
       {block1 && <RichText data={block1!} />}
       {block2 && <RichText data={block2!} />}
     </div>

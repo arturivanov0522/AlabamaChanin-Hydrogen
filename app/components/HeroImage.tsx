@@ -15,7 +15,7 @@ export interface HeroImageProps {
  */
 export function HeroImage({image}: HeroImageProps) {
   return (
-    <section className="hero-image">
+    <section className="hero-image wrapper-md">
       <Image data={image} sizes="100vw" />
     </section>
   );

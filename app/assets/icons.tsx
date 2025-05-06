@@ -128,9 +128,9 @@ export function IconArrow({
 }
 
 export const IconStar: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -151,10 +151,9 @@ export const IconStar: React.FC<{
 };
 
 export const IconUser: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
-  console.log(`color >>> `, color);
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -175,9 +174,9 @@ export const IconUser: React.FC<{
 };
 
 export const IconBag: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -198,9 +197,9 @@ export const IconBag: React.FC<{
 };
 
 export const IconCart: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -221,9 +220,9 @@ export const IconCart: React.FC<{
 };
 
 export const IconSearch: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -244,16 +243,16 @@ export const IconSearch: React.FC<{
 };
 
 export const IconClose: React.FC<{
-  color?: 'primary' | 'secondary' | 'neutral' | 'text';
+  color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'primary', size = 6}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
-      style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      stroke={`var(--color-text)`}
+      className={`w-${size} h-${size}]`}
       role="presentation"
     >
       <line x1="0" y1="0" x2="24" y2="24" strokeWidth="1" />

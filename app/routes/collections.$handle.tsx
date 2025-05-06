@@ -9,6 +9,8 @@ import {
 import type {ProductItemFragment} from 'storefrontapi.generated';
 import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import {Banner} from '~/components/Banner';
+import {normalizeFields} from '~/lib/utils';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
@@ -73,13 +75,44 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 export default function Collection() {
   const {collection} = useLoaderData<typeof loader>();
 
+  // Because the collection.metafield is a single object, we need to extract bannerTop and bannerBottom from the collection object directly
+  // So instead, we get them from collection.bannerTop and collection.bannerBottom if they exist
+  // But since we updated the query, we can get them directly from collection.banner_top and collection.banner_bottom metafields
+
+  // So let's extract bannerTop and bannerBottom from collection.banner_top and collection.banner_bottom metafields
+
+  const bannerTopData = collection.bannerTop?.reference?.fields
+    ? normalizeFields(collection.bannerTop.reference.fields)
+    : null;
+
+  const bannerBottomData = collection.bannerBottom?.reference?.fields
+    ? normalizeFields(collection.bannerBottom.reference.fields)
+    : null;
+
   return (
-    <div className="collection">
-      <h1>{collection.title}</h1>
+    <div className="collection wrapper">
+      {bannerTopData && (
+        <Banner
+          title={bannerTopData.title}
+          text={bannerTopData.text}
+          media={bannerTopData.media}
+        />
+      )}
+
+      <h1
+        className="sr-only"
+        aria-label={`Alabama Chanin ${collection.title} Page`}
+      >
+        {collection.title}
+      </h1>
+      {collection.altTitle?.value && (
+        <h2 className="collection-alt-title">{collection.altTitle.value}</h2>
+      )}
+
       <p className="collection-description">{collection.description}</p>
       <PaginatedResourceSection
         connection={collection.products}
-        resourcesClassName="products-grid"
+        resourcesClassName="products-grid flex flex-wrap px-3 xxl:px-6"
       >
         {({node: product, index}) => (
           <ProductItem
@@ -89,6 +122,15 @@ export default function Collection() {
           />
         )}
       </PaginatedResourceSection>
+
+      {bannerBottomData && (
+        <Banner
+          title={bannerBottomData.title}
+          text={bannerBottomData.text}
+          media={bannerBottomData.media}
+        />
+      )}
+
       <Analytics.CollectionView
         data={{
           collection: {
@@ -177,6 +219,49 @@ const COLLECTION_QUERY = `#graphql
       handle
       title
       description
+      altTitle: metafield(namespace: "custom", key: "alt_title") {
+        value
+      }
+      bannerTop: metafield(namespace: "custom", key: "banner_top") {
+        reference {
+          ... on Metaobject {
+            fields {
+              key
+              value
+              reference {
+                ... on MediaImage {
+                  image {
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+      bannerBottom: metafield(namespace: "custom", key: "banner_bottom") {
+        reference {
+          ... on Metaobject {
+            fields {
+              key
+              value
+              reference {
+                ... on MediaImage {
+                  image {
+                    url
+                    altText
+                    width
+                    height
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
       products(
         first: $first,
         last: $last,
