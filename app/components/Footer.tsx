@@ -139,7 +139,7 @@ function FooterMenu({
             prefetch="intent"
             // style={activeLinkStyle}
             to={url}
-            className={`md:!text-[1.1rem] !text-black uppercase`}
+            className={`!text-[0.7rem] md:!text-[1.1rem] !text-black uppercase`}
           >
             {item.title}
           </NavLink>
