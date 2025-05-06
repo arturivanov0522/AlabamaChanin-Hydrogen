@@ -61,6 +61,23 @@ query DynamicPageSections(
                       reference {
                         ...MediaFields
                       }
+                      references(first: 10) {
+                        nodes {
+                          ... on Metaobject {
+                            id
+                            type
+                            handle
+                            fields {
+                              key
+                              type
+                              value
+                              reference {
+                                ...MediaFields
+                              }
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -129,6 +146,23 @@ query PageWithSections(
                       value
                       reference {
                         ...MediaFields
+                      }
+                      references(first: 10) {
+                        nodes {
+                          ... on Metaobject {
+                            id
+                            type
+                            handle
+                            fields {
+                              key
+                              type
+                              value
+                              reference {
+                                ...MediaFields
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }

@@ -3,23 +3,7 @@ import classNames from 'classnames';
 import styles from '~/styles/banner.module.css';
 import {RichText, Image} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
-
-function findFirstLink(node: any): string | null {
-  if (Array.isArray(node)) {
-    for (const child of node) {
-      const url = findFirstLink(child);
-      if (url) return url;
-    }
-  } else if (node && typeof node === 'object') {
-    if (node.type === 'link' && typeof node.url === 'string') {
-      return node.url;
-    }
-    if (node.children) {
-      return findFirstLink(node.children);
-    }
-  }
-  return null;
-}
+import {findFirstLink} from '~/lib/utils';
 
 export interface BannerProps {
   /** Media object for the banner */
@@ -84,6 +68,21 @@ export function Banner(props: BannerProps) {
             type={media.sources?.[0]?.mimeType}
           />
         </video>
+      )}
+
+      {title && (
+        <div className="absolute inset-0 flex items-center justify-center text-center px-4">
+          <h2
+            className={classNames(
+              'text-white',
+              'text-4xl sm:text-4xl md:text-5xl',
+              'leading-tight font-bold',
+              isInverted ? 'text-black' : 'text-white',
+            )}
+          >
+            {title}
+          </h2>
+        </div>
       )}
 
       <figcaption

@@ -337,7 +337,9 @@ function HeaderCtas({
       >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <IconUser color="text" />
+            <div className="w-6 h-6">
+              <IconUser />
+            </div>
           </Await>
         </Suspense>
       </NavLink>
@@ -367,7 +369,7 @@ function HeaderMenuMobileToggle() {
         <span
           className={classNames(
             'block',
-            'w-5',
+            'w-6',
             'h-[1px]',
             'bg-current',
             'mb-[5px]',
@@ -376,14 +378,14 @@ function HeaderMenuMobileToggle() {
         <span
           className={classNames(
             'block',
-            'w-5',
+            'w-6',
             'h-[1px]',
             'bg-current',
             'mb-[5px]',
           )}
         ></span>
         <span
-          className={classNames('block', 'w-5', 'h-[1px]', 'bg-current')}
+          className={classNames('block', 'w-6', 'h-[1px]', 'bg-current')}
         ></span>
       </button>
       <div className={classNames('hidden', 'sm:block')}></div>
@@ -394,8 +396,8 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset" onClick={() => open('search')}>
-      <IconSearch color="text" size={6} />
+    <button className="reset w-6 h-6" onClick={() => open('search')}>
+      <IconSearch />
     </button>
   );
 }
@@ -418,8 +420,9 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <IconBag color="text" />
-      {/* {count === null ? <span>&nbsp;</span> : count} */}
+      <div className="w-6 h-6">
+        <IconBag />
+      </div>
     </a>
   );
 }

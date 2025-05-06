@@ -1,5 +1,5 @@
 :root {
-  --aside-width: 420px;
+  --aside-width: 400px;
   --cart-aside-summary-height-with-discount: 300px;
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
@@ -397,10 +397,10 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .products-grid {
-  display: grid;
+  /* display: grid;
   grid-gap: 1.5rem;
   grid-template-columns: repeat(auto-fit, minmax(var(--grid-item-width), 1fr));
-  margin-bottom: 2rem;
+  margin-bottom: 2rem; */
 }
 
 .product-item img {
