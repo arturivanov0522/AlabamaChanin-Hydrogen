@@ -167,109 +167,160 @@ export function HeaderMenu({
   const [hoveredId, setHoveredId] = useState<string | null>(null);
 
   return (
-    <nav
-      className={classNames(
-        'sm:flex',
-        'sm:justify-center',
-        'sm:items-center',
-        'sm:gap-4',
-        // 'text-11px',
-        'tracking-[1.5px]',
-        'uppercase',
-        viewport === 'desktop' && 'hidden',
-        viewport === 'mobile' && 'py-0 px-8',
-      )}
-      role="navigation"
-    >
-      {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
-        if (!item.url) return null;
-        const url =
-          item.url.includes('myshopify.com') ||
-          item.url.includes(publicStoreDomain) ||
-          item.url.includes(primaryDomainUrl)
-            ? new URL(item.url).pathname
-            : item.url;
-        const hasSubmenu = item.items && item.items.length > 0;
-        return (
-          <div
-            key={item.id}
-            className={classNames('relative', 'header-menu-item-wrapper')}
-            onMouseEnter={() => setHoveredId(item.id)}
-            onMouseLeave={() => setHoveredId(null)}
-          >
-            <NavLink
-              className={classNames(
-                'header-menu-item',
-                'relative',
-                'inline-block',
-                'p-[15px]',
-                'align-middle',
-              )}
-              end
-              onClick={close}
-              prefetch="intent"
-              style={activeLinkStyle}
-              to={url}
+    <>
+      <nav
+        className={classNames(
+          'sm:flex',
+          'sm:justify-center',
+          'sm:items-center',
+          'sm:gap-4',
+          'text-[1.1rem]',
+          'tracking-[1.5px]',
+          'uppercase',
+          'bg-white lg+1:bg-transparent scrollable',
+          viewport === 'desktop' && 'hidden',
+          viewport === 'mobile' && 'px-8 pt-8 pb-16',
+        )}
+        role="navigation"
+      >
+        {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
+          if (!item.url) return null;
+          const url =
+            item.url.includes('myshopify.com') ||
+            item.url.includes(publicStoreDomain) ||
+            item.url.includes(primaryDomainUrl)
+              ? new URL(item.url).pathname
+              : item.url;
+          const hasSubmenu = item.items && item.items.length > 0;
+          return (
+            <div
+              key={item.id}
+              className={classNames('relative', 'header-menu-item-wrapper')}
+              onMouseEnter={() => setHoveredId(item.id)}
+              onMouseLeave={() => setHoveredId(null)}
             >
-              <span className="hover:underline hover:underline-offset-[5px]">
-                {item.title}
-              </span>
-            </NavLink>
-            {hasSubmenu && hoveredId === item.id && (
-              <div
+              <NavLink
                 className={classNames(
-                  'header-submenu',
-                  'absolute',
-                  'top-full',
-                  '-left-8',
-                  'bg-white',
-                  'p-16',
-                  'pt-8',
-                  'z-50',
-                  'flex',
-                  'flex-col',
-                  'min-w-[350px]',
-                  'bg-red-50',
+                  'header-menu-item',
+                  'relative',
+                  'inline-block',
+                  'p-[15px]',
+                  'align-middle',
+                  'sm:p-[10px]',
                 )}
+                end
+                onClick={close}
+                prefetch="intent"
+                style={activeLinkStyle}
+                to={url}
               >
-                {item.items.map((subItem) => {
-                  const isSpacer = subItem.title.startsWith('(SPACER) ');
-                  const title = isSpacer
-                    ? subItem.title.replace('(SPACER) ', '')
-                    : subItem.title;
-                  const subUrl =
-                    subItem.url?.includes('myshopify.com') ||
-                    subItem.url?.includes(publicStoreDomain) ||
-                    subItem.url?.includes(primaryDomainUrl)
-                      ? new URL(subItem.url).pathname
-                      : subItem.url;
-                  return isSpacer ? (
-                    <div
-                      key={subItem.id}
-                      className="mt-12 mb-4 font-semibold header-submenu-heading"
-                    >
-                      {title}
-                    </div>
-                  ) : (
-                    <NavLink
-                      key={subItem.id}
-                      className={classNames('header-submenu-item', 'py-[5px]')}
-                      end
-                      onClick={close}
-                      prefetch="intent"
-                      style={activeLinkStyle}
-                      to={subUrl || '/'}
-                    >
-                      {title}
-                    </NavLink>
-                  );
-                })}
-              </div>
+                <span className="hover:underline hover:underline-offset-[5px]">
+                  {item.title}
+                </span>
+              </NavLink>
+              {hasSubmenu && hoveredId === item.id && (
+                <div
+                  className={classNames(
+                    'header-submenu',
+                    'absolute',
+                    'top-full',
+                    '-left-8',
+                    'bg-white',
+                    'p-16',
+                    'pt-8',
+                    'z-50',
+                    'flex',
+                    'flex-col',
+                    'min-w-[350px]',
+                    'bg-red-50',
+                  )}
+                >
+                  {item.items.map((subItem) => {
+                    const isSpacer = subItem.title.startsWith('(SPACER) ');
+                    const title = isSpacer
+                      ? subItem.title.replace('(SPACER) ', '')
+                      : subItem.title;
+                    const subUrl =
+                      subItem.url?.includes('myshopify.com') ||
+                      subItem.url?.includes(publicStoreDomain) ||
+                      subItem.url?.includes(primaryDomainUrl)
+                        ? new URL(subItem.url).pathname
+                        : subItem.url;
+                    return isSpacer ? (
+                      <div
+                        key={subItem.id}
+                        className="mt-12 mb-4 font-semibold header-submenu-heading"
+                      >
+                        {title}
+                      </div>
+                    ) : (
+                      <NavLink
+                        key={subItem.id}
+                        className={classNames(
+                          'header-submenu-item',
+                          'py-[5px]',
+                        )}
+                        end
+                        onClick={close}
+                        prefetch="intent"
+                        style={activeLinkStyle}
+                        to={subUrl || '/'}
+                      >
+                        {title}
+                      </NavLink>
+                    );
+                  })}
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </nav>
+
+      {viewport === 'mobile' && (
+        <div
+          className={`block flex-1 lg+1:hidden px-5 pt-12 sm:pr-5 pb-5 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
+        >
+          <p className={classNames(`uppercase tracking-xwide sm:text-11px`)}>
+            Speak with a stylist
+          </p>
+          <p className={classNames(`lg:text-base pt-1 font-book sm:text-13px`)}>
+            Monday - Friday 8:00 am - 5:00 pm CT
+          </p>
+          <p
+            className={classNames(
+              `lg:text-base pt-1 pb-4 font-book sm:text-13px`,
             )}
-          </div>
-        );
-      })}
-    </nav>
+          >
+            Email us anytime:{' '}
+            <a href="mailto:office@alabamachanin.com">
+              office@alabamachanin.com
+            </a>
+          </p>
+          <a
+            className="w-full"
+            href="mailto:office@alabamachanin.com"
+            aria-label="Say hello"
+          >
+            <span
+              className={classNames(
+                `uppercase tracking-xwide leading-none sm:text-11px`,
+              )}
+            >
+              Say hello
+            </span>
+            <img
+              className={`inline ml-2`}
+              src="/assets/cta-arrow@2x.png"
+              width="16"
+              height="auto"
+              alt="Call to action arrow icon"
+              role="presentation"
+            />
+          </a>
+        </div>
+      )}
+    </>
   );
 }
 

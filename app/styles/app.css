@@ -1,9 +1,9 @@
 :root {
-  --aside-width: 400px;
+  --aside-width: 420px;
   --cart-aside-summary-height-with-discount: 300px;
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
-  --header-height: 64px;
+  --header-height: 52px;
   --color-dark: #000;
   --color-light: #fff;
 }
@@ -41,7 +41,6 @@ aside {
 
 aside header {
   align-items: center;
-  border-bottom: 1px solid var(--color-dark);
   display: flex;
   height: var(--header-height);
   justify-content: space-between;
@@ -49,6 +48,8 @@ aside header {
 }
 
 aside header h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
   margin: 0;
 }
 
@@ -67,10 +68,6 @@ aside header .close:hover {
 aside header h2 {
   margin-bottom: 0.6rem;
   margin-top: 0;
-}
-
-aside main {
-  margin: 1rem;
 }
 
 aside p {
@@ -290,6 +287,11 @@ button.reset:hover:not(:has(> *)) {
   background: var(--color-light);
   position: sticky;
   top: 0;
+}
+
+.predictive-search-form input {
+  appearance: none;
+  border: 0;
 }
 
 .predictive-search-result {

@@ -88,7 +88,7 @@ function SearchResultsPredictiveArticles({
   if (!articles.length) return null;
 
   return (
-    <div className="predictive-search-result" key="articles">
+    <div className="predictive-search-result" key="articles" className="py-8">
       <h5>Articles</h5>
       <ul>
         {articles.map((article) => {

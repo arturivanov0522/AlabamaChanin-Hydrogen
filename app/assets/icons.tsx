@@ -223,17 +223,18 @@ export const IconCart: React.FC<{color?: 'dark' | 'light'}> = ({
   );
 };
 
-export const IconSearch: React.FC<{color?: 'dark' | 'light'}> = ({
-  color = 'light',
-}) => {
+export const IconSearch: React.FC<{
+  color?: 'dark' | 'light';
+  size?: number;
+}> = ({color = 'light', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
-      viewBox="0 0 24 24"
+      viewBox="0 0 6 6"
       strokeWidth="1"
       className={classNames(
-        'w-6 h-6',
+        `w-[${size}px] h-[${size}px]`,
         color === 'dark' ? 'stroke-black' : 'stroke-white',
       )}
       role="presentation"
@@ -243,6 +244,26 @@ export const IconSearch: React.FC<{color?: 'dark' | 'light'}> = ({
         strokeLinejoin="round"
         d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"
       />
+    </svg>
+  );
+};
+
+export const IconClose: React.FC<{color?: 'dark' | 'light'}> = ({
+  color = 'light',
+}) => {
+  return (
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="none"
+      viewBox="0 0 14 14"
+      className={classNames(
+        'w-[14px] h-[14px]',
+        color === 'dark' ? 'stroke-neutral' : 'stroke-white',
+      )}
+      role="presentation"
+    >
+      <line x1="0" y1="0" x2="14" y2="14" strokeWidth="1" />
+      <line x1="14" y1="0" x2="0" y2="14" strokeWidth="1" />
     </svg>
   );
 };
