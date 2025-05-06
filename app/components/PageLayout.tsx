@@ -75,7 +75,6 @@ function SearchAside() {
   return (
     <Aside type="search" heading="SEARCH">
       <div className="predictive-search wrapper">
-        <br />
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <div className="flex items-center gap-2">
@@ -89,8 +88,8 @@ function SearchAside() {
                 list={queriesDatalistId}
                 className="flex-1 h-16"
               />
-              <button onClick={goToSearch} className="h-16 px-4">
-                <IconSearch color="dark" size="16" />
+              <button onClick={goToSearch} className="h-16">
+                <IconSearch color="neutral" size={10} />
               </button>
             </div>
           )}

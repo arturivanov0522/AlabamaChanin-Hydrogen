@@ -44,7 +44,6 @@ aside header {
   display: flex;
   height: var(--header-height);
   justify-content: space-between;
-  padding: 0 20px;
 }
 
 aside header h3 {
@@ -53,7 +52,7 @@ aside header h3 {
   margin: 0;
 }
 
-aside header .close {
+/* aside header .close {
   font-weight: bold;
   opacity: 0.8;
   text-decoration: none;
@@ -63,7 +62,7 @@ aside header .close {
 
 aside header .close:hover {
   opacity: 1;
-}
+} */
 
 aside header h2 {
   margin-bottom: 0.6rem;

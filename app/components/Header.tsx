@@ -222,9 +222,7 @@ export function HeaderMenu({
                 <div
                   className={classNames(
                     'header-submenu',
-                    'absolute',
                     'top-full',
-                    '-left-8',
                     'bg-white',
                     'p-16',
                     'pt-8',
@@ -233,6 +231,7 @@ export function HeaderMenu({
                     'flex-col',
                     'min-w-[350px]',
                     'bg-red-50',
+                    viewport === 'desktop' && 'absolute -left-8',
                   )}
                 >
                   {item.items.map((subItem) => {
@@ -338,7 +337,7 @@ function HeaderCtas({
       >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <IconUser color="dark" />
+            <IconUser color="text" />
           </Await>
         </Suspense>
       </NavLink>
@@ -396,7 +395,7 @@ function SearchToggle() {
   const {open} = useAside();
   return (
     <button className="reset" onClick={() => open('search')}>
-      <IconSearch color="dark" />
+      <IconSearch color="text" size={6} />
     </button>
   );
 }
@@ -419,7 +418,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <IconBag color="dark" />
+      <IconBag color="text" />
       {/* {count === null ? <span>&nbsp;</span> : count} */}
     </a>
   );
