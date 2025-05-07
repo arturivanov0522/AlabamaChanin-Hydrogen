@@ -5,6 +5,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import {IconClose} from '~/assets/icons';
 
 type AsideType = 'search' | 'cart' | 'mobile' | 'closed';
 type AsideContextValue = {
@@ -60,10 +61,14 @@ export function Aside({
     >
       <button className="close-outside" onClick={close} />
       <aside>
-        <header>
-          {/* <h3>{heading}</h3> */}
-          <button className="close reset" onClick={close} aria-label="Close">
-            &times;
+        <header className="wrapper">
+          {type == 'cart' && <h3>{heading}</h3>}
+          <button
+            className="close reset absolute right-[18px] top-[18px] w-6 h-6"
+            onClick={close}
+            aria-label="Close"
+          >
+            <IconClose color="text" />
           </button>
         </header>
         <main>{children}</main>

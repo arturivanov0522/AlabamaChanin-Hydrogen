@@ -14,6 +14,7 @@ import {
   SearchFormPredictive,
 } from '~/components/SearchFormPredictive';
 import {SearchResultsPredictive} from '~/components/SearchResultsPredictive';
+import {IconSearch} from '~/assets/icons';
 
 interface PageLayoutProps {
   cart: Promise<CartApiQueryFragment | null>;
@@ -73,11 +74,10 @@ function SearchAside() {
   const queriesDatalistId = useId();
   return (
     <Aside type="search" heading="SEARCH">
-      <div className="predictive-search">
-        <br />
+      <div className="predictive-search wrapper">
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
-            <>
+            <div className="flex items-center gap-2">
               <input
                 name="q"
                 onChange={fetchResults}
@@ -86,10 +86,12 @@ function SearchAside() {
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
+                className="flex-1 h-16"
               />
-              &nbsp;
-              <button onClick={goToSearch}>Search</button>
-            </>
+              <button onClick={goToSearch} className="h-16">
+                <IconSearch color="secondary" size={10} />
+              </button>
+            </div>
           )}
         </SearchFormPredictive>
 

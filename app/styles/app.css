@@ -3,7 +3,7 @@
   --cart-aside-summary-height-with-discount: 300px;
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
-  --header-height: 64px;
+  --header-height: 52px;
   --color-dark: #000;
   --color-light: #fff;
 }
@@ -41,18 +41,18 @@ aside {
 
 aside header {
   align-items: center;
-  border-bottom: 1px solid var(--color-dark);
   display: flex;
   height: var(--header-height);
   justify-content: space-between;
-  padding: 0 20px;
 }
 
 aside header h3 {
+  font-size: 1.5rem;
+  font-weight: 400;
   margin: 0;
 }
 
-aside header .close {
+/* aside header .close {
   font-weight: bold;
   opacity: 0.8;
   text-decoration: none;
@@ -62,15 +62,11 @@ aside header .close {
 
 aside header .close:hover {
   opacity: 1;
-}
+} */
 
 aside header h2 {
   margin-bottom: 0.6rem;
   margin-top: 0;
-}
-
-aside main {
-  margin: 1rem;
 }
 
 aside p {
@@ -292,6 +288,11 @@ button.reset:hover:not(:has(> *)) {
   top: 0;
 }
 
+.predictive-search-form input {
+  appearance: none;
+  border: 0;
+}
+
 .predictive-search-result {
   margin-bottom: 2rem;
 }
@@ -396,10 +397,10 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .products-grid {
-  display: grid;
+  /* display: grid;
   grid-gap: 1.5rem;
   grid-template-columns: repeat(auto-fit, minmax(var(--grid-item-width), 1fr));
-  margin-bottom: 2rem;
+  margin-bottom: 2rem; */
 }
 
 .product-item img {
