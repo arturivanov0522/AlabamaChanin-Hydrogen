@@ -90,7 +90,7 @@ export default function Collection() {
     : null;
 
   return (
-    <div className="collection wrapper">
+    <div className="collection">
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -122,7 +122,6 @@ export default function Collection() {
           />
         )}
       </PaginatedResourceSection>
-
       {bannerBottomData && (
         <Banner
           title={bannerBottomData.title}

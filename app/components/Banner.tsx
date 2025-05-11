@@ -108,7 +108,7 @@ export function Banner(props: BannerProps) {
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
                 return (
-                  <Tag className="pb-3 text-4xl leading-tight banner-heading">
+                  <Tag className="text-lg leading-5 lg:text-4xl font-light">
                     {node.children}
                   </Tag>
                 );
