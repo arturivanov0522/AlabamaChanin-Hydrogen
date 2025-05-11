@@ -1,11 +1,11 @@
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {DYNAMIC_PAGE_SECTIONS_QUERY} from '~/graphql/PageQueries';
-import type {DynamicPageSectionsData, MetaobjectField} from '~/types/index';
+import {HOME_PAGE_SECTIONS_QUERY} from '~/graphql/PageQueries';
+import type {HomePageSectionsData, MetaobjectField} from '~/types/index';
 import {PageSections} from '~/components/PageSections';
 
 export type IndexLoaderData = {
-  homepageSections: DynamicPageSectionsData;
+  homepageSections: HomePageSectionsData;
 };
 
 export const meta: MetaFunction = () => {
@@ -16,7 +16,7 @@ export async function loader({
   context,
 }: LoaderFunctionArgs): Promise<IndexLoaderData> {
   const homepageSections = await context.storefront.query(
-    DYNAMIC_PAGE_SECTIONS_QUERY,
+    HOME_PAGE_SECTIONS_QUERY,
     {
       variables: {
         metaobjectType: 'home_page',

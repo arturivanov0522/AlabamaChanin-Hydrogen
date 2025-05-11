@@ -46,19 +46,19 @@ export function Footer({
 }
 
 function BackToTop() {
-  const [isVisible, setIsVisible] = useState(false);
-  useEffect(() => {
-    function toggleVisibility() {
-      if (window.scrollY > 300) {
-        setIsVisible(true);
-      } else {
-        setIsVisible(false);
-      }
-    }
+  const [isVisible, setIsVisible] = useState(true);
+  // useEffect(() => {
+  //   function toggleVisibility() {
+  //     if (window.scrollY > 300) {
+  //       setIsVisible(true);
+  //     } else {
+  //       setIsVisible(false);
+  //     }
+  //   }
 
-    window.addEventListener('scroll', toggleVisibility);
-    return () => window.removeEventListener('scroll', toggleVisibility);
-  }, []);
+  //   window.addEventListener('scroll', toggleVisibility);
+  //   return () => window.removeEventListener('scroll', toggleVisibility);
+  // }, []);
 
   const scrollToTop = () => {
     window.scrollTo({
@@ -76,20 +76,20 @@ function BackToTop() {
             'flex',
             'items-end',
             'justify-center',
-            'md:justify-end',
-            'text-[0.9rem]',
-            'md:text-[1.1rem]',
+            'sm:justify-end',
+            'tracking-[1.4px]',
+            'text-[1.1rem]',
             'text-center',
-            'mt-[10px]',
+            'max-sm:mt-[18px]',
             'uppercase',
             'w-full',
-            'md:px-[8px]',
-            'md:mt-[16px]',
-            'md:py-[12px]'
+            'sm:px-[8px]',
+            'sm:mt-[16px]',
+            'sm:py-[12px]'
           )}
         >
           Back to Top
-          <img src="/assets/back-to-top-arrow@2x.png" className='w-[12px] ml-[2px] md:ml-[5px]' alt="Back To Top Icon"/>
+          <img src="/assets/back-to-top-arrow@2x.png" className='w-[12px] ml-[2px] sm:ml-[5px]' alt="Back To Top Icon"/>
         </button>
       )}
     </>
@@ -109,12 +109,20 @@ function FooterMenu({
   return (
     <nav 
       className={classNames(
-        'footer-menu',
+        'flex',
         'flex-col',
         'items-center',
-        'md:flex-row',
-        'md:w-[60%]',
-        'md:justify-end'
+        'sm:flex-row',
+        'sm:w-[60%]',
+        'sm:justify-end',
+        'text-[1.1rem]',
+        'tracking-[1.925px]',
+        'gap-0',
+        'sm:gap-[15px]',
+        'uppercase',
+        'font-[var(--font-primary)]',
+        'max-sm:my-[30px]',
+        'max-sm:py-0'
       )} 
       role="navigation"
     >
@@ -137,9 +145,9 @@ function FooterMenu({
             end
             key={item.id}
             prefetch="intent"
-            // style={activeLinkStyle}
+            style={activeLinkStyle}
             to={url}
-            className={`md:!text-[1.1rem] !text-black uppercase`}
+            className="!text-black max-sm:mb-[15px] font-normal"
           >
             {item.title}
           </NavLink>
