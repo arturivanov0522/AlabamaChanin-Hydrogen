@@ -21,7 +21,7 @@ export function PaginatedResourceSection<NodesType>({
         );
 
         return (
-          <div>
+          <div className="wrapper">
             <PreviousLink>
               {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
             </PreviousLink>
