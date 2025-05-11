@@ -49,18 +49,20 @@ export function Newsletter() {
               onChange={(e) => setEmail(e.target.value)}
               className={classNames(
                 'w-full',
-                '!border-b-black',
+                '!border-b-gray-500',
                 '!border-t-transparent',
                 '!border-l-transparent',
                 '!border-r-transparent',
                 '!rounded-none',
                 'text-[1.2rem]',
-                'font-semibold',
+                'font-normal',
                 'outline-none',
                 'px-[4px]',
                 '!py-[5px]',
+                'tracking-[1.4px]',
                 'leading-[1]',
-                'placeholder:uppercase'
+                'uppercase',
+                'font-[var(--font-primary)]'
               )}
             />
             <button type="submit" className={classNames(
@@ -71,7 +73,7 @@ export function Newsletter() {
                 'right-3',
                 'top-1/2',
                 '-translate-y-1/2',
-                'font-semibold'
+                'font-normal'
             )}>
               Submit
             </button>

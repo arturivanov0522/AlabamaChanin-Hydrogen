@@ -1,4 +1,4 @@
-export const DYNAMIC_PAGE_SECTIONS_QUERY = `#graphql
+export const HOME_PAGE_SECTIONS_QUERY = `#graphql
 fragment MediaFields on Media {
   ... on MediaImage {
     __typename
@@ -18,7 +18,7 @@ fragment MediaFields on Media {
   }
 }
 
-query DynamicPageSections(
+query HomePageSections(
   $metaobjectType: String!
   $handle: String!
   $country: CountryCode
@@ -60,6 +60,23 @@ query DynamicPageSections(
                       value
                       reference {
                         ...MediaFields
+                      }
+                      references(first: 10) {
+                        nodes {
+                          ... on Metaobject {
+                            id
+                            type
+                            handle
+                            fields {
+                              key
+                              type
+                              value
+                              reference {
+                                ...MediaFields
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
@@ -129,6 +146,23 @@ query PageWithSections(
                       value
                       reference {
                         ...MediaFields
+                      }
+                      references(first: 10) {
+                        nodes {
+                          ... on Metaobject {
+                            id
+                            type
+                            handle
+                            fields {
+                              key
+                              type
+                              value
+                              reference {
+                                ...MediaFields
+                              }
+                            }
+                          }
+                        }
                       }
                     }
                   }
