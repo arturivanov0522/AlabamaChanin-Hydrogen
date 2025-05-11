@@ -118,11 +118,38 @@ export function IconArrow({
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
-      viewBox="0 0 24 24"
-      style={{fill: `var(--color-${color})`}}
       {...props}
+      width="14"
+      height="8"
+      viewBox="0 0 14 8"
+      fill="none"
+      style={{fill: `var(--color-${color})`}}
     >
-      <path d="M9.29 6.71a1 1 0 011.42-1.42l5 5a1 1 0 010 1.42l-5 5a1 1 0 11-1.42-1.42L13.59 12 9.29 6.71z" />
+      <line
+        x1="0"
+        y1="4"
+        x2="11"
+        y2="4"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+
+      <line
+        x1="11"
+        y1="4"
+        x2="8"
+        y2="1"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
+      <line
+        x1="11"
+        y1="4"
+        x2="8"
+        y2="7"
+        stroke="currentColor"
+        strokeWidth="1"
+      />
     </svg>
   );
 }

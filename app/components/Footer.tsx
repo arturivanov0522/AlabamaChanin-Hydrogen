@@ -2,7 +2,8 @@ import {Suspense, useEffect, useState} from 'react';
 import {Await, NavLink} from '@remix-run/react';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
 import classNames from 'classnames';
-import { Newsletter } from './Newsletter';
+import {Newsletter} from './Newsletter';
+import {IconArrow} from '~/assets/icons';
 
 interface FooterProps {
   footer: Promise<FooterQuery | null>;
@@ -19,25 +20,27 @@ export function Footer({
     <Suspense>
       <Await resolve={footerPromise}>
         {(footer) => (
-          <footer className={classNames(
-            'mt-auto',
-            'bg-transparent',
-            'border-gray-200',
-            'border-t',
-            'md:px-[34px]'
-          )}>
-          <BackToTop></BackToTop>
-
-          <div className='flex flex-col md:flex-row'>
-            <Newsletter></Newsletter>
-            {footer?.menu && header.shop.primaryDomain?.url && (
-              <FooterMenu
-                menu={footer.menu}
-                primaryDomainUrl={header.shop.primaryDomain.url}
-                publicStoreDomain={publicStoreDomain}
-              />
+          <footer
+            className={classNames(
+              'mt-auto',
+              'bg-transparent',
+              'border-gray-200',
+              'border-t',
+              'md:px-[34px]',
             )}
-          </div>
+          >
+            <BackToTop></BackToTop>
+
+            <div className="flex flex-col md:flex-row my-10">
+              <Newsletter></Newsletter>
+              {footer?.menu && header.shop.primaryDomain?.url && (
+                <FooterMenu
+                  menu={footer.menu}
+                  primaryDomainUrl={header.shop.primaryDomain.url}
+                  publicStoreDomain={publicStoreDomain}
+                />
+              )}
+            </div>
           </footer>
         )}
       </Await>
@@ -47,19 +50,6 @@ export function Footer({
 
 function BackToTop() {
   const [isVisible, setIsVisible] = useState(true);
-  // useEffect(() => {
-  //   function toggleVisibility() {
-  //     if (window.scrollY > 300) {
-  //       setIsVisible(true);
-  //     } else {
-  //       setIsVisible(false);
-  //     }
-  //   }
-
-  //   window.addEventListener('scroll', toggleVisibility);
-  //   return () => window.removeEventListener('scroll', toggleVisibility);
-  // }, []);
-
   const scrollToTop = () => {
     window.scrollTo({
       top: 0,
@@ -74,22 +64,17 @@ function BackToTop() {
           onClick={scrollToTop}
           className={classNames(
             'flex',
-            'items-end',
-            'justify-center',
-            'sm:justify-end',
-            'tracking-[1.4px]',
-            'text-[1.1rem]',
-            'text-center',
-            'max-sm:mt-[18px]',
-            'uppercase',
+            'items-center',
+            'justify-end',
             'w-full',
-            'sm:px-[8px]',
-            'sm:mt-[16px]',
-            'sm:py-[12px]'
+            'title-small',
+            'my-12',
+            'gap-2',
+            'cursor-pointer',
           )}
         >
           Back to Top
-          <img src="/assets/back-to-top-arrow@2x.png" className='w-[12px] ml-[2px] sm:ml-[5px]' alt="Back To Top Icon"/>
+          <IconArrow color="dark" aria-hidden="true" className="-rotate-90" />
         </button>
       )}
     </>
@@ -105,9 +90,8 @@ function FooterMenu({
   primaryDomainUrl: FooterProps['header']['shop']['primaryDomain']['url'];
   publicStoreDomain: string;
 }) {
-
   return (
-    <nav 
+    <nav
       className={classNames(
         'flex',
         'flex-col',
@@ -122,8 +106,8 @@ function FooterMenu({
         'uppercase',
         'font-[var(--font-primary)]',
         'max-sm:my-[30px]',
-        'max-sm:py-0'
-      )} 
+        'max-sm:py-0',
+      )}
       role="navigation"
     >
       {(menu || FALLBACK_FOOTER_MENU).items.map((item) => {
@@ -137,7 +121,13 @@ function FooterMenu({
             : item.url;
         const isExternal = !url.startsWith('/');
         return isExternal ? (
-          <a href={url} key={item.id} rel="noopener noreferrer" target="_blank" className='!text-black md:!text-[1.1rem] uppercase'>
+          <a
+            href={url}
+            key={item.id}
+            rel="noopener noreferrer"
+            target="_blank"
+            className="!text-black md:!text-[1.1rem] uppercase"
+          >
             {item.title}
           </a>
         ) : (

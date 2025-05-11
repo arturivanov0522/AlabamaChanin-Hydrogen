@@ -15,7 +15,7 @@ export interface HeroImageProps {
  */
 export function HeroImage({image}: HeroImageProps) {
   return (
-    <section className="hero-image wrapper-md">
+    <section className="hero-image wrapper-md py-8 px-20">
       <Image data={image} sizes="100vw" />
     </section>
   );
