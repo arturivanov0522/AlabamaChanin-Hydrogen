@@ -74,9 +74,7 @@ export function Banner(props: BannerProps) {
         <div className="absolute inset-0 flex items-center justify-center text-center px-4">
           <h2
             className={classNames(
-              'text-white',
-              'text-4xl sm:text-4xl md:text-5xl',
-              'leading-tight font-bold',
+              'text-4xl sm:text-4xl md:text-5xl leading-tight',
               isInverted ? 'text-black' : 'text-white',
             )}
           >
@@ -108,7 +106,7 @@ export function Banner(props: BannerProps) {
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
                 return (
-                  <Tag className="text-lg leading-5 lg:text-4xl font-light">
+                  <Tag className="text-5xl sm:text-4xl md:text-6xl mb-4">
                     {node.children}
                   </Tag>
                 );
@@ -117,14 +115,11 @@ export function Banner(props: BannerProps) {
                 return (
                   <a
                     href={node.url}
-                    className="uppercase sm:text-10px md:text-xxs font-secondary tracking-xwide"
+                    className="title-small flex items-center gap-2"
                   >
                     {node.children}
                     <IconArrow
-                      width={12}
-                      height={12}
                       color={isInverted ? 'dark' : 'light'}
-                      className="inline sm:ml-3"
                       aria-hidden="true"
                     />
                   </a>
