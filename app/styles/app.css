@@ -404,7 +404,7 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .product-item img {
-  height: auto;
+  /* height: auto; */
   width: 100%;
 }
 

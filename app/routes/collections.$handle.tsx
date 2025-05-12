@@ -38,7 +38,7 @@ async function loadCriticalData({
   const {handle} = params;
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 8,
+    pageBy: 24,
   });
 
   if (!handle) {
@@ -74,6 +74,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 
 export default function Collection() {
   const {collection} = useLoaderData<typeof loader>();
+  const currentCollectionHandle = collection.handle;
 
   // Because the collection.metafield is a single object, we need to extract bannerTop and bannerBottom from the collection object directly
   // So instead, we get them from collection.bannerTop and collection.bannerBottom if they exist
@@ -99,26 +100,32 @@ export default function Collection() {
         />
       )}
 
-      <h1
-        className="sr-only"
-        aria-label={`Alabama Chanin ${collection.title} Page`}
-      >
-        {collection.title}
-      </h1>
-      {collection.altTitle?.value && (
-        <h2 className="collection-alt-title">{collection.altTitle.value}</h2>
-      )}
-
-      <p className="collection-description">{collection.description}</p>
-      <PaginatedResourceSection
+      <div className="my-24 wrapper grid grid-cols-2 ">
+        <h1
+          className="sr-only"
+          aria-label={`Alabama Chanin ${collection.title} Page`}
+        >
+          {collection.title}
+        </h1>
+        {collection.altTitle?.value && (
+          <h2 className="title-xl">{collection.altTitle.value}</h2>
+        )}
+        <p className="collection-description">{collection.description}</p>
+      </div>
+      <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="products-grid flex flex-wrap px-3 xxl:px-6"
+        resourcesClassName="products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
       >
         {({node: product, index}) => (
           <ProductItem
             key={product.id}
             product={product}
-            loading={index < 8 ? 'eager' : undefined}
+            loading={index < 24 ? 'eager' : undefined}
+            isAltLayout={
+              product.collectionsAltLayout?.references?.nodes?.some(
+                (node: any) => node.handle === currentCollectionHandle,
+              ) ?? false
+            }
           />
         )}
       </PaginatedResourceSection>
@@ -145,31 +152,52 @@ export default function Collection() {
 function ProductItem({
   product,
   loading,
+  isAltLayout = false,
 }: {
   product: ProductItemFragment;
   loading?: 'eager' | 'lazy';
+  isAltLayout?: boolean;
 }) {
   const variantUrl = useVariantUrl(product.handle);
+  const altDoubleImage = isAltLayout
+    ? product.images?.nodes?.find((img: any) =>
+        img.altText?.toLowerCase().includes('double'),
+      )
+    : null;
+  const displayImage = altDoubleImage ?? product.featuredImage;
+
   return (
     <Link
-      className="product-item"
+      className={`product-item h-full flex flex-col ${isAltLayout ? 'alt-layout col-span-2' : ''}`}
       key={product.id}
       prefetch="intent"
       to={variantUrl}
     >
-      {product.featuredImage && (
-        <Image
-          alt={product.featuredImage.altText || product.title}
-          aspectRatio="1/1"
-          data={product.featuredImage}
-          loading={loading}
-          sizes="(min-width: 45em) 400px, 100vw"
-        />
-      )}
-      <h4>{product.title}</h4>
-      <small>
-        <Money data={product.priceRange.minVariantPrice} />
-      </small>
+      <div
+        className={`overflow-hidden relative w-full ${isAltLayout ? 'pt-[72%]' : 'pt-[148.75%]'}`}
+      >
+        <figure role="none">
+          {displayImage && (
+            <Image
+              alt={displayImage.altText || product.title}
+              // aspectRatio="1/1"
+              data={displayImage}
+              loading={loading}
+              sizes="(min-width: 45em) 400px, 100vw"
+              className="w-full h-full mx-auto absolute inset-0 object-cover transition-transform duration-[1250ms]"
+            />
+          )}
+        </figure>
+      </div>
+      <div className="font-secondary pt-5 sm:h-30 md:h-35">
+        <h4 className="font-medium">{product.title}</h4>
+        <small>
+          <Money
+            data={product.priceRange.minVariantPrice}
+            className="title-sm"
+          />
+        </small>
+      </div>
     </Link>
   );
 }
@@ -189,6 +217,26 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       url
       width
       height
+    }
+    images(first: 10) {
+      nodes {
+        id
+        altText
+        url
+        width
+        height
+      }
+    }
+    collectionsAltLayout: metafield(namespace: "custom", key: "collections_alt_layout") {
+      references(first: 10) {
+        nodes {
+          ... on Collection {
+            id
+            handle
+            title
+          }
+        }
+      }
     }
     priceRange {
       minVariantPrice {
