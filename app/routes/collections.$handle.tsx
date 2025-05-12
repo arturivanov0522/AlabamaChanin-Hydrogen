@@ -129,23 +129,22 @@ export default function Collection() {
         connection={collection.products}
         resourcesClassName="products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
       >
-        {({node: product, index}) => (
-          <ProductItem
-            key={product.id}
-            product={product}
-            loading={index < 24 ? 'eager' : undefined}
-            isAltLayout={
-              product.collectionsAltLayout?.references?.nodes?.some(
-                (node: any) => node.handle === currentCollectionHandle,
-              ) ?? false
-            }
-            isExternal={
-              product.externalLink?.value
-                ? {value: product.externalLink.value}
-                : undefined
-            }
-          />
-        )}
+        {({node: product, index}) => {
+          console.log(`product.options >>> `, product.options);
+          return (
+            <ProductItem
+              key={product.id}
+              product={product}
+              loading={index < 24 ? 'eager' : undefined}
+              isAltLayout={
+                product.collectionsAltLayout?.references?.nodes?.some(
+                  (node: any) => node.handle === currentCollectionHandle,
+                ) ?? false
+              }
+              isExternal={product.externalLink ?? null}
+            />
+          );
+        }}
       </PaginatedResourceSection>
       {bannerBottomData && (
         <Banner
@@ -188,21 +187,21 @@ function ProductItem({
     : null;
   const displayImage = altDoubleImage ?? product.featuredImage;
 
-  return (
-    <Link
-      className={`product-item cursor-pointer h-full flex flex-col ${isAltLayout && 'alt-layout col-span-2'}`}
-      key={product.id}
-      prefetch="intent"
-      to={isExternal ? isExternal.value : variantUrl}
-    >
+  const baseClass = `product-item relative cursor-pointer h-full flex flex-col ${
+    isAltLayout ? 'alt-layout col-span-2' : ''
+  }`;
+
+  const ProductCardContent = () => (
+    <>
       <div
-        className={`overflow-hidden relative w-full ${isAltLayout ? 'pt-[72%]' : 'pt-[148.75%]'}`}
+        className={`overflow-hidden relative w-full group ${
+          isAltLayout ? 'pt-[72%]' : 'pt-[148.75%]'
+        }`}
       >
         <figure role="none">
           {displayImage && (
             <Image
               alt={displayImage.altText || product.title}
-              // aspectRatio="1/1"
               data={displayImage}
               loading={loading}
               sizes="(min-width: 45em) 400px, 100vw"
@@ -210,6 +209,32 @@ function ProductItem({
             />
           )}
         </figure>
+
+        {(() => {
+          const sizeOption = product.options?.find(
+            (opt) => opt.name.toLowerCase() === 'size',
+          );
+          return sizeOption?.optionValues?.length ? (
+            <div
+              tabIndex={-1}
+              aria-hidden="true"
+              className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out p-8 tracking-widest text-basic font-secondary bg-secondary"
+            >
+              <h3 className="title-sm pb-4">Available Sizes:</h3>
+              {sizeOption.optionValues.map((size: any) => (
+                <span
+                  key={size.name}
+                  role="button"
+                  tabIndex={-1}
+                  className="title-sm mr-6"
+                  aria-label={`Size ${size.name}`}
+                >
+                  {size.name}
+                </span>
+              ))}
+            </div>
+          ) : null;
+        })()}
       </div>
       <div className="font-secondary pt-5 sm:h-30 md:h-35">
         <h4 className="font-roman">{product.title}</h4>
@@ -220,6 +245,27 @@ function ProductItem({
           />
         </small>
       </div>
+    </>
+  );
+
+  return isExternal?.value ? (
+    <a
+      key={product.id}
+      className={baseClass}
+      href={isExternal.value}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      <ProductCardContent />
+    </a>
+  ) : (
+    <Link
+      key={product.id}
+      className={baseClass}
+      prefetch="intent"
+      to={variantUrl}
+    >
+      <ProductCardContent />
     </Link>
   );
 }
@@ -247,6 +293,12 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
         url
         width
         height
+      }
+    }
+    options {
+      name
+      optionValues {
+        name
       }
     }
     collectionsAltLayout: metafield(namespace: "custom", key: "collections_alt_layout") {

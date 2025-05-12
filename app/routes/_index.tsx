@@ -32,7 +32,6 @@ export async function loader({
 export default function Homepage() {
   const {homepageSections} = useLoaderData<IndexLoaderData>();
 
-  console.log('homepageSections', homepageSections);
   const sectionsField = homepageSections?.metaobject?.fields.find(
     (f: MetaobjectField) => f.key === 'sections',
   );
