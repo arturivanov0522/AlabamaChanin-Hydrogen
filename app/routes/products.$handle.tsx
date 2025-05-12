@@ -1,3 +1,5 @@
+// TODO: add zoom
+
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   Link,

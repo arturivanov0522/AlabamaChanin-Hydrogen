@@ -64,6 +64,12 @@ export default [
       react: {
         version: 'detect',
       },
+      'import/resolver': {
+        node: {
+          // add .css so import/no-unresolved can find CSS files
+          extensions: ['.js', '.jsx', '.ts', '.tsx', '.css'],
+        },
+      },
     },
     rules: {
       'eslint-comments/no-unused-disable': 'error',
@@ -84,6 +90,7 @@ export default [
       ],
       'no-useless-escape': 'off',
       'no-case-declarations': 'off',
+      'import/no-unresolved': ['error', {ignore: ['\\.css$']}],
     },
   },
   ...fixupConfigRules(

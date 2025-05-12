@@ -1,9 +1,10 @@
+// # TODO: check the right query for images
 export const HOME_PAGE_SECTIONS_QUERY = `#graphql
 fragment MediaFields on Media {
   ... on MediaImage {
     __typename
     image {
-      url
+      url(transform: {maxWidth: 800})
       altText
       width
       height
@@ -96,7 +97,7 @@ fragment MediaFields on Media {
   ... on MediaImage {
     __typename
     image {
-      url
+      url(transform: {maxWidth: 800})
       altText
       width
       height

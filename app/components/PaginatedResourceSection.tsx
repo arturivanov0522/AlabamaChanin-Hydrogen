@@ -24,7 +24,7 @@ export function PaginatedResourceSection<NodesType>({
           <div className="wrapper">
             <div className="text-center pt-4 pb-16">
               <PreviousLink>
-                <span className="inline-block mx-auto py-4 px-32 hover:font-secondary bg-secondary">
+                <span className="inline-block mx-auto py-4 px-32 font-roman bg-secondary">
                   {isLoading ? 'Loading...' : 'Load previous'}
                 </span>
               </PreviousLink>
@@ -36,7 +36,7 @@ export function PaginatedResourceSection<NodesType>({
             )}
             <div className="text-center pt-4 pb-16">
               <NextLink>
-                <span className="inline-block mx-auto py-4 px-32 hover:font-secondary bg-secondary">
+                <span className="inline-block mx-auto py-4 px-32 font-roman bg-secondary">
                   {isLoading ? 'Loading...' : 'Load more'}
                 </span>
               </NextLink>

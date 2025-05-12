@@ -110,7 +110,12 @@ export function PageSections({sections}: {sections: any[]}) {
                   const isMedia =
                     f.type === 'file_reference' &&
                     f.reference?.__typename === 'MediaImage';
-                  return [f.key, isMedia ? f.reference.image : f.value];
+                  return [
+                    f.key,
+                    isMedia
+                      ? f.reference.image // already 800px wide
+                      : f.value,
+                  ];
                 }),
               );
               return {

@@ -120,9 +120,13 @@ export default function Collection() {
         >
           {collection.title}
         </h1>
-        {collection.altTitle?.value && (
-          <h2 className="title-xl">{collection.altTitle.value}</h2>
-        )}
+
+        <h2 className="title-xl">
+          {collection.altTitle?.value
+            ? collection.altTitle.value
+            : collection.title}
+        </h2>
+
         <p className="collection-description">{collection.description}</p>
       </div>
       <PaginatedResourceSection<ProductItemFragment>
@@ -349,6 +353,7 @@ const COLLECTION_QUERY = `#graphql
       altTitle: metafield(namespace: "custom", key: "alt_title") {
         value
       }
+      # TODO: check the right query for images 
       bannerTop: metafield(namespace: "custom", key: "banner_top") {
         reference {
           ... on Metaobject {

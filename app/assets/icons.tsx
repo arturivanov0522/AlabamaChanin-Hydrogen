@@ -295,7 +295,7 @@ export const IconChevron: React.FC<React.SVGProps<SVGSVGElement>> = (props) => (
     height="8"
     viewBox="0 0 14 8"
     fill="none"
-    stroke="currentColor"
+    className="stroke-tertiary"
     strokeWidth="1"
     strokeLinecap="butt"
     strokeLinejoin="miter"

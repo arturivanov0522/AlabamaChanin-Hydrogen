@@ -35,7 +35,7 @@ export function ProductForm({
               {option.name}
               <span className="text-tertiary">
                 {option.optionValues.find((v) => v.selected)?.name
-                  ? ` – ${option.optionValues.find((v) => v.selected)?.name}`
+                  ? ` ${option.optionValues.find((v) => v.selected)?.name}`
                   : ''}
               </span>
             </h5>
