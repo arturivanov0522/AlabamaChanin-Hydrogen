@@ -238,6 +238,9 @@ export default function Product() {
           />
         )}
       </div>
+
+      {/* insert ProductExtras here */}
+
       <Analytics.ProductView
         data={{
           products: [
@@ -348,6 +351,7 @@ const PRODUCT_FRAGMENT = `#graphql
     ) {
       value
     }
+
   }
   ${PRODUCT_VARIANT_FRAGMENT}
 ` as const;

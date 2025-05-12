@@ -31,7 +31,14 @@ export function ProductForm({
             className="product-options py-5 border-t border-secondary"
             key={option.name}
           >
-            <h5 className="title-sm mr-4">{option.name}</h5>
+            <h5 className="title-sm">
+              {option.name}
+              <span className="text-tertiary">
+                {option.optionValues.find((v) => v.selected)?.name
+                  ? ` – ${option.optionValues.find((v) => v.selected)?.name}`
+                  : ''}
+              </span>
+            </h5>
             <div className="product-options-grid">
               {option.optionValues.map((value) => {
                 const {
@@ -101,22 +108,38 @@ export function ProductForm({
         );
       })}
       <div className="product-quantity items-center border-t border-secondary py-5">
-        <label htmlFor="quantity" className="mr-2 title-sm">
-          Qty:
-        </label>
-        <select
-          id="quantity"
-          name="quantity"
-          value={quantity}
-          onChange={(e) => setQuantity(Number(e.target.value))}
-          className="title-sm p-1 border-secondary"
-        >
-          {Array.from({length: 10}, (_, i) => i + 1).map((n) => (
-            <option key={n} value={n}>
-              {n}
-            </option>
-          ))}
-        </select>
+        <div className="flex items-center space-x-2">
+          <label htmlFor="quantity" className="mr-2 title-sm">
+            Qty:
+          </label>
+          <input
+            type="number"
+            id="quantity"
+            name="quantity"
+            min={1}
+            max={10}
+            value={quantity}
+            onChange={(e) => {
+              const val = Math.max(1, Math.min(10, Number(e.target.value)));
+              setQuantity(val);
+            }}
+            className="w-16 text-center title-sm border-0"
+          />
+          <button
+            type="button"
+            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+            className="border-0 text-tertiary"
+          >
+            −
+          </button>
+          <button
+            type="button"
+            onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+            className="border-0 text-tertiary"
+          >
+            +
+          </button>
+        </div>
       </div>
       <div className="py-4 border-t border-gray-200">
         <AddToCartButton
