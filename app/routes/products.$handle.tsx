@@ -23,6 +23,8 @@ import {pdpDescriptionToTabs} from '~/lib/utils';
 import {ProductTabsFromDesc} from '~/components/ProductTabs';
 import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
+import {ProductExtras} from '~/components/ProductExtras';
+import {useEffect, useState} from 'react';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -124,104 +126,158 @@ export default function Product() {
   const donateEmbed = false;
   const sizeGuides = [1, 2];
 
+  // const [recentProducts, setRecentProducts] = useState<(typeof product)[]>([]);
+
+  // On mount, update localStorage and pull recently viewed
+  useEffect(() => {
+    if (!product?.handle) return;
+
+    const STORAGE_KEY = 'recently_viewed_products';
+
+    const minimalProduct = {
+      id: product.id,
+      handle: product.handle,
+      title: product.title,
+      featuredImage: {
+        url:
+          product.selectedOrFirstAvailableVariant?.image?.url ||
+          product.images?.nodes?.[0]?.url ||
+          '',
+        altText:
+          product.selectedOrFirstAvailableVariant?.image?.altText ||
+          product.images?.nodes?.[0]?.altText ||
+          '',
+        width:
+          product.selectedOrFirstAvailableVariant?.image?.width ||
+          product.images?.nodes?.[0]?.width ||
+          800,
+        height:
+          product.selectedOrFirstAvailableVariant?.image?.height ||
+          product.images?.nodes?.[0]?.height ||
+          800,
+      },
+      priceRange: {
+        minVariantPrice: {
+          amount: product.selectedOrFirstAvailableVariant?.price?.amount || '0',
+          currencyCode:
+            product.selectedOrFirstAvailableVariant?.price?.currencyCode ||
+            'USD',
+        },
+      },
+    };
+
+    const stored: (typeof minimalProduct)[] = JSON.parse(
+      localStorage.getItem(STORAGE_KEY) || '[]',
+    );
+
+    const filtered = stored.filter((p) => p.handle !== product.handle);
+    const updated = [minimalProduct, ...filtered].slice(0, 4);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
+  }, [product]);
+
   return (
-    <div className="product wrapper flex flex-col lg:flex-row">
-      <div className="product-media flex flex-col lg:flex-row w-full pb-16 relative justify-center">
-        <div className="flex flex-col w-full lg:w-1/3 pr-12">
-          {galleryImages.map((img) => (
-            <Image
-              key={img.id}
-              data={{
-                url: img.url,
-                width: img.width,
+    <>
+      <div className="product wrapper flex flex-col lg:flex-row">
+        <div className="product-media flex flex-col lg:flex-row w-full pb-16 relative justify-center">
+          <div className="flex flex-col w-full lg:w-1/3 pr-12">
+            {galleryImages.map((img) => (
+              <Image
+                key={img.id}
+                data={{
+                  url: img.url,
+                  width: img.width,
 
-                altText: img.altText,
-              }}
-              className="lg:pb-12"
+                  altText: img.altText,
+                }}
+                className="lg:pb-12"
+              />
+            ))}
+          </div>
+          <div className="w-full lg:w-2/3 pr-12">
+            <ProductImage image={selectedVariant?.image} />
+          </div>
+        </div>
+        <div className="product-details w-full lg:w-[300px] flex-none">
+          <div className="py-5 border-t border-secondary">
+            <h1 className="mb-2 font-roman">{title}</h1>
+            <ProductPrice
+              price={selectedVariant?.price}
+              compareAtPrice={selectedVariant?.compareAtPrice}
             />
-          ))}
-        </div>
-        <div className="w-full lg:w-2/3 pr-12">
-          <ProductImage image={selectedVariant?.image} />
-        </div>
-      </div>
-      <div className="product-details w-full lg:w-[300px] flex-none">
-        <div className="py-5 border-t border-secondary">
-          <h1 className="mb-2 font-roman">{title}</h1>
-          <ProductPrice
-            price={selectedVariant?.price}
-            compareAtPrice={selectedVariant?.compareAtPrice}
+          </div>
+          <ProductForm
+            productOptions={productOptions}
+            selectedVariant={selectedVariant}
           />
-        </div>
-        <ProductForm
-          productOptions={productOptions}
-          selectedVariant={selectedVariant}
-        />
 
-        {!donateEmbed && (
-          <div className="py-5">
-            {sizeGuides && Boolean(sizeGuides.length) ? (
-              <>
-                <p className="label-xs">Questions about Fit?</p>
-                <p className="label-xs">
-                  <span>
-                    View our{' '}
-                    <span
-                      className={`underline cursor-pointer`}
-                      // TODO: configure
-                      // onClick={() => setModalOpen(true)}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Open size guide popup modal`}
-                    >
-                      Size Guide
+          {!donateEmbed && (
+            <div className="py-5">
+              {sizeGuides && Boolean(sizeGuides.length) ? (
+                <>
+                  <p className="label-xs">Questions about Fit?</p>
+                  <p className="label-xs">
+                    <span>
+                      View our{' '}
+                      <span
+                        className={`underline underline-offset-2 cursor-pointer`}
+                        // TODO: configure
+                        // onClick={() => setModalOpen(true)}
+                        role="button"
+                        tabIndex={0}
+                        aria-label={`Open size guide popup modal`}
+                      >
+                        Size Guide
+                      </span>
+                      &nbsp;or&nbsp;
                     </span>
-                    &nbsp;or&nbsp;
-                  </span>
+                    <Link to="/contact" aria-label="Customer Care">
+                      <span className={`underline underline-offset-2`}>
+                        Customer Care
+                      </span>
+                    </Link>
+                  </p>
+                </>
+              ) : (
+                <p className="label-xs">
+                  Questions about this item?{' '}
                   <Link to="/contact" aria-label="Customer Care">
-                    <span className={`underline`}>Customer Care</span>
+                    <span className={`underline underline-offset-2`}>
+                      Customer Care
+                    </span>
                   </Link>
                 </p>
-              </>
-            ) : (
-              <p className="label-xs">
-                Questions about this item?{' '}
-                <Link to="/contact" aria-label="Customer Care">
-                  <span className={`underline`}>Customer Care</span>
-                </Link>
-              </p>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
 
-        {Object.keys(tabsData).length > 0 && (
-          <ProductTabsFromDesc tabsData={tabsData} />
-        )}
+          {Object.keys(tabsData).length > 0 && (
+            <ProductTabsFromDesc tabsData={tabsData} />
+          )}
 
-        <RichText
-          className="border-t border-secondary"
-          data={globalSettings.product_contact_info!}
-          components={{
-            heading({node}) {
-              const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-              return <Tag className="mt-4 mb-2">{node.children}</Tag>;
-            },
-            paragraph({node}) {
-              return <p className="m-0 text-sm">{node.children}</p>;
-            },
-            link({node}) {
-              return (
-                <a href={node.url} className="flex items-center gap-2">
-                  {node.children}
-                  <IconArrow color="dark" aria-hidden="true" />
-                </a>
-              );
-            },
-          }}
-        />
+          <RichText
+            className="border-t border-secondary"
+            data={globalSettings.product_contact_info!}
+            components={{
+              heading({node}) {
+                const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
+                return <Tag className="mt-4 mb-2">{node.children}</Tag>;
+              },
+              paragraph({node}) {
+                return <p className="m-0 text-sm">{node.children}</p>;
+              },
+              link({node}) {
+                return (
+                  <a href={node.url} className="flex items-center gap-2">
+                    {node.children}
+                    <IconArrow color="dark" aria-hidden="true" />
+                  </a>
+                );
+              },
+            }}
+          />
 
-        {/* TODO: update */}
-        {/* {!donateEmbed && productContact && (
+          {/* TODO: update */}
+          {/* {!donateEmbed && productContact && (
           <div
             className={classNames(
               `border-t border-gray-200 font-roman py-4 font-light`,
@@ -231,16 +287,16 @@ export default function Product() {
           ></div>
         )} */}
 
-        {selectedVariant?.image?.url && (
-          <Share
-            title={product.title}
-            imgToShare={selectedVariant?.image?.url}
-          />
-        )}
+          {product.selectedOrFirstAvailableVariant?.image?.url && (
+            <Share
+              title={product.title}
+              imgToShare={product.selectedOrFirstAvailableVariant?.image?.url}
+            />
+          )}
+        </div>
       </div>
 
-      {/* insert ProductExtras here */}
-
+      <ProductExtras />
       <Analytics.ProductView
         data={{
           products: [
@@ -256,7 +312,7 @@ export default function Product() {
           ],
         }}
       />
-    </div>
+    </>
   );
 }
 
