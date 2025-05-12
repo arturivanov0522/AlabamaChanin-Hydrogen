@@ -11,6 +11,19 @@ import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 
 export type RootLoader = typeof loader;
 
+const GLOBAL_SETTINGS_QUERY = `#graphql
+  query GlobalSettings {
+    metaobjects(first: 1, type: "global_settings") {
+      nodes {
+        fields {
+          key
+          value
+        }
+      }
+    }
+  }
+`;
+
 /**
  * This is important to avoid re-fetching root queries on sub-navigations
  */
@@ -58,25 +71,36 @@ export function links() {
 }
 
 export async function loader(args: LoaderFunctionArgs) {
-  // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
-
-  // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData(args);
-
-  const {storefront, env} = args.context;
+  // Fetch critical data and global settings in parallel
+  const [criticalData, settingsResult] = await Promise.all([
+    loadCriticalData(args),
+    args.context.storefront.query(GLOBAL_SETTINGS_QUERY),
+  ]);
+  // Transform settings fields array into a key/value map
+  const globalSettingsNode = settingsResult.metaobjects.nodes[0];
+  const globalSettings = globalSettingsNode
+    ? globalSettingsNode.fields.reduce(
+        (acc, field) => {
+          acc[field.key] = field.value;
+          return acc;
+        },
+        {} as Record<string, any>,
+      )
+    : {};
 
   return {
     ...deferredData,
     ...criticalData,
-    publicStoreDomain: env.PUBLIC_STORE_DOMAIN,
+    globalSettings,
+    publicStoreDomain: args.context.env.PUBLIC_STORE_DOMAIN,
     shop: getShopAnalytics({
-      storefront,
-      publicStorefrontId: env.PUBLIC_STOREFRONT_ID,
+      storefront: args.context.storefront,
+      publicStorefrontId: args.context.env.PUBLIC_STOREFRONT_ID,
     }),
     consent: {
-      checkoutDomain: env.PUBLIC_CHECKOUT_DOMAIN,
-      storefrontAccessToken: env.PUBLIC_STOREFRONT_API_TOKEN,
+      checkoutDomain: args.context.env.PUBLIC_CHECKOUT_DOMAIN,
+      storefrontAccessToken: args.context.env.PUBLIC_STOREFRONT_API_TOKEN,
       withPrivacyBanner: false,
       // localize the privacy banner
       country: args.context.storefront.i18n.country,
