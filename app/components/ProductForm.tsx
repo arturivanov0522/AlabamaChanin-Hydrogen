@@ -20,10 +20,6 @@ export function ProductForm({
   const {open} = useAside();
   const [quantity, setQuantity] = useState<number>(1);
 
-  // TODO: add donateEmbed
-  const donateEmbed = false;
-  const sizeGuides = [1, 2];
-
   return (
     <div className="product-form">
       {productOptions.map((option) => {
@@ -113,7 +109,7 @@ export function ProductForm({
           name="quantity"
           value={quantity}
           onChange={(e) => setQuantity(Number(e.target.value))}
-          className="title-sm border p-1 border-secondary"
+          className="title-sm p-1 border-secondary"
         >
           {Array.from({length: 10}, (_, i) => i + 1).map((n) => (
             <option key={n} value={n}>
@@ -142,40 +138,6 @@ export function ProductForm({
         >
           {selectedVariant?.availableForSale ? 'Add to bag' : 'Sold out'}
         </AddToCartButton>
-        {!donateEmbed && (
-          <div className="py-5">
-            {sizeGuides && Boolean(sizeGuides.length) ? (
-              <>
-                <p className="label-xs">Questions about Fit?</p>
-                <p className="label-xs">
-                  <span>
-                    View our{' '}
-                    <span
-                      className={`underline cursor-pointer`}
-                      // onClick={() => setModalOpen(true)}
-                      role="button"
-                      tabIndex={0}
-                      aria-label={`Open size guide popup modal`}
-                    >
-                      Size Guide
-                    </span>
-                    &nbsp;or&nbsp;
-                  </span>
-                  <Link to="/contact" aria-label="Customer Care">
-                    <span className={`underline`}>Customer Care</span>
-                  </Link>
-                </p>
-              </>
-            ) : (
-              <p className="label-xs">
-                Questions about this item?{' '}
-                <Link to="/contact" aria-label="Customer Care">
-                  <span className={`underline`}>Customer Care</span>
-                </Link>
-              </p>
-            )}
-          </div>
-        )}
       </div>
     </div>
   );

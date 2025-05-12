@@ -16,6 +16,7 @@
   --font-roman: 'Avenir-Roman', sans-serif;
 
   --text-xs: 1rem;
+  --text-sm: 1.25rem;
 
   /* Colors */
   --color-primary: #ffffff;

@@ -1,0 +1,90 @@
+import React, {useState, useEffect} from 'react';
+import classNames from 'classnames';
+
+interface Props {
+  title?: string;
+  urlToShare?: string;
+  imgToShare?: string;
+}
+
+export const Share: React.FC<Props> = (props) => {
+  const {title} = props;
+  const [urls, setUrls] = useState({});
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const shareUrl = (url: string[]) => {
+    window.open(...url);
+  };
+
+  useEffect(() => {
+    const sharedUrl =
+      typeof window !== 'undefined' ? window.location.href : props.urlToShare;
+    const sharedImg = props?.imgToShare ? props.imgToShare : '';
+    setUrls({
+      facebook: [
+        `https://www.facebook.com/sharer/sharer.php?u=${sharedUrl}&picture=${sharedImg}`,
+        '_blank',
+        'width=640',
+        'height=320',
+      ],
+      pinterest: [
+        `http://pinterest.com/pin/create/link/?url=${sharedUrl}&media=${sharedImg}`,
+        '_blank',
+        'width=640',
+        'height=400',
+      ],
+      email: [
+        `mailto:?Subject=Alabama Chanin &amp;body=Check out ${title}: ${window.location.href}`,
+      ],
+    });
+  }, [props.imgToShare, props.urlToShare, title]);
+
+  return (
+    <>
+      <div className="py-4 border-t border-b border-secondary">
+        <span
+          onClick={() => setMenuOpen(!menuOpen)}
+          onKeyUp={(e: any) => {
+            if (e.keyCode === 13) {
+              setMenuOpen(!menuOpen);
+            }
+          }}
+          role="button"
+          tabIndex={0}
+          aria-label="Open social sharing menu"
+          aria-controls="social-share"
+          aria-expanded={menuOpen ? 'true' : 'false'}
+          className="title-sm"
+        >
+          share <span>{menuOpen ? '–' : '+'}</span>
+        </span>
+
+        <ul
+          aria-hidden={menuOpen ? 'false' : 'true'}
+          id="social-share"
+          className={`mt-4 ${menuOpen ? '' : 'hidden'}`}
+        >
+          {Object.entries(urls).map(([k, v]) => (
+            <li key={k} className={classNames(`block`)}>
+              <span
+                className={classNames(`title-sm`)}
+                key={k}
+                onClick={() => shareUrl(v as string[])}
+                onKeyUp={(e: React.KeyboardEvent) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    shareUrl(v as string[]);
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                aria-label={`Share ${k}`}
+              >
+                {k}
+              </span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </>
+  );
+};

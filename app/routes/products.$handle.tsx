@@ -1,5 +1,11 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import {
+  Link,
+  useLoaderData,
+  type MetaFunction,
+  useRouteLoaderData,
+} from '@remix-run/react';
+import type {RootLoader} from '~/root';
 import {
   getSelectedProductOptions,
   Analytics,
@@ -7,6 +13,7 @@ import {
   getProductOptions,
   getAdjacentAndFirstAvailableVariants,
   useSelectedOptionInUrlParam,
+  RichText,
 } from '@shopify/hydrogen';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
@@ -14,6 +21,8 @@ import {Image} from '@shopify/hydrogen';
 import {ProductForm} from '~/components/ProductForm';
 import {pdpDescriptionToTabs} from '~/lib/utils';
 import {ProductTabsFromDesc} from '~/components/ProductTabs';
+import {Share} from '~/components/Share';
+import {IconArrow} from '~/assets/icons';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -82,6 +91,8 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
 
 export default function Product() {
   const {product} = useLoaderData<typeof loader>();
+  // Access global settings loaded at the root
+  const {globalSettings} = useRouteLoaderData<RootLoader>('root');
 
   // Optimistically selects a variant with given available variant information
   const selectedVariant = useOptimisticVariant(
@@ -109,6 +120,9 @@ export default function Product() {
   const {title, descriptionHtml} = product;
 
   const tabsData = pdpDescriptionToTabs(descriptionHtml);
+  // TODO: add donateEmbed
+  const donateEmbed = false;
+  const sizeGuides = [1, 2];
 
   return (
     <div className="product wrapper flex flex-col lg:flex-row">
@@ -143,17 +157,85 @@ export default function Product() {
           productOptions={productOptions}
           selectedVariant={selectedVariant}
         />
-        {Object.keys(tabsData).length > 0 ? (
+
+        {!donateEmbed && (
+          <div className="py-5">
+            {sizeGuides && Boolean(sizeGuides.length) ? (
+              <>
+                <p className="label-xs">Questions about Fit?</p>
+                <p className="label-xs">
+                  <span>
+                    View our{' '}
+                    <span
+                      className={`underline cursor-pointer`}
+                      // TODO: configure
+                      // onClick={() => setModalOpen(true)}
+                      role="button"
+                      tabIndex={0}
+                      aria-label={`Open size guide popup modal`}
+                    >
+                      Size Guide
+                    </span>
+                    &nbsp;or&nbsp;
+                  </span>
+                  <Link to="/contact" aria-label="Customer Care">
+                    <span className={`underline`}>Customer Care</span>
+                  </Link>
+                </p>
+              </>
+            ) : (
+              <p className="label-xs">
+                Questions about this item?{' '}
+                <Link to="/contact" aria-label="Customer Care">
+                  <span className={`underline`}>Customer Care</span>
+                </Link>
+              </p>
+            )}
+          </div>
+        )}
+
+        {Object.keys(tabsData).length > 0 && (
           <ProductTabsFromDesc tabsData={tabsData} />
-        ) : (
+        )}
+
+        <RichText
+          className="border-t border-secondary"
+          data={globalSettings.product_contact_info!}
+          components={{
+            heading({node}) {
+              const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
+              return <Tag className="mt-4 mb-2">{node.children}</Tag>;
+            },
+            paragraph({node}) {
+              return <p className="m-0 text-sm">{node.children}</p>;
+            },
+            link({node}) {
+              return (
+                <a href={node.url} className="flex items-center gap-2">
+                  {node.children}
+                  <IconArrow color="dark" aria-hidden="true" />
+                </a>
+              );
+            },
+          }}
+        />
+
+        {/* TODO: update */}
+        {/* {!donateEmbed && productContact && (
           <div
-            className="py-5"
-            dangerouslySetInnerHTML={{__html: descriptionHtml}}
+            className={classNames(
+              `border-t border-gray-200 font-roman py-4 font-light`,
+              styles.productRichtext,
+            )}
+            dangerouslySetInnerHTML={{__html: unescape(productContact)}}
+          ></div>
+        )} */}
+
+        {selectedVariant?.image?.url && (
+          <Share
+            title={product.title}
+            imgToShare={selectedVariant?.image?.url}
           />
-          // <div
-          //   className={classNames(styles.richtextDescription, `py-4`)}
-          //   dangerouslySetInnerHTML={{__html: product?.descriptionHtml}}
-          // />
         )}
       </div>
       <Analytics.ProductView
