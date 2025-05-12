@@ -24,7 +24,7 @@ export default function CollectionFilters({
   const submit = useSubmit();
 
   return (
-    <div className="w-full max-w-full wrapper-sm my-8">
+    <div className="w-full max-w-full wrapper my-8">
       <button
         type="button"
         onClick={toggleOpen}

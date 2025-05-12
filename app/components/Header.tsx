@@ -80,7 +80,7 @@ export function Header({
         'lg:border-0',
         'text-[1.1rem]',
         'font-weight-[500]',
-        'font-medium',
+        'font-roman',
         'wrapper',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
@@ -96,16 +96,12 @@ export function Header({
             'bg-[#f7f7f7]',
             'w-full',
             'text-[var(--color-text)]',
-            // 'font-medium',
-            // 'font-[var(--font-medium)]',
-            // 'text-[0.45rem]',
             'leading-[1.25]',
             'tracking-[1px]',
             'z-10',
             'transition-all',
             'duration-[750ms]',
             'text-center',
-            // 'lg:text-[1.1rem]',
             'lg:leading-[1.5]',
             'lg:tracking-[1.5px]',
             {
@@ -139,7 +135,7 @@ export function Header({
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div className="relative hidden clearfix sm:block">
+      <div className="relative hidden clearfix sm:block pt-2 pb-4">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -280,7 +276,7 @@ export function HeaderMenu({
         <div
           className={`block flex-1 lg+1:hidden px-5 pt-12 sm:pr-5 pb-5 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
         >
-          <p className={classNames(`uppercase tracking-xwide sm:text-11px`)}>
+          <p className={classNames(`uppercase tracking-xl sm:text-11px`)}>
             Speak with a stylist
           </p>
           <p className={classNames(`lg:text-base pt-1 font-book sm:text-13px`)}>
@@ -303,7 +299,7 @@ export function HeaderMenu({
           >
             <span
               className={classNames(
-                `uppercase tracking-xwide leading-none sm:text-11px`,
+                `uppercase tracking-xl leading-none sm:text-11px`,
               )}
             >
               Say hello

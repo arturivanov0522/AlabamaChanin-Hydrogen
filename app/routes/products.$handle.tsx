@@ -10,9 +10,13 @@ import {
 } from '@shopify/hydrogen';
 import {ProductPrice} from '~/components/ProductPrice';
 import {ProductImage} from '~/components/ProductImage';
+import {Image} from '@shopify/hydrogen';
 import {ProductForm} from '~/components/ProductForm';
+import {pdpDescriptionToTabs} from '~/lib/utils';
+import {ProductTabsFromDesc} from '~/components/ProductTabs';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
+  // TODO: change
   return [
     {title: `Hydrogen | ${data?.product.title ?? ''}`},
     {
@@ -85,6 +89,13 @@ export default function Product() {
     getAdjacentAndFirstAvailableVariants(product),
   );
 
+  const galleryImages =
+    product.images?.nodes?.filter(
+      (img: any) =>
+        !img.altText?.toLowerCase().includes('double') &&
+        img.id !== selectedVariant?.image?.id,
+    ) || [];
+
   // Sets the search param to the selected variant without navigation
   // only when no search params are set in the url
   useSelectedOptionInUrlParam(selectedVariant.selectedOptions);
@@ -97,28 +108,53 @@ export default function Product() {
 
   const {title, descriptionHtml} = product;
 
+  const tabsData = pdpDescriptionToTabs(descriptionHtml);
+
   return (
-    <div className="product wrapper">
-      <ProductImage image={selectedVariant?.image} />
-      <div className="product-main">
-        <h1>{title}</h1>
-        <ProductPrice
-          price={selectedVariant?.price}
-          compareAtPrice={selectedVariant?.compareAtPrice}
-        />
-        <br />
+    <div className="product wrapper flex flex-col lg:flex-row">
+      <div className="product-media flex flex-col lg:flex-row w-full pb-16 relative justify-center">
+        <div className="flex flex-col w-full lg:w-1/3 pr-12">
+          {galleryImages.map((img) => (
+            <Image
+              key={img.id}
+              data={{
+                url: img.url,
+                width: img.width,
+
+                altText: img.altText,
+              }}
+              className="lg:pb-12"
+            />
+          ))}
+        </div>
+        <div className="w-full lg:w-2/3 pr-12">
+          <ProductImage image={selectedVariant?.image} />
+        </div>
+      </div>
+      <div className="product-details w-full lg:w-[300px] flex-none">
+        <div className="py-5 border-t border-secondary">
+          <h1 className="mb-2 font-roman">{title}</h1>
+          <ProductPrice
+            price={selectedVariant?.price}
+            compareAtPrice={selectedVariant?.compareAtPrice}
+          />
+        </div>
         <ProductForm
           productOptions={productOptions}
           selectedVariant={selectedVariant}
         />
-        <br />
-        <br />
-        <p>
-          <strong>Description</strong>
-        </p>
-        <br />
-        <div dangerouslySetInnerHTML={{__html: descriptionHtml}} />
-        <br />
+        {Object.keys(tabsData).length > 0 ? (
+          <ProductTabsFromDesc tabsData={tabsData} />
+        ) : (
+          <div
+            className="py-5"
+            dangerouslySetInnerHTML={{__html: descriptionHtml}}
+          />
+          // <div
+          //   className={classNames(styles.richtextDescription, `py-4`)}
+          //   dangerouslySetInnerHTML={{__html: product?.descriptionHtml}}
+          // />
+        )}
       </div>
       <Analytics.ProductView
         data={{
@@ -183,6 +219,15 @@ const PRODUCT_FRAGMENT = `#graphql
     vendor
     handle
     descriptionHtml
+    images(first: 10) {
+      nodes {
+        id
+        url
+        altText
+        width
+        height
+      }
+    }
     description
     encodedVariantExistence
     encodedVariantAvailability
@@ -198,6 +243,8 @@ const PRODUCT_FRAGMENT = `#graphql
           image {
             previewImage {
               url
+              width
+              height
             }
           }
         }
