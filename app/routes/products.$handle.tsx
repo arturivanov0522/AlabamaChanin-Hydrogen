@@ -342,6 +342,12 @@ const PRODUCT_FRAGMENT = `#graphql
       description
       title
     }
+    externalLink: metafield(
+      namespace: "custom_fields"
+      key: "external_shopping_link"
+    ) {
+      value
+    }
   }
   ${PRODUCT_VARIANT_FRAGMENT}
 ` as const;

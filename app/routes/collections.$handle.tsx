@@ -139,6 +139,11 @@ export default function Collection() {
                 (node: any) => node.handle === currentCollectionHandle,
               ) ?? false
             }
+            isExternal={
+              product.externalLink?.value
+                ? {value: product.externalLink.value}
+                : undefined
+            }
           />
         )}
       </PaginatedResourceSection>
@@ -166,10 +171,14 @@ function ProductItem({
   product,
   loading,
   isAltLayout = false,
+  isExternal,
 }: {
   product: ProductItemFragment;
   loading?: 'eager' | 'lazy';
   isAltLayout?: boolean;
+  isExternal?: {
+    value: string;
+  };
 }) {
   const variantUrl = useVariantUrl(product.handle);
   const altDoubleImage = isAltLayout
@@ -184,7 +193,7 @@ function ProductItem({
       className={`product-item cursor-pointer h-full flex flex-col ${isAltLayout && 'alt-layout col-span-2'}`}
       key={product.id}
       prefetch="intent"
-      to={variantUrl}
+      to={isExternal ? isExternal.value : variantUrl}
     >
       <div
         className={`overflow-hidden relative w-full ${isAltLayout ? 'pt-[72%]' : 'pt-[148.75%]'}`}
@@ -250,6 +259,12 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
           }
         }
       }
+    }
+    externalLink: metafield(
+      namespace: "custom_fields"
+      key: "external_shopping_link"
+    ) {
+      value
     }
     priceRange {
       minVariantPrice {
