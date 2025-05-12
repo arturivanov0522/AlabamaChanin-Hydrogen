@@ -26,7 +26,7 @@ export async function loader(args: LoaderFunctionArgs) {
 async function loadCriticalData({context, request}: LoaderFunctionArgs) {
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 24,
+    pageBy: 8,
   });
 
   const [{products}] = await Promise.all([
@@ -61,7 +61,7 @@ export default function Collection() {
           <ProductItem
             key={product.id}
             product={product}
-            loading={index < 24 ? 'eager' : undefined}
+            loading={index < 8 ? 'eager' : undefined}
           />
         )}
       </PaginatedResourceSection>
