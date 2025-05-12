@@ -40,12 +40,16 @@
 }
 
 @layer components {
-  .title-small {
+  .title-sm {
     @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
   }
 
-  .title-large {
+  .title-lg {
     @apply text-5xl leading-title-lg;
+  }
+
+  .title-xl {
+    @apply text-6xl leading-title-lg;
   }
 
   .wrapper {
