@@ -11,17 +11,22 @@ import {useVariantUrl} from '~/lib/variants';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {Banner} from '~/components/Banner';
 import {normalizeFields} from '~/lib/utils';
+import CollectionFilters from '~/components/CollectionFilters';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Hydrogen | ${data?.collection.title ?? ''} Collection`}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
+  const {request} = args;
+  const url = new URL(request.url);
+  const filters = url.searchParams.getAll('filter').map((f) => JSON.parse(f));
+
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
 
   // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData(args);
+  const criticalData = await loadCriticalData({...args, filters});
 
   return {...deferredData, ...criticalData};
 }
@@ -34,7 +39,8 @@ async function loadCriticalData({
   context,
   params,
   request,
-}: LoaderFunctionArgs) {
+  filters,
+}: LoaderFunctionArgs & {filters: any[]}) {
   const {handle} = params;
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
@@ -47,7 +53,7 @@ async function loadCriticalData({
 
   const [{collection}] = await Promise.all([
     storefront.query(COLLECTION_QUERY, {
-      variables: {handle, ...paginationVariables},
+      variables: {handle, ...paginationVariables, filters},
       // Add other queries here, so that they are loaded in parallel
     }),
   ]);
@@ -58,8 +64,11 @@ async function loadCriticalData({
     });
   }
 
+  const availableFilters = collection.products.filters;
+
   return {
     collection,
+    availableFilters,
   };
 }
 
@@ -73,7 +82,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Collection() {
-  const {collection} = useLoaderData<typeof loader>();
+  const {collection, availableFilters} = useLoaderData<typeof loader>();
   const currentCollectionHandle = collection.handle;
 
   // Because the collection.metafield is a single object, we need to extract bannerTop and bannerBottom from the collection object directly
@@ -92,6 +101,10 @@ export default function Collection() {
 
   return (
     <div className="collection">
+      <CollectionFilters
+        availableFilters={availableFilters}
+        handle={currentCollectionHandle}
+      />
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -260,6 +273,7 @@ const COLLECTION_QUERY = `#graphql
     $last: Int
     $startCursor: String
     $endCursor: String
+    $filters: [ProductFilter!]
   ) @inContext(country: $country, language: $language) {
     collection(handle: $handle) {
       id
@@ -313,10 +327,20 @@ const COLLECTION_QUERY = `#graphql
         first: $first,
         last: $last,
         before: $startCursor,
-        after: $endCursor
+        after: $endCursor,
+        filters: $filters
       ) {
         nodes {
           ...ProductItem
+        }
+        filters {
+          label
+          type
+          values {
+            label
+            count
+            input
+          }
         }
         pageInfo {
           hasPreviousPage
