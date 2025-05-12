@@ -66,7 +66,7 @@ export default function CollectionFilters({
                         name="filter"
                         value={value.input}
                         defaultChecked={selected.includes(value.input)}
-                        className="mr-4 appearance-none h-[5px] w-[5px] border border-black rounded-none checked:bg-black"
+                        className="mr-4 appearance-none h-[5px] w-[5px] border border-tertiary rounded-none checked:bg-black"
                       />
                       <span className="title-sm">
                         {value.label}
