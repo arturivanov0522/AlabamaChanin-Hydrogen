@@ -130,7 +130,6 @@ export default function Collection() {
         resourcesClassName="products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
       >
         {({node: product, index}) => {
-          console.log(`product.options >>> `, product.options);
           return (
             <ProductItem
               key={product.id}

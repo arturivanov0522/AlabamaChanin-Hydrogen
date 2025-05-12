@@ -16,6 +16,7 @@ export const Share: React.FC<Props> = (props) => {
     window.open(...url);
   };
 
+  // TODO: ensure these work
   useEffect(() => {
     const sharedUrl =
       typeof window !== 'undefined' ? window.location.href : props.urlToShare;
