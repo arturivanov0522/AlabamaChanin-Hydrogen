@@ -181,7 +181,7 @@ function ProductItem({
 
   return (
     <Link
-      className={`product-item h-full flex flex-col ${isAltLayout ? 'alt-layout col-span-2' : ''}`}
+      className={`product-item cursor-pointer h-full flex flex-col ${isAltLayout && 'alt-layout col-span-2'}`}
       key={product.id}
       prefetch="intent"
       to={variantUrl}
@@ -203,7 +203,7 @@ function ProductItem({
         </figure>
       </div>
       <div className="font-secondary pt-5 sm:h-30 md:h-35">
-        <h4 className="font-medium">{product.title}</h4>
+        <h4 className="font-roman">{product.title}</h4>
         <small>
           <Money
             data={product.priceRange.minVariantPrice}

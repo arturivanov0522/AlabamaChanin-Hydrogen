@@ -15,28 +15,22 @@
   --font-book: 'Avenir-Book', sans-serif;
   --font-roman: 'Avenir-Roman', sans-serif;
 
+  --text-xs: 1rem;
+
   /* Colors */
   --color-primary: #ffffff;
   --color-secondary: #ebebeb;
   --color-tertiary: #989898;
   --color-text: #000000;
 
-  /* Font sizes */
-  --text-xxs: 1rem;
-  --text-basic: 1.2rem;
-  --text-0_625: 1.2rem;
-  --text-8px: 8px;
-  --text-1_375: 1.375rem;
-
+  /* small titles */
   --font-weight-title-sm: 400;
   --text-title-sm: 1.125rem;
 
+  /* large titles */
   --leading-title-lg: 4.5rem;
 
-  --tracking-xwide: 0.175em;
-
-  /* Screens (for custom breakpoints) */
-  --screen-lg-1: 1025px;
+  --tracking-xl: 0.175em;
 }
 
 @layer components {
@@ -50,6 +44,10 @@
 
   .title-xl {
     @apply text-6xl leading-title-lg;
+  }
+
+  .label-xs {
+    @apply text-xs font-normal tracking-wider leading-normal m-0 p-0;
   }
 
   .wrapper {
