@@ -4,6 +4,7 @@ import {TwoBlockContent} from './TwoBlockContent';
 import {GridSimple} from './GridSimple';
 import {HeroImage} from './HeroImage';
 import {Carousel} from './Carousel';
+import {EventGroup} from './Events';
 
 export function PageSections({sections}: {sections: any[]}) {
   return (
@@ -102,6 +103,36 @@ export function PageSections({sections}: {sections: any[]}) {
           case 'hero_image':
             if (!fieldMap.image) return null;
             return <HeroImage key={idx} image={fieldMap.image.image} />;
+          case 'event_group': {
+            // Find the original 'items' field object to access its references
+            const events = section.fields.find((f: any) => f.key === 'events');
+            console.log(`events >>> `, events);
+            const nodes = events?.references?.nodes || [];
+            const eventProducts = nodes.map((item: any) => {
+              const eventFields = Object.fromEntries(
+                item.fields.map((f: any) => {
+                  const isMedia =
+                    f.type === 'file_reference' &&
+                    f.reference?.__typename === 'MediaImage';
+                  return [
+                    f.key,
+                    isMedia
+                      ? f.reference.image // already 800px wide
+                      : f.value,
+                  ];
+                }),
+              );
+              return eventFields.products;
+            });
+            return (
+              <EventGroup
+                key={idx}
+                title={fieldMap.admin_title}
+                events={eventProducts}
+                text={fieldMap.text}
+              />
+            );
+          }
           case 'carousel': {
             // Find the original 'items' field object to access its references
             const itemsField = section.fields.find(

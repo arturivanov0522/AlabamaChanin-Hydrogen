@@ -6,7 +6,7 @@ import type {MetaobjectNode} from '~/types/index';
 
 export const meta: MetaFunction = ({data}) => {
   const title = data?.page?.title ?? '';
-  return [{title: `Hydrogen | ${title}`}];
+  return [{title: `Alabama Chanin | ${title}`}];
 };
 
 export type PageLoaderData = {

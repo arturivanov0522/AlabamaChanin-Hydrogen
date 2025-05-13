@@ -1,12 +1,12 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {PAGE_WITH_SECTIONS_QUERY} from '~/graphql/PageQueries';
+import {PageSections} from '~/components/PageSections';
 import type {MetaobjectNode} from '~/types/index';
-import {RichText} from '@shopify/hydrogen';
 
 export const meta: MetaFunction = ({data}) => {
   const title = data?.page?.title ?? '';
-  return [{title: `Hydrogen | ${title}`}];
+  return [{title: `Alabama Chanin | ${title}`}];
 };
 
 export type PageLoaderData = {
@@ -24,6 +24,7 @@ export type PageLoaderData = {
 
 export async function loader({
   context,
+  params,
 }: LoaderFunctionArgs): Promise<PageLoaderData> {
   const pageData = await context.storefront.query(PAGE_WITH_SECTIONS_QUERY, {
     variables: {
@@ -39,11 +40,38 @@ export async function loader({
 
 export default function Page() {
   const {page} = useLoaderData<PageLoaderData>();
+  const sections = page.metafield?.references.nodes ?? [];
+  const rawHtml = page.body;
+  const imgRegex = /<img[^>]*>/i;
+  const imgMatch = rawHtml.match(imgRegex);
+  const imageTag = imgMatch ? imgMatch[0] : '';
+  const contentHtml = imageTag ? rawHtml.replace(imgRegex, '') : rawHtml;
+
+  const donateProducts =
+    page.metafield?.references.nodes.find(
+      (m) => m.handle === 'donate-products',
+    ) || [];
 
   return (
-    <div className="wrapper">
-      {page.title}
-      <RichText content={page.body} />
+    <div className="page">
+      <div className="page wrapper-sm py-12">
+        <header>
+          <h1 className="sr-only" aria-label="Alabama Chanin Donate Page">
+            {page.title}
+          </h1>
+        </header>
+        <div className="grid md:grid-cols-2 gap-20">
+          <main dangerouslySetInnerHTML={{__html: contentHtml}} />
+          {imageTag && (
+            <div
+              className="page-image my-24"
+              dangerouslySetInnerHTML={{__html: imageTag}}
+            />
+          )}
+        </div>
+
+        <PageSections sections={sections} />
+      </div>
     </div>
   );
 }

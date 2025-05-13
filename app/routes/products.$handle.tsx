@@ -31,7 +31,7 @@ import {useEffect, useState} from 'react';
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
   return [
-    {title: `Hydrogen | ${data?.product.title ?? ''}`},
+    {title: `Alabama Chanin | ${data?.product.title ?? ''}`},
     {
       rel: 'canonical',
       href: `/products/${data?.product.handle}`,
