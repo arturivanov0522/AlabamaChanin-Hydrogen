@@ -3,7 +3,27 @@ import {RichText} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
 
 export function Event({event}: {event: any}) {
-  return <div className="lg:float-left">{event.title}</div>;
+  return (
+    <div>
+      {event.type}
+      {event.handle}
+      {event.fields.map((field: any) => {
+        const fieldMap = Object.fromEntries(
+          event.fields.map((f: any) => {
+            const isMedia = f.type === 'file_reference' && f.reference;
+            return [f.key, isMedia ? f.reference : f.value];
+          }),
+        );
+        return (
+          <div key={fieldMap.id} className="mb-4">
+            {fieldMap.title}
+            {fieldMap.image?.image}
+            {fieldMap.url}
+          </div>
+        );
+      })}
+    </div>
+  );
 }
 
 export function EventGroup({
@@ -15,14 +35,11 @@ export function EventGroup({
   events: any;
   text: string;
 }) {
-  // log events
-
   return (
-    <div className="px-5 py-5 lg:py-0 xxl:px-9">
-      {title}
-      <div className="clearfix gap-8 lg:border-t lg:border-gray-400 lg:grid lg:grid-cols-2">
-        <div className="max-w-sm pb-8 pr-2 lg:max-w-full lg:pr-8 lg:py-8 lg:float-left mr-57">
-          <Link to="" className={`text-11px xxl:text-11px tracking-xwide`}>
+    <div className="py-12">
+      <div className="border-t border-secondary md:grid md:grid-cols-2 lg:gap-8 py-12">
+        <div className="">
+          <Link to="" className={``}>
             <RichText
               data={text!}
               components={{
@@ -51,12 +68,12 @@ export function EventGroup({
             />
           </Link>
         </div>
+        <div>
+          {events.map((event: any, idx: any) => {
+            return <Event key={idx} event={event} />;
+          })}
+        </div>
       </div>
-
-      {events.map((event: any) => {
-        console.log(`event >>> `, event);
-        return <Event key={event.id} event={event} />;
-      })}
     </div>
   );
 }

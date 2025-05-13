@@ -282,7 +282,7 @@ export default function Product() {
           {/* {!donateEmbed && productContact && (
           <div
             className={classNames(
-              `border-t border-gray-200 font-roman py-4 font-light`,
+              `border-t border-secondary font-roman py-4 font-light`,
               styles.productRichtext,
             )}
             dangerouslySetInnerHTML={{__html: unescape(productContact)}}

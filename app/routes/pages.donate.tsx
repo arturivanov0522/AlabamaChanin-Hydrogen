@@ -69,7 +69,8 @@ export default function Page() {
             />
           )}
         </div>
-
+      </div>
+      <div className="wrapper">
         <PageSections sections={sections} />
       </div>
     </div>

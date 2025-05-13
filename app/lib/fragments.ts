@@ -162,7 +162,7 @@ export const CART_QUERY_FRAGMENT = `#graphql
   }
 ` as const;
 
-const MENU_FRAGMENT = `#graphql
+export const MENU_FRAGMENT = `#graphql
   fragment MenuItem on MenuItem {
     id
     resourceId
@@ -245,4 +245,25 @@ export const FOOTER_QUERY = `#graphql
     }
   }
   ${MENU_FRAGMENT}
+` as const;
+
+export const MEDIA_FIELDS = `#graphql
+  fragment MediaFields on Media {
+    ... on MediaImage {
+      __typename
+      image {
+        url(transform: {maxWidth: 800})
+        altText
+        width
+        height
+      }
+    }
+    ... on Video {
+      __typename
+      sources {
+        mimeType
+        url
+      }
+    }
+  }
 ` as const;
