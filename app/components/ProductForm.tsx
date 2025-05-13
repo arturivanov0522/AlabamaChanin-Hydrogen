@@ -141,7 +141,7 @@ export function ProductForm({
           </button>
         </div>
       </div>
-      <div className="py-4 border-t border-gray-200">
+      <div className="py-4 border-t border-secondary">
         <AddToCartButton
           disabled={!selectedVariant || !selectedVariant.availableForSale}
           onClick={() => {

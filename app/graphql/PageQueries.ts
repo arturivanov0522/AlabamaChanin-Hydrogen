@@ -1,23 +1,9 @@
 // # TODO: check the right query for images
+
+import {MEDIA_FIELDS} from '~/lib/fragments';
+
 export const HOME_PAGE_SECTIONS_QUERY = `#graphql
-fragment MediaFields on Media {
-  ... on MediaImage {
-    __typename
-    image {
-      url(transform: {maxWidth: 800})
-      altText
-      width
-      height
-    }
-  }
-  ... on Video {
-    __typename
-    sources {
-      mimeType
-      url
-    }
-  }
-}
+${MEDIA_FIELDS}
 
 query HomePageSections(
   $metaobjectType: String!
@@ -93,24 +79,7 @@ query HomePageSections(
 ` as const;
 
 export const PAGE_WITH_SECTIONS_QUERY = `#graphql
-fragment MediaFields on Media {
-  ... on MediaImage {
-    __typename
-    image {
-      url(transform: {maxWidth: 800})
-      altText
-      width
-      height
-    }
-  }
-  ... on Video {
-    __typename
-    sources {
-      mimeType
-      url
-    }
-  }
-}
+${MEDIA_FIELDS}
 
 query PageWithSections(
   $handle: String!,

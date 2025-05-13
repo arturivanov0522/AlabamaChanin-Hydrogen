@@ -24,7 +24,7 @@ export function Footer({
             className={classNames(
               'mt-auto',
               'bg-transparent',
-              'border-gray-200',
+              'border-secondary',
               'border-t',
               'md:px-[34px]',
             )}

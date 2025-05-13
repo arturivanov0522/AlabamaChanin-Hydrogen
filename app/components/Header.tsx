@@ -76,7 +76,7 @@ export function Header({
         'transition-all',
         'duration-[750ms]',
         'border-b',
-        'border-gray-200',
+        'border-secondary',
         'lg:border-0',
         'text-[1.1rem]',
         'font-weight-[500]',
