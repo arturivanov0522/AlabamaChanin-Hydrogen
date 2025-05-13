@@ -67,7 +67,7 @@ function BackToTop() {
             'items-center',
             'justify-end',
             'w-full',
-            'title-sm',
+            'txt-md',
             'my-12',
             'gap-2',
             'cursor-pointer',

@@ -105,18 +105,11 @@ export function Banner(props: BannerProps) {
               },
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return (
-                  <Tag className="text-5xl sm:text-4xl md:text-6xl mb-4">
-                    {node.children}
-                  </Tag>
-                );
+                return <Tag className="txt-xl mb-4">{node.children}</Tag>;
               },
               link({node}) {
                 return (
-                  <a
-                    href={node.url}
-                    className="title-sm flex items-center gap-2"
-                  >
+                  <a href={node.url} className="txt-md flex items-center gap-2">
                     {node.children}
                     <IconArrow
                       color={isInverted ? 'dark' : 'light'}

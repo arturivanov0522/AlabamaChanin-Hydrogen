@@ -51,14 +51,14 @@ export function ProductExtras() {
           <Image data={imageData} width={200} />
         ) : (
           <div className="w-48 h-48 bg-gray-100 flex items-center justify-center">
-            <span className="text-sm text-gray-500">No image available</span>
+            <span className="txt-sm text-gray-500">No image available</span>
           </div>
         )}
         <h4 className="mt-2 font-roman">{p.title}</h4>
         {p.priceRange?.minVariantPrice ? (
-          <Money className="title-sm" data={p.priceRange.minVariantPrice} />
+          <Money className="txt-md" data={p.priceRange.minVariantPrice} />
         ) : (
-          <p className="text-sm text-gray-500">Price unavailable</p>
+          <p className="txt-sm text-gray-500">Price unavailable</p>
         )}
       </Link>
     );
@@ -68,19 +68,19 @@ export function ProductExtras() {
     <section className="wrapper my-32">
       <div className="flex items-center justify-center gap-8">
         <button
-          className={`title-sm cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
+          className={`txt-md cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
           onClick={() => setActiveTab('related')}
         >
           Related Products
         </button>
         <button
-          className={`title-sm cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
+          className={`txt-md cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
           onClick={() => setActiveTab('recent')}
         >
           Recently Viewed
         </button>
         <button
-          className={`title-sm cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
+          className={`txt-md cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
           onClick={() => setActiveTab('material')}
         >
           More in This Material

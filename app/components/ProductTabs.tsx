@@ -13,10 +13,7 @@ export const ProductTabsFromDesc: React.FC<{
 
   const processedHTML = useMemo(() => {
     const raw = tabsData[activeTab] || '<p>No content available.</p>';
-    return raw.replace(
-      /<p(?![^>]*class)([^>]*)>/g,
-      '<p class="text-[13px] leading-snug"$1>',
-    );
+    return raw.replace(/<p(?![^>]*class)([^>]*)>/g, '<p class="txt-sm"$1>');
   }, [tabsData, activeTab]);
 
   if (Object.keys(tabsData).length === 0) return null;
@@ -34,7 +31,7 @@ export const ProductTabsFromDesc: React.FC<{
                   setActiveTab(key);
                 }
               }}
-              className={classNames('title-sm text-11px', {
+              className={classNames('txt-md text-11px', {
                 'underline underline-offset-4': activeTab === key,
               })}
               aria-label={`Product information tab ${key}`}
@@ -45,7 +42,7 @@ export const ProductTabsFromDesc: React.FC<{
       </div>
       <div
         className={classNames(
-          `list-disc list-inside text-sm text-13px`,
+          `list-disc list-inside txt-sm`,
           //  xs:leading-6 xxl:text-13px py-6 opacity-100 transition-opacity
         )}
         dangerouslySetInnerHTML={{

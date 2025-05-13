@@ -216,8 +216,8 @@ export default function Product() {
             <div className="py-5">
               {sizeGuides && Boolean(sizeGuides.length) ? (
                 <>
-                  <p className="label-xs">Questions about Fit?</p>
-                  <p className="label-xs">
+                  <p className="txt-xs">Questions about Fit?</p>
+                  <p className="txt-xs">
                     <span>
                       View our{' '}
                       <span
@@ -240,7 +240,7 @@ export default function Product() {
                   </p>
                 </>
               ) : (
-                <p className="label-xs">
+                <p className="txt-xs">
                   Questions about this item?{' '}
                   <Link to="/contact" aria-label="Customer Care">
                     <span className={`underline underline-offset-2`}>
@@ -265,7 +265,7 @@ export default function Product() {
                 return <Tag className="mt-4 mb-2">{node.children}</Tag>;
               },
               paragraph({node}) {
-                return <p className="m-0 text-sm">{node.children}</p>;
+                return <p className="m-0 txt-sm">{node.children}</p>;
               },
               link({node}) {
                 return (
