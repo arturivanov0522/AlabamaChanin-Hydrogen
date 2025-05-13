@@ -22,7 +22,7 @@ export function TwoBlockContent({block1, block2}: TwoBlockContentProps) {
               },
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return <Tag className="title-lg mb-4">{node.children}</Tag>;
+                return <Tag className="txt-lg mb-4">{node.children}</Tag>;
               },
             }}
           />
@@ -35,16 +35,11 @@ export function TwoBlockContent({block1, block2}: TwoBlockContentProps) {
             components={{
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return (
-                  <Tag className="mt-4 mb-12 title-sm">{node.children}</Tag>
-                );
+                return <Tag className="mt-4 mb-12 txt-md">{node.children}</Tag>;
               },
               link({node}) {
                 return (
-                  <a
-                    href={node.url}
-                    className="title-sm flex items-center gap-2"
-                  >
+                  <a href={node.url} className="txt-md flex items-center gap-2">
                     {node.children}
                     <IconArrow color="dark" aria-hidden="true" />
                   </a>

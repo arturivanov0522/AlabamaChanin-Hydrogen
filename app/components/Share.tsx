@@ -55,7 +55,7 @@ export const Share: React.FC<Props> = (props) => {
           aria-label="Open social sharing menu"
           aria-controls="social-share"
           aria-expanded={menuOpen ? 'true' : 'false'}
-          className="title-sm"
+          className="txt-md"
         >
           share <span>{menuOpen ? '–' : '+'}</span>
         </span>
@@ -68,7 +68,7 @@ export const Share: React.FC<Props> = (props) => {
           {Object.entries(urls).map(([k, v]) => (
             <li key={k} className={classNames(`block`)}>
               <span
-                className={classNames(`title-sm`)}
+                className={classNames(`txt-md`)}
                 key={k}
                 onClick={() => shareUrl(v as string[])}
                 onKeyUp={(e: React.KeyboardEvent) => {

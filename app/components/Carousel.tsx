@@ -20,12 +20,12 @@ export interface CarouselProps {
 export function Carousel({title, items}: CarouselProps) {
   return (
     <section className="pt-8 pb-24 px-4 bg-lightgrey">
-      {title && <h2 className="title-sm text-center m-8 mb-12">{title}</h2>}
+      {title && <h2 className="txt-md text-center m-8 mb-12">{title}</h2>}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
           config={{
-            slidesPerView: 1.5,
+            slidesPerView: 2.2,
             centeredSlides: true,
             spaceBetween: 16,
           }}
@@ -51,7 +51,7 @@ export function Carousel({title, items}: CarouselProps) {
                     data={item.text}
                     components={{
                       paragraph({node}) {
-                        return <p className="text-sm">{node.children}</p>;
+                        return <p className="txt-sm">{node.children}</p>;
                       },
                     }}
                   />

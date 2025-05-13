@@ -78,6 +78,9 @@ export function PageSections({sections}: {sections: any[]}) {
               />
             );
           case 'grid_simple':
+            const title =
+              section.fields.find((f: any) => f.key === 'title')?.value || '';
+
             const items = (
               section.fields.find((f: any) => f.key === 'items')?.references
                 ?.nodes || []
@@ -94,7 +97,8 @@ export function PageSections({sections}: {sections: any[]}) {
                 url: itemFields.url,
               };
             });
-            return <GridSimple key={idx} items={items} />;
+
+            return <GridSimple key={idx} items={items} title={title} />;
           case 'hero_image':
             if (!fieldMap.image) return null;
             return <HeroImage key={idx} image={fieldMap.image.image} />;

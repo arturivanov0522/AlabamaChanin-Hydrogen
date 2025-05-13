@@ -31,7 +31,7 @@ export function ProductForm({
             className="product-options py-5 border-t border-secondary"
             key={option.name}
           >
-            <h5 className="title-sm">
+            <h5 className="txt-md">
               {option.name}
               <span className="text-tertiary">
                 {option.optionValues.find((v) => v.selected)?.name
@@ -109,7 +109,7 @@ export function ProductForm({
       })}
       <div className="product-quantity items-center border-t border-secondary py-5">
         <div className="flex items-center space-x-2">
-          <label htmlFor="quantity" className="mr-2 title-sm">
+          <label htmlFor="quantity" className="mr-2 txt-md">
             Qty:
           </label>
           <input
@@ -123,7 +123,7 @@ export function ProductForm({
               const val = Math.max(1, Math.min(10, Number(e.target.value)));
               setQuantity(val);
             }}
-            className="w-16 text-center title-sm border-0"
+            className="w-16 text-center txt-md border-0"
           />
           <button
             type="button"

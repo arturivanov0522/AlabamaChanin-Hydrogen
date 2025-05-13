@@ -31,35 +31,23 @@
 }
 
 @layer components {
-  .title-sm {
-    @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
-  }
-
-  .title-lg {
-    @apply text-5xl leading-title-lg;
-  }
-
-  .title-xl {
+  .txt-xl {
     @apply text-6xl leading-title-lg;
   }
 
-  /* .txt-sm {
-    @apply text-sm font-normal tracking-wider leading-normal m-0 p-0;
+  .txt-lg {
+    @apply text-5xl leading-title-lg;
   }
 
   .txt-md {
-    @apply text-md font-normal tracking-wider leading-normal m-0 p-0;
+    @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
   }
 
-  .txt-lg {
-    @apply text-lg font-normal tracking-wider leading-normal m-0 p-0;
+  .txt-sm {
+    @apply text-[13px] leading-8 tracking-wide;
   }
 
-  .txt-xl {
-    @apply text-xl font-normal tracking-wider leading-normal m-0 p-0;
-  } */
-
-  .label-xs {
+  .txt-xs {
     @apply text-xs font-normal tracking-wider leading-normal m-0 p-0;
   }
 

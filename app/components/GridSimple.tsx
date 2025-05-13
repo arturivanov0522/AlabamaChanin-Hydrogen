@@ -1,22 +1,31 @@
 import {Image} from '@shopify/hydrogen';
 import type {GridSimpleItem} from '~/types';
 
-export function GridSimple({items}: {items: GridSimpleItem[]}) {
+export function GridSimple({
+  items,
+  title,
+}: {
+  items: GridSimpleItem[];
+  title: string;
+}) {
   return (
-    <div className="grid-simple">
-      {items.map((item, index) => (
-        <a key={index} href={item.url} className="grid-item">
-          {item.image && (
-            <Image
-              data={item.image}
-              alt={item.image.altText || item.title}
-              width={item.image.width}
-              height={item.image.height}
-            />
-          )}
-          <div className="grid-title">{item.title}</div>
-        </a>
-      ))}
+    <div className="wrapper-sm my-36">
+      <h4 className="txt-md text-center my-12">{title}</h4>
+      <div className="grid-simple grid grid-cols-3 gap-12 p-4 mb-16">
+        {items.map((item, index) => (
+          <a key={index} href={item.url} className="grid-item">
+            {item.image && (
+              <Image
+                data={item.image}
+                alt={item.image.altText || item.title}
+                width={item.image.width}
+                height={item.image.height}
+              />
+            )}
+            <div className="txt-md py-6">{item.title}</div>
+          </a>
+        ))}
+      </div>
     </div>
   );
 }
