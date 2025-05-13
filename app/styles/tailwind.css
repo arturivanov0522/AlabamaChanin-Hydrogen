@@ -43,6 +43,22 @@
     @apply text-6xl leading-title-lg;
   }
 
+  /* .txt-sm {
+    @apply text-sm font-normal tracking-wider leading-normal m-0 p-0;
+  }
+
+  .txt-md {
+    @apply text-md font-normal tracking-wider leading-normal m-0 p-0;
+  }
+
+  .txt-lg {
+    @apply text-lg font-normal tracking-wider leading-normal m-0 p-0;
+  }
+
+  .txt-xl {
+    @apply text-xl font-normal tracking-wider leading-normal m-0 p-0;
+  } */
+
   .label-xs {
     @apply text-xs font-normal tracking-wider leading-normal m-0 p-0;
   }
