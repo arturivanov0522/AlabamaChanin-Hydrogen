@@ -19,8 +19,8 @@ export interface CarouselProps {
 
 export function Carousel({title, items}: CarouselProps) {
   return (
-    <section className="py-8 px-4 bg-lightgrey">
-      {title && <h2 className="title-sm text-center m-8">{title}</h2>}
+    <section className="pt-8 pb-24 px-4 bg-lightgrey">
+      {title && <h2 className="title-sm text-center m-8 mb-12">{title}</h2>}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
@@ -30,7 +30,7 @@ export function Carousel({title, items}: CarouselProps) {
             spaceBetween: 16,
           }}
           renderSlide={(item, idx) => (
-            <div key={idx} className="m-auto max-w-[650px]">
+            <div key={idx} className="m-auto max-w-[550px]">
               {item.image?.url && (
                 <img
                   src={item.image.url}
@@ -40,13 +40,22 @@ export function Carousel({title, items}: CarouselProps) {
                   className="w-full object-cover"
                 />
               )}
-              <div className="p-4">
-                {item.title && (
-                  <h3 className="text-xl font-semibold mb-2">
-                    {idx}/{items.length} – {item.title}
-                  </h3>
+              {item.title && (
+                <h3 className="text-xl font-semibold mb-2 border-t border-secondary pt-8">
+                  {idx + 1}/{items.length} – {item.title}
+                </h3>
+              )}
+              <div className="pr-8 mt-4 max-h-[150px] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300">
+                {item.text && (
+                  <RichText
+                    data={item.text}
+                    components={{
+                      paragraph({node}) {
+                        return <p className="text-sm">{node.children}</p>;
+                      },
+                    }}
+                  />
                 )}
-                {item.text && <RichText data={item.text} />}
               </div>
             </div>
           )}
