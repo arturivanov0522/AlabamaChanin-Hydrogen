@@ -306,7 +306,7 @@ export function HeaderMenu({
             </span>
             <img
               className={`inline ml-2`}
-              src="/assets/cta-arrow@2x.png"
+              // src="/assets/cta-arrow@2x.png"
               width="16"
               height="auto"
               alt="Call to action arrow icon"
