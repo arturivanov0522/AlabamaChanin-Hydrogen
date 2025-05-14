@@ -28,6 +28,9 @@
   --leading-title-lg: 4.5rem;
 
   --tracking-xl: 0.175em;
+
+  /* custom sizes */
+  --spacing-md: 48rem;
 }
 
 @layer components {
