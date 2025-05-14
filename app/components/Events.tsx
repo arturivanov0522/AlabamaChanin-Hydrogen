@@ -60,44 +60,63 @@ export function Event({event}: {event: any}) {
   );
 }
 
-export function EventGroup({events, text}: {events: any; text: string}) {
+export function EventGroup({
+  title,
+  events,
+  text,
+}: {
+  title: string;
+  events: any;
+  text: string;
+}) {
+  const hasEvents = events && events.length > 0;
+  const richTextComponents = {
+    root({node}: any) {
+      return <div>{node.children}</div>;
+    },
+    paragraph({node}: any) {
+      return <p className="mb-4">{node.children}</p>;
+    },
+    heading({node}: any) {
+      const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
+      return <Tag className="txt-xl mb-4">{node.children}</Tag>;
+    },
+    link({node}: any) {
+      return (
+        <a href={node.url} className="txt-md flex items-center gap-2">
+          {node.children}
+          <IconArrow color={'dark'} aria-hidden="true" />
+        </a>
+      );
+    },
+  };
   return (
     <div className="py-12">
       <div className="border-t border-secondary md:grid md:grid-cols-2 lg:gap-8 py-6">
         <div className="">
-          <Link to="" className={``}>
-            <RichText
-              data={text!}
-              components={{
-                root({node}) {
-                  return <div>{node.children}</div>;
-                },
-                paragraph({node}) {
-                  return <p className="mb-4">{node.children}</p>;
-                },
-                heading({node}) {
-                  const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                  return <Tag className="txt-xl mb-4">{node.children}</Tag>;
-                },
-                link({node}) {
-                  return (
-                    <a
-                      href={node.url}
-                      className="txt-md flex items-center gap-2"
-                    >
-                      {node.children}
-                      <IconArrow color={'dark'} aria-hidden="true" />
-                    </a>
-                  );
-                },
-              }}
-            />
-          </Link>
+          <h3 className="txt-xl mb-4 text-pretty">
+            {title.includes(':') ? (
+              <>
+                {title.split(':', 2)[0]}:
+                <br />
+                {title.split(':', 2)[1]}
+              </>
+            ) : (
+              title
+            )}
+          </h3>
+          {hasEvents && (
+            <RichText data={text!} components={richTextComponents} />
+          )}
         </div>
         <div>
-          {events.map((event: any, idx: any) => {
-            return <Event key={idx} event={event} />;
-          })}
+          {hasEvents ? (
+            events.map((event: any, idx: any) => (
+              <Event key={idx} event={event} />
+            ))
+          ) : (
+            <RichText data={text!} components={richTextComponents} />
+          )}
         </div>
       </div>
     </div>
