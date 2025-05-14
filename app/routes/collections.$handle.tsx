@@ -115,25 +115,22 @@ export default function Collection() {
         />
       )}
 
-      {collection.altTitle?.value ||
-        (collection.description && (
-          <div className="my-24 wrapper grid grid-cols-2 ">
-            <h1
-              className="sr-only"
-              aria-label={`Alabama Chanin ${collection.title} Page`}
-            >
-              {collection.title}
-            </h1>
+      <div className="my-24 wrapper grid grid-cols-2">
+        <h1
+          className="sr-only"
+          aria-label={`Alabama Chanin ${collection.title} Page`}
+        >
+          {collection.title}
+        </h1>
 
-            <h2 className="txt-xl">
-              {collection.altTitle?.value
-                ? collection.altTitle.value
-                : collection.title}
-            </h2>
+        <h2 className="txt-xl">
+          {collection.altTitle?.value
+            ? collection.altTitle.value
+            : collection.title}
+        </h2>
 
-            <p className="collection-description">{collection.description}</p>
-          </div>
-        ))}
+        <p className="collection-description">{collection.description}</p>
+      </div>
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
