@@ -72,7 +72,7 @@ export function EventGroup({
   const hasEvents = events && events.length > 0;
   const richTextComponents = {
     root({node}: any) {
-      return <div>{node.children}</div>;
+      return <div className="max-w-md">{node.children}</div>;
     },
     paragraph({node}: any) {
       return <p className="mb-4">{node.children}</p>;
@@ -91,9 +91,9 @@ export function EventGroup({
     },
   };
   return (
-    <div className="py-12">
-      <div className="border-t border-secondary md:grid md:grid-cols-2 lg:gap-8 py-6">
-        <div className="">
+    <div className="event-group wrapper">
+      <div className="md:grid md:grid-cols-2 lg:gap-8 py-12 border-t border-secondary">
+        <div className="max-w-md">
           <h3 className="txt-xl mb-4 text-pretty">
             {title.includes(':') ? (
               <>

@@ -105,6 +105,7 @@ export function PageSections({sections}: {sections: any[]}) {
             return <HeroImage key={idx} image={fieldMap.image.image} />;
           case 'event_group': {
             // Find the original 'items' field object to access its references
+            console.log(`section.fields >>> `, section.fields);
             const eventData = section.fields.find(
               (f: any) => f.key === 'events',
             );
