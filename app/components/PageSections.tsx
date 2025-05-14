@@ -32,12 +32,15 @@ export function PageSections({sections}: {sections: any[]}) {
   return (
     <>
       {sections.map((section, idx) => {
-        const fieldMap = Object.fromEntries(
-          section.fields.map((f: any) => {
-            const isMedia = f.type === 'file_reference' && f.reference;
-            return [f.key, isMedia ? f.reference : f.value];
-          }),
-        );
+        const fieldMap = {
+          handle: section.handle,
+          ...Object.fromEntries(
+            section.fields.map((f: any) => {
+              const isMedia = f.type === 'file_reference' && f.reference;
+              return [f.key, isMedia ? f.reference : f.value];
+            }),
+          ),
+        };
 
         switch (section.type) {
           case 'blockquote':
@@ -103,7 +106,10 @@ export function PageSections({sections}: {sections: any[]}) {
               };
             });
 
-            return <GridSimple key={idx} items={items} title={title} />;
+            const cols = fieldMap.handle === 'donate-products' ? 4 : 3;
+            return (
+              <GridSimple key={idx} items={items} title={title} cols={cols} />
+            );
           case 'hero_image': {
             const heroImages = extractMedia(section.fields);
             if (heroImages.length === 0) return null;
