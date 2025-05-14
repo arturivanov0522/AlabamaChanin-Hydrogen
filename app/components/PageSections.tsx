@@ -6,6 +6,28 @@ import {HeroImage} from './HeroImage';
 import {Carousel} from './Carousel';
 import {EventGroup} from './Events';
 
+/**
+ * Extracts media references from a section's fields.
+ * Supports single file_reference and list.file_reference types.
+ * Returns an array of reference objects (could be empty).
+ */
+function extractMedia(fields: any[]): any[] {
+  const mediaKeys = ['media', 'images', 'image', 'block_1_images'];
+  for (const key of mediaKeys) {
+    const field = fields.find((f: any) => f.key === key);
+    if (!field) continue;
+    // Single reference
+    if (field.type === 'file_reference' && field.reference) {
+      return [field.reference];
+    }
+    // List of references
+    if (field.type === 'list.file_reference' && field.references?.nodes) {
+      return field.references.nodes;
+    }
+  }
+  return [];
+}
+
 export function PageSections({sections}: {sections: any[]}) {
   return (
     <>
@@ -27,37 +49,15 @@ export function PageSections({sections}: {sections: any[]}) {
               />
             );
           case 'banner': {
-            if (
-              !fieldMap.media ||
-              typeof fieldMap.media.__typename !== 'string'
-            )
-              return null;
+            const bannerItems = extractMedia(section.fields);
 
-            const bannerMedia:
-              | {
-                  __typename: 'MediaImage';
-                  image: {
-                    url: string;
-                    altText: string;
-                    width: number;
-                    height: number;
-                  };
-                }
-              | {
-                  __typename: 'Video';
-                  sources: {mimeType: string; url: string}[];
-                }
-              | null =
-              fieldMap.media.__typename === 'MediaImage'
-                ? {
-                    __typename: 'MediaImage',
-                    image: fieldMap.media.image,
-                  }
-                : fieldMap.media.__typename === 'Video'
-                  ? {
-                      __typename: 'Video',
-                      sources: fieldMap.media.sources,
-                    }
+            if (bannerItems.length === 0) return null;
+            const firstMedia = bannerItems[0];
+            const bannerMedia =
+              firstMedia.__typename === 'MediaImage'
+                ? {__typename: 'MediaImage', image: firstMedia.image}
+                : firstMedia.__typename === 'Video'
+                  ? {__typename: 'Video', sources: firstMedia.sources}
                   : null;
 
             return (
@@ -70,14 +70,18 @@ export function PageSections({sections}: {sections: any[]}) {
               />
             );
           }
-          case 'two_block_content':
+          case 'two_block_content': {
+            const block1Images = extractMedia(section.fields);
+
             return (
               <TwoBlockContent
                 key={idx}
                 block1={fieldMap.block_1}
                 block2={fieldMap.block_2}
+                {...(block1Images.length > 0 ? {block1Images} : {})}
               />
             );
+          }
           case 'grid_simple':
             const title =
               section.fields.find((f: any) => f.key === 'title')?.value || '';
@@ -100,12 +104,14 @@ export function PageSections({sections}: {sections: any[]}) {
             });
 
             return <GridSimple key={idx} items={items} title={title} />;
-          case 'hero_image':
-            if (!fieldMap.image) return null;
-            return <HeroImage key={idx} image={fieldMap.image.image} />;
+          case 'hero_image': {
+            const heroImages = extractMedia(section.fields);
+            if (heroImages.length === 0) return null;
+            const heroImage = heroImages[0];
+            return <HeroImage key={idx} image={heroImage.image} />;
+          }
           case 'event_group': {
             // Find the original 'items' field object to access its references
-            console.log(`section.fields >>> `, section.fields);
             const eventData = section.fields.find(
               (f: any) => f.key === 'events',
             );
@@ -120,30 +126,27 @@ export function PageSections({sections}: {sections: any[]}) {
             );
           }
           case 'carousel': {
-            // Find the original 'items' field object to access its references
+            // Extract carousel items from metaobject references
             const itemsField = section.fields.find(
               (f: any) => f.key === 'items',
             );
-            const nodes = itemsField?.references?.nodes || [];
-            const carouselItems = nodes.map((item: any) => {
-              const itemFields = Object.fromEntries(
-                item.fields.map((f: any) => {
-                  const isMedia =
-                    f.type === 'file_reference' &&
-                    f.reference?.__typename === 'MediaImage';
-                  return [
-                    f.key,
-                    isMedia
-                      ? f.reference.image // already 800px wide
-                      : f.value,
-                  ];
-                }),
+            const carouselNodes = itemsField?.references?.nodes || [];
+            const carouselItems = carouselNodes.map((item: any) => {
+              // Find individual fields on each carousel_item
+              const imageField = item.fields.find(
+                (f: any) => f.key === 'image',
               );
-              return {
-                title: itemFields.title,
-                image: itemFields.image,
-                text: itemFields.text,
-              };
+              const image =
+                imageField?.type === 'file_reference' && imageField.reference
+                  ? imageField.reference.image
+                  : null;
+              const textField = item.fields.find((f: any) => f.key === 'text');
+              const text = textField?.value || '';
+              const titleField = item.fields.find(
+                (f: any) => f.key === 'title',
+              );
+              const title = titleField?.value || '';
+              return {title, image, text};
             });
             return (
               <Carousel

@@ -27,7 +27,6 @@ export async function loader({
   params,
 }: LoaderFunctionArgs): Promise<PageLoaderData> {
   if (!params.handle) throw new Error('Missing page handle');
-  console.log(`params.handle >>> `, params.handle);
   const pageData = await context.storefront.query(PAGE_WITH_SECTIONS_QUERY, {
     variables: {
       handle: params.handle,

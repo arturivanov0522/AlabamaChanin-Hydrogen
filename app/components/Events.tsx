@@ -94,7 +94,7 @@ export function EventGroup({
     <div className="event-group wrapper">
       <div className="md:grid md:grid-cols-2 lg:gap-8 py-12 border-t border-secondary">
         <div className="max-w-md">
-          <h3 className="txt-xl mb-4 text-pretty">
+          <h3 className="txt-xl mb-4 mt-6 text-pretty">
             {title.includes(':') ? (
               <>
                 {title.split(':', 2)[0]}:
