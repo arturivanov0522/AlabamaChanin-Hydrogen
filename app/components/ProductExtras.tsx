@@ -46,7 +46,7 @@ export function ProductExtras() {
   const ProductCardSimple = ({p}: {p: any}) => {
     const imageData = p.featuredImage ?? p.images?.nodes?.[0];
     return (
-      <Link to={`/products/${p.handle}`} className="block p-4">
+      <Link to={`/products/${p.handle}`} className="block p-4 max-w-[220px]">
         {imageData ? (
           <Image data={imageData} width={200} />
         ) : (
@@ -54,12 +54,8 @@ export function ProductExtras() {
             <span className="txt-sm text-gray-500">No image available</span>
           </div>
         )}
-        <h4 className="mt-2 font-roman">{p.title}</h4>
-        {p.priceRange?.minVariantPrice ? (
-          <Money className="txt-md" data={p.priceRange.minVariantPrice} />
-        ) : (
-          <p className="txt-sm text-gray-500">Price unavailable</p>
-        )}
+        <h4 className="mt-2 font-roman text-pretty">{p.title}</h4>
+        <Money className="txt-md" data={p.priceRange.minVariantPrice} />
       </Link>
     );
   };
@@ -67,41 +63,47 @@ export function ProductExtras() {
   return (
     <section className="wrapper my-32">
       <div className="flex items-center justify-center gap-8">
-        <button
-          className={`txt-md cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
-          onClick={() => setActiveTab('related')}
-        >
-          Related Products
-        </button>
-        <button
-          className={`txt-md cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
-          onClick={() => setActiveTab('recent')}
-        >
-          Recently Viewed
-        </button>
-        <button
-          className={`txt-md cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
-          onClick={() => setActiveTab('material')}
-        >
-          More in This Material
-        </button>
+        {relatedProducts.length > 0 && (
+          <button
+            className={`txt-md cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
+            onClick={() => setActiveTab('related')}
+          >
+            Related Products
+          </button>
+        )}
+        {recentProducts.length > 0 && (
+          <button
+            className={`txt-md cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
+            onClick={() => setActiveTab('recent')}
+          >
+            Recently Viewed
+          </button>
+        )}
+        {materialProducts.length > 0 && (
+          <button
+            className={`txt-md cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
+            onClick={() => setActiveTab('material')}
+          >
+            More in This Material
+          </button>
+        )}
       </div>
       <div className="my-8">
-        {activeTab === 'related' && (
+        {activeTab === 'related' && relatedProducts.length && (
           <div className="flex justify-center">
             {relatedProducts.map((p) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'recent' && (
+        {activeTab === 'recent' && recentProducts.length && (
           <div className="flex justify-center">
             {recentProducts.map((p) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'material' && (
+        {activeTab === 'material' && materialProducts.length && (
           <div className="flex justify-center">
             {materialProducts.map((p) => (
               <ProductCardSimple key={p.id} p={p} />
