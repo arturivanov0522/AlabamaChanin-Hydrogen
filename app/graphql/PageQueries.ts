@@ -71,6 +71,12 @@ query HomePageSections(
               }
             }
           }
+          ... on MediaImage {
+            ...MediaFields
+          }
+          ... on Video {
+            ...MediaFields
+          }
         }
       }
     }
@@ -135,6 +141,12 @@ query PageWithSections(
                         }
                       }
                     }
+                  }
+                  ... on MediaImage {
+                    ...MediaFields
+                  }
+                  ... on Video {
+                    ...MediaFields
                   }
                 }
               }

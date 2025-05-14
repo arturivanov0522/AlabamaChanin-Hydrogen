@@ -1,12 +1,18 @@
 import React from 'react';
 import {RichText} from '@shopify/hydrogen';
+import {Image} from '@shopify/hydrogen';
 import type {TwoBlockContentProps} from '../types/index';
 import {IconArrow} from '~/assets/icons';
 
 /**
  * Renders two blocks of rich text side by side.
  */
-export function TwoBlockContent({block1, block2}: TwoBlockContentProps) {
+export function TwoBlockContent({
+  block1,
+  block1Images,
+  block2,
+}: TwoBlockContentProps) {
+  console.log(`block1Images >>> `, block1Images);
   return (
     <div className="two-block-content wrapper-md md:px-28 md:flex md:mt-20 md:mb-44">
       <div className="max-w-[31%] min-w-[42%]">
@@ -27,6 +33,20 @@ export function TwoBlockContent({block1, block2}: TwoBlockContentProps) {
             }}
           />
         )}
+        {block1Images?.map((media, idx) => {
+          const img = media.image;
+          return (
+            <Image
+              key={idx}
+              data={img}
+              alt={img.altText ?? ''}
+              width={img.width}
+              height={img.height}
+              loading="lazy"
+              className="w-full h-auto py-8"
+            />
+          );
+        })}
       </div>
       <div className="max-w-[38.5%] min-w-[48%] md:ml-32">
         {block2 && (

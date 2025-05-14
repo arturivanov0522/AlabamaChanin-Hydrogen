@@ -6,7 +6,7 @@ import {
   isRouteErrorResponse,
   type ShouldRevalidateFunction,
 } from '@remix-run/react';
-import favicon from '~/assets/favicon.svg';
+import {Wheel as favicon} from '~/assets/icons';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 
 export type RootLoader = typeof loader;
@@ -142,7 +142,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
     .query(FOOTER_QUERY, {
       cache: storefront.CacheLong(),
       variables: {
-        footerMenuHandle: 'footer', // Adjust to your footer menu handle
+        footerMenuHandle: 'hydrogen-footer', // Adjust to your footer menu handle
       },
     })
     .catch((error) => {

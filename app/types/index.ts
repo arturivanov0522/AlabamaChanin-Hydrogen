@@ -1,3 +1,11 @@
+export interface Image {
+  image: {
+    url: string;
+    altText?: string;
+    width?: number;
+    height?: number;
+  };
+}
 /**
  * Represents a field on a metaobject, which may hold
  * references to other metaobjects.
@@ -56,16 +64,12 @@ export type RichText = string;
 
 export interface TwoBlockContentProps {
   block1: RichText;
+  block1Images?: Image[] | undefined;
   block2: RichText;
 }
 
 export interface GridSimpleItem {
   title: string;
-  image: {
-    url: string;
-    altText?: string;
-    width?: number;
-    height?: number;
-  };
+  image: Image;
   url: string;
 }
