@@ -247,12 +247,12 @@ export const FOOTER_QUERY = `#graphql
   ${MENU_FRAGMENT}
 ` as const;
 
-export const MEDIA_FIELDS = `#graphql
+export const MEDIA_FIELDS = (maxWidth: number) => `#graphql
   fragment MediaFields on Media {
     ... on MediaImage {
       __typename
       image {
-        url(transform: {maxWidth: 800})
+        url(transform: {maxWidth: ${maxWidth}})
         altText
         width
         height
@@ -266,4 +266,4 @@ export const MEDIA_FIELDS = `#graphql
       }
     }
   }
-` as const;
+`;

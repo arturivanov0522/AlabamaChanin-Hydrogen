@@ -16,7 +16,7 @@ export async function loader({
   context,
 }: LoaderFunctionArgs): Promise<IndexLoaderData> {
   const homepageSections = await context.storefront.query(
-    HOME_PAGE_SECTIONS_QUERY,
+    HOME_PAGE_SECTIONS_QUERY(2000),
     {
       variables: {
         metaobjectType: 'home_page',

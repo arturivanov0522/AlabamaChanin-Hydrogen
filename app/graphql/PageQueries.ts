@@ -2,8 +2,8 @@
 
 import {MEDIA_FIELDS} from '~/lib/fragments';
 
-export const HOME_PAGE_SECTIONS_QUERY = `#graphql
-${MEDIA_FIELDS}
+export const HOME_PAGE_SECTIONS_QUERY = (maxWidth: number) => `#graphql
+${MEDIA_FIELDS(maxWidth)}
 
 query HomePageSections(
   $metaobjectType: String!
@@ -82,14 +82,14 @@ query HomePageSections(
     }
   }
 }
-` as const;
+`;
 
-export const PAGE_WITH_SECTIONS_QUERY = `#graphql
-${MEDIA_FIELDS}
+export const PAGE_WITH_SECTIONS_QUERY = (maxWidth: number) => `#graphql
+${MEDIA_FIELDS(maxWidth)}
 
 query PageWithSections(
-  $handle: String!,
-  $country: CountryCode,
+  $handle: String!
+  $country: CountryCode
   $language: LanguageCode
 ) @inContext(country: $country, language: $language) {
   page(handle: $handle) {
@@ -157,4 +157,4 @@ query PageWithSections(
     }
   }
 }
-` as const;
+`;

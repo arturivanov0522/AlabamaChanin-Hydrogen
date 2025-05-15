@@ -48,7 +48,7 @@ export function Banner(props: BannerProps) {
   const Wrapper: React.ElementType = href ? 'a' : 'section';
   const wrapperProps = {
     ...(href ? {href} : {}),
-    className: classNames(styles.banner, 'block', 'relative'),
+    className: classNames(styles.banner, 'block', 'relative', 'mb-8'),
   };
 
   return (
@@ -85,7 +85,7 @@ export function Banner(props: BannerProps) {
 
       <figcaption
         className={classNames(
-          'absolute bottom-0 left-0 px-5 py-8 pb-5 xxl:px-8 w-full leading-none',
+          'absolute bottom-0 left-0 p-8 w-full leading-none',
           isInverted ? 'text-black' : 'text-white',
         )}
       >
@@ -101,7 +101,9 @@ export function Banner(props: BannerProps) {
                 );
               },
               paragraph({node}) {
-                return <p className="mb-4">{node.children}</p>;
+                return (
+                  <p className="mb-4 last:mb-0 last:pb-0">{node.children}</p>
+                );
               },
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;

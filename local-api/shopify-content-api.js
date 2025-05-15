@@ -1,196 +1,200 @@
 require('dotenv').config();
-
 const axios = require('axios');
 
-// pull from environment
 const SHOP = process.env.SHOPIFY_STORE;
 const TOKEN = process.env.SHOPIFY_TOKEN;
+const METAOBJECT_TYPE = process.argv[2] || process.env.METAOBJECT_TYPE;
+const ITEMS_FILE = process.argv[3] || './items.json';
 
-console.log(`Starting Shopify metaobject import script for store: ${SHOP}`);
+if (!SHOP || !TOKEN) {
+  console.error(
+    'Error: Missing SHOPIFY_STORE or SHOPIFY_TOKEN environment variables',
+  );
+  process.exit(1);
+}
 
-const slides = [
-  // {
-  //   image:
-  //     'shopify://shop_images/the-school-of-making--fabric-swatch--tony--double-outside-reverse--navy-ballet-natural--vert.jpg',
-  //   name: 'DESIGN INSPIRATION',
-  //   link: 'https://alabamachanin.com/collections/books',
-  // },
-  // {
-  //   image:
-  //     'shopify://shop_images/the-school-of-making--bundle--studio-bundle--fabric-stack--navy-peacock-sand-natural-plum.jpg',
-  //   name: 'ORGANIC FABRIC',
-  //   link: 'https://alabamachanin.com/collections/the-school-of-making/fabric',
-  // },
-  {
-    image:
-      'shopify://shop_images/the-school-of-making--classic-coat--tony--tonal--kit-contents--navy-navy_3f16f1ab-87e2-4985-83e7-d2bf8656bad0.jpg',
-    name: 'THE CLUB',
-    link: 'https://the-school-of-making.mn.co/landing',
-  },
-  {
-    image:
-      'shopify://shop_images/the-school-of-making--car-coat--abstract--tonal--navy-navy.jpg',
-    name: 'OPEN SOURCE PATTERNS',
-    link: 'https://alabamachanin.com/collections/patterns',
-  },
-  {
-    image: 'shopify://shop_images/the-school-of-making--stencil--framed.jpg',
-    name: 'STENCILS',
-    link: 'https://alabamachanin.com/collections/the-school-of-making/stencils',
-  },
-  {
-    image:
-      'shopify://shop_images/the-school-of-making--notion--styled--floss--thread--beads--assorted-notions--stock-photography.jpg',
-    name: 'TOOLS AND NOTIONS',
-    link: 'https://alabamachanin.com/collections/the-school-of-making/maker-supplies',
-  },
-];
+if (!METAOBJECT_TYPE) {
+  console.error(
+    'Usage: node shopify-content-api.js <metaobject_type> [items_file]',
+  );
+  process.exit(1);
+}
 
-slides.forEach(async (slide) => {
-  console.log(`\n🟢 Processing slide: ${slide.name}`);
+let items;
+try {
+  items = require(ITEMS_FILE);
+} catch (err) {
+  console.error('Failed to load items from', ITEMS_FILE, err);
+  process.exit(1);
+}
 
-  // Build JSON AST for rich-text in Shopify’s triple-quoted format
-  // const ast = {
-  //   type: 'root',
-  //   children: [
-  //     {
-  //       type: 'heading',
-  //       level: 3,
-  //       children: [{type: 'text', value: slide.slide_headline}],
-  //     },
-  //     {
-  //       type: 'paragraph',
-  //       children: [
-  //         {type: 'text', value: slide.slide_text.replace(/<[^>]+>/g, '')},
-  //       ],
-  //     },
-  //     {
-  //       type: 'paragraph',
-  //       children: [
-  //         {
-  //           type: 'link',
-  //           url: slide.slide_link,
-  //           children: [{type: 'text', value: slide.slide_linktext}],
-  //         },
-  //       ],
-  //     },
-  //   ],
-  // };
-  // const astJson = JSON.stringify(ast);
-  // // example:
-  // {
-  //   key: "text",
-  //   value: """${astJson}"""
-  // }
+// Default mapping: each key/value becomes its own field
+const defaultMapping = (item) =>
+  Object.entries(item).map(([key, val]) => ({
+    key,
+    value: JSON.stringify(val),
+  }));
 
-  // Prepare field values
-  const titleFormatted = slide.name
-    .toLowerCase()
-    .split(' ')
-    .map((word) => word.charAt(0).toUpperCase() + word.slice(1))
-    .join(' ');
-  const titleVal = JSON.stringify(titleFormatted);
-  const linkVal = JSON.stringify(slide.link);
-
-  const mutation = `
-    mutation {
-      metaobjectCreate(
-        metaobject: {
-          type: "grid_simple_item",
-          fields: [
-            { key: "title", value: ${titleVal} },
-            { key: "url", value: ${linkVal} },
-          ]
-        }
-      ) {
-        metaobject {
-          id
-        }
-        userErrors {
-          field
-          message
-        }
-      }
-    }`;
-
-  console.log('🔷 GraphQL mutation:', mutation);
-
-  try {
-    const response = await axios.post(
-      `https://${SHOP}/admin/api/2024-04/graphql.json`,
-      {query: mutation},
-      {
-        headers: {
-          'X-Shopify-Access-Token': TOKEN,
-          'Content-Type': 'application/json',
+// Custom field mappings for specific metaobject types
+const mappingFunctions = {
+  banner: (item) => {
+    const fields = [];
+    // Map text color to banner.invert_color
+    fields.push({
+      key: 'admin_title',
+      value: JSON.stringify(item.fc_headline),
+    });
+    fields.push({
+      key: 'invert_color',
+      value: JSON.stringify(item.fc_text_color),
+    });
+    // Build rich-text AST for headline, copy, and link/button
+    const ast = {
+      type: 'root',
+      children: [
+        {
+          type: 'heading',
+          level: 3,
+          children: [{type: 'text', value: item.fc_headline}],
         },
-      },
-    );
-    console.log(
-      '✅ Metaobject created:',
-      JSON.stringify(response.data, null, 2),
+        {
+          type: 'paragraph',
+          children: [
+            {type: 'text', value: (item.fc_copy || '').replace(/<[^>]+>/g, '')},
+          ],
+        },
+        {
+          type: 'paragraph',
+          children: [
+            {
+              type: 'link',
+              url: item.fc_link,
+              children: [{type: 'text', value: item.fc_button}],
+            },
+          ],
+        },
+      ],
+    };
+    const astJson = JSON.stringify(ast);
+    // Wrap AST JSON in GraphQL triple-quoted string literal
+    const tripleQuoted = `"""${astJson}"""`;
+    fields.push({
+      key: 'text',
+      value: tripleQuoted,
+    });
+
+    return fields;
+  },
+  // Add more type-specific mappings here...
+};
+
+(async () => {
+  console.log(
+    `Starting Shopify metaobject import for type: ${METAOBJECT_TYPE} into store: ${SHOP}`,
+  );
+
+  for (const item of items) {
+    const identifier =
+      item.name || item.fc_headline || JSON.stringify(item).slice(0, 30);
+    console.log(`\n🟢 Processing item: ${identifier}`);
+
+    // Map fields based on metaobject type
+    const fieldsArray = (mappingFunctions[METAOBJECT_TYPE] || defaultMapping)(
+      item,
     );
 
-    // Immediately publish the new metaobject (set status to ACTIVE)
-    const createdId = response.data.data.metaobjectCreate.metaobject.id;
-    if (createdId) {
+    const fieldsString = fieldsArray
+      .map((f) => `{ key: "${f.key}", value: ${f.value} }`)
+      .join(',\n        ');
+
+    const createMutation = `
+      mutation {
+        metaobjectCreate(
+          metaobject: {
+            type: "${METAOBJECT_TYPE}",
+            fields: [
+              ${fieldsString}
+            ]
+          }
+        ) {
+          metaobject { 
+            id 
+          }
+          userErrors { 
+            field
+            message
+          }
+        }
+      }`;
+
+    console.log(`createMutation >>> `, createMutation);
+    try {
+      const response = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {query: createMutation},
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+
+      const {metaobject, userErrors} = response.data.data.metaobjectCreate;
+      if (userErrors.length) {
+        console.error(
+          '❌ UserErrors creating metaobject for item',
+          identifier,
+          userErrors,
+        );
+        continue;
+      }
+
+      console.log('✅ Metaobject created:', metaobject.id);
+
+      // Publish the created metaobject
       const publishMutation = `
         mutation {
           metaobjectUpdate(
-            id: "${createdId}",
+            id: "${metaobject.id}",
             metaobject: { capabilities: { publishable: { status: ACTIVE } } }
           ) {
-            metaobject {
-              capabilities {
-                publishable {
-                  status
-                }
-              }
-            }
-            userErrors {
-              field
-              message
-            }
+            metaobject { capabilities { publishable { status } } }
+            userErrors { field message }
           }
         }`;
-      console.log('🔷 Publish mutation:', publishMutation);
-      try {
-        const publishResp = await axios.post(
-          `https://${SHOP}/admin/api/2024-04/graphql.json`,
-          {query: publishMutation},
-          {
-            headers: {
-              'X-Shopify-Access-Token': TOKEN,
-              'Content-Type': 'application/json',
-            },
+
+      const publishResp = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {query: publishMutation},
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
           },
-        );
-        console.log(
-          '✅ Metaobject published:',
-          JSON.stringify(publishResp.data, null, 2),
-        );
-      } catch (pubErr) {
+        },
+      );
+
+      const {userErrors: pubErrors, metaobject: updated} =
+        publishResp.data.data.metaobjectUpdate;
+      if (pubErrors.length) {
         console.error(
           '❌ Error publishing metaobject',
-          createdId,
-          pubErr.response ? pubErr.response.data : pubErr.message,
+          metaobject.id,
+          pubErrors,
+        );
+      } else {
+        console.log(
+          '✅ Metaobject published:',
+          updated.capabilities.publishable.status,
         );
       }
-    }
-  } catch (error) {
-    if (error.response) {
+    } catch (error) {
       console.error(
-        '❌ API error for slide',
-        slide.slide_headline,
-        error.response.status,
-        error.response.data,
-      );
-    } else {
-      console.error(
-        '❌ Network or other error for slide',
-        slide.slide_headline,
-        error.message,
+        '❌ Error processing item',
+        identifier,
+        error.response ? error.response.data : error.message,
       );
     }
   }
-});
+})();
