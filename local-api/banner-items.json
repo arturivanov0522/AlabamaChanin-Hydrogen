@@ -1,0 +1,82 @@
+[
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "dark",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/the-school-of-making--maker-supplies--the-geometry-of-hand-sewing--banner.jpg",
+    "fc_headline": "The School of Making",
+    "fc_copy": "",
+    "fc_button": "ABOUT",
+    "fc_link": "https://alabamachanin.com/about-the-school-of-making"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "dark",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/alabama-chanin--collection-70--spring-summer-2025--hand-sewing-organic-cotton--banner.jpg",
+    "fc_headline": "Local | Sustainable | Handmade",
+    "fc_copy": "",
+    "fc_button": "SHOP COLLECTION #70",
+    "fc_link": "https://alabamachanin.com/collections/shop/collection"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "light",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/alabama-chanin--fabric-swatch--loulou-_2--assorted-applique--painted--banner.jpg",
+    "fc_headline": "Our Mission:<br>Preserving Craft and Culture",
+    "fc_copy": "",
+    "fc_button": "ALABAMA CHANIN <> PROJECT THREADWAYS",
+    "fc_link": "https://alabamachanin.com/mission"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "dark",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/alabama-chanin--collection-70--organic-cotton-supply-chain--homepage--banner-2.jpg",
+    "fc_headline": "Seed to Shelf:<br>From Beginning to End",
+    "fc_copy": "",
+    "fc_button": "SUSTAINING A U.S.-GROWN, ORGANIC COTTON SUPPLY CHAIN",
+    "fc_link": "https://alabamachanin.com/supply-chain"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "light",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/alabama-chanin--fabric-swatch--iona_s-genome--painted--navy--two-decades-of-hand-crafted-design--banner.jpg",
+    "fc_headline": "",
+    "fc_copy": "",
+    "fc_button": "ABOUT ALABAMA CHANIN",
+    "fc_link": "https://alabamachanin.com/about-alabama-chanin"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "light",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/the-school-of-making-club--making--tools--pin-cushion--pins--notions--hands-sewing--logo--banner.jpg",
+    "fc_headline": "The School of Making Club:<br>A Community for Makers",
+    "fc_copy": "",
+    "fc_button": "JOIN THE CLUB. EXPLORE MEMBERSHIPS.",
+    "fc_link": "https://the-school-of-making.mn.co/landing"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "dark",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/alabama-chanin--project-threadways--seed-to-shelf--organic-cotton-supply-chain--banner_b6f60608-2ee1-4442-8fa1-7798aa9fd2b4.jpg",
+    "fc_headline": "Symposium 2025:<br>Food, Clothing, Shelter",
+    "fc_copy": "",
+    "fc_button": "GET TICKETS",
+    "fc_link": "https://alabamachanin.com/products/project-threadways-2025-symposium"
+  },
+  {
+    "fc_image_bg": false,
+    "fc_text_color": "dark",
+    "fc_video": "",
+    "fc_image": "shopify://shop_images/project-threadways--alabama-chanin--the-school-of-making--new-location--capital-campaign--banner.jpg",
+    "fc_headline": "Capital Campaign: <br> Donate Today",
+    "fc_copy": "",
+    "fc_button": "A NEW HOME FOR PROJECT THREADWAYS",
+    "fc_link": "https://alabamachanin.com/donate"
+  }
+]

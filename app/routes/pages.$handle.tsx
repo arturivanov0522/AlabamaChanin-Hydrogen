@@ -27,13 +27,16 @@ export async function loader({
   params,
 }: LoaderFunctionArgs): Promise<PageLoaderData> {
   if (!params.handle) throw new Error('Missing page handle');
-  const pageData = await context.storefront.query(PAGE_WITH_SECTIONS_QUERY, {
-    variables: {
-      handle: params.handle,
-      country: context.storefront.i18n.country,
-      language: context.storefront.i18n.language,
+  const pageData = await context.storefront.query(
+    PAGE_WITH_SECTIONS_QUERY(800),
+    {
+      variables: {
+        handle: params.handle,
+        country: context.storefront.i18n.country,
+        language: context.storefront.i18n.language,
+      },
     },
-  });
+  );
   const page = pageData.page;
   if (!page) throw new Response('Not Found', {status: 404});
   return {page};

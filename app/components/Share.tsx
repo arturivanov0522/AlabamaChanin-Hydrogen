@@ -35,7 +35,7 @@ export const Share: React.FC<Props> = (props) => {
         'height=400',
       ],
       email: [
-        `mailto:?Subject=Alabama Chanin &amp;body=Check out ${title}: ${window.location.href}`,
+        `mailto:?Subject=Alabama Chanin&body=Check out ${title}: ${window.location.href}`,
       ],
     });
   }, [props.imgToShare, props.urlToShare, title]);
