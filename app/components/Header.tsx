@@ -130,7 +130,7 @@ export function Header({
         </div>
         <figure className="w-[80px]" role="none">
           <NavLink prefetch="intent" to="/" style={activeLinkStyle} end>
-            <Wheel />
+            <Wheel className="h-[52px] lg:h-[64px] lg:p-[8px] p-[6px]" />
           </NavLink>
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />

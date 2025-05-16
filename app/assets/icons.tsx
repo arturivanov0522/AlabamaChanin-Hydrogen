@@ -71,13 +71,14 @@ export const Logo: React.FC = () => {
   );
 };
 
-export const Wheel: React.FC<{invert?: boolean | undefined}> = ({invert}) => {
+export const Wheel: React.FC<{
+  invert?: boolean | undefined;
+  className?: string;
+}> = ({invert, className}) => {
   return (
     <svg
       className={classNames(
         'mx-auto',
-        'h-[52px]',
-        'p-[6px]',
         'fill-none',
         'stroke-[3px]',
         'stroke-linecap-butt',
@@ -85,8 +86,7 @@ export const Wheel: React.FC<{invert?: boolean | undefined}> = ({invert}) => {
         '[stroke-miterlimit:4]',
         '[stroke-dasharray:none]',
         'stroke-opacity-100',
-        'lg:h-[64px]',
-        'lg:p-[8px]',
+        className,
       )}
       stroke={invert ? '#ffffff' : '#231f20'}
       fill={invert ? '#ffffff' : '#231f20'}
@@ -98,8 +98,8 @@ export const Wheel: React.FC<{invert?: boolean | undefined}> = ({invert}) => {
         <path
           className="st0"
           d="M200.9,47.63C181.34,20.52,149.7,2.65,113.71,2.02C53.08,0.96,3.08,49.25,2.02,109.88
-                c-1.06,60.63,47.24,110.64,107.86,111.69c40.64,0.71,76.5-20.75,96.05-53.23 M44.08,43.09L176.94,184.3 M50.69,186.52l115-155.41
-                M104.42,15.34l5.59,193.34"
+                  c-1.06,60.63,47.24,110.64,107.86,111.69c40.64,0.71,76.5-20.75,96.05-53.23 M44.08,43.09L176.94,184.3 M50.69,186.52l115-155.41
+                  M104.42,15.34l5.59,193.34"
         />
         <line className="st0" x1="15.55" y1="112.64" x2="202.52" y2="110.87" />
         <line className="st0" x1="54.12" y1="113.59" x2="75.62" y2="152.51" />

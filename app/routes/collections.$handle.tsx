@@ -124,9 +124,19 @@ export default function Collection() {
         </h1>
 
         <h2 className="txt-xl">
-          {collection.altTitle?.value
-            ? collection.altTitle.value
-            : collection.title}
+          {collection.altTitle?.value ? (
+            collection.altTitle.value.includes(':') ? (
+              <>
+                {collection.altTitle.value.split(':')[0]}:
+                <br />
+                {collection.altTitle.value.split(':').slice(1).join(':').trim()}
+              </>
+            ) : (
+              collection.altTitle.value
+            )
+          ) : (
+            collection.title
+          )}
         </h2>
 
         <p className="collection-description">{collection.description}</p>

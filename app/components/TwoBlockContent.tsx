@@ -12,7 +12,6 @@ export function TwoBlockContent({
   block1Images,
   block2,
 }: TwoBlockContentProps) {
-  console.log(`block1Images >>> `, block1Images);
   return (
     <div className="two-block-content wrapper-md md:px-28 md:flex md:mt-20 md:mb-44">
       <div className="max-w-[31%] min-w-[42%]">

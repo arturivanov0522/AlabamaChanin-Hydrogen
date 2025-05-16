@@ -1,0 +1,76 @@
+import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import {PAGE_WITH_SECTIONS_QUERY} from '~/graphql/PageQueries';
+import {PageSections} from '~/components/PageSections';
+import type {MetaobjectNode} from '~/types/index';
+
+export const meta: MetaFunction = ({data}) => {
+  const title = data?.page?.title ?? '';
+  return [{title: `Alabama Chanin | ${title}`}];
+};
+
+export type PageLoaderData = {
+  page: {
+    id: string;
+    title: string;
+    body: string;
+    metafield?: {
+      references: {
+        nodes: MetaobjectNode[];
+      };
+    } | null;
+  };
+};
+
+export async function loader({
+  context,
+  params,
+}: LoaderFunctionArgs): Promise<PageLoaderData> {
+  const pageData = await context.storefront.query(
+    PAGE_WITH_SECTIONS_QUERY(800),
+    {
+      variables: {
+        handle: 'contact',
+        country: context.storefront.i18n.country,
+        language: context.storefront.i18n.language,
+      },
+    },
+  );
+  const page = pageData.page;
+  if (!page) throw new Response('Not Found', {status: 404});
+  return {page};
+}
+
+export default function Page() {
+  const {page} = useLoaderData<PageLoaderData>();
+  const sections = page.metafield?.references.nodes ?? [];
+  const rawHtml = page.body;
+  const imgRegex = /<img[^>]*>/i;
+  const imgMatch = rawHtml.match(imgRegex);
+  const imageTag = imgMatch ? imgMatch[0] : '';
+  const contentHtml = imageTag ? rawHtml.replace(imgRegex, '') : rawHtml;
+
+  return (
+    <div className="page">
+      <div className="page wrapper-sm py-12">
+        <header>
+          <h1 className="sr-only" aria-label="Alabama Chanin Donate Page">
+            {page.title}
+          </h1>
+        </header>
+        <div className="grid md:grid-cols-2 gap-20">
+          {/* <main dangerouslySetInnerHTML={{__html: contentHtml}} /> */}
+          {imageTag && (
+            <div
+              className="page-image my-24"
+              dangerouslySetInnerHTML={{__html: imageTag}}
+            />
+          )}
+        </div>
+      </div>
+      <div className="wrapper">
+        <PageSections sections={sections} />
+      </div>
+    </div>
+  );
+}
