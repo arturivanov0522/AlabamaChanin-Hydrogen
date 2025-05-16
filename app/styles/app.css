@@ -31,10 +31,8 @@ aside {
   background: var(--color-light);
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
   height: 100vh;
-  max-width: var(--aside-width);
-  min-width: var(--aside-width);
   position: fixed;
-  right: calc(-1 * var(--aside-width));
+  left: calc(-1 * var(--aside-width));
   top: 0;
   transition: transform 200ms ease-in-out;
 }
@@ -125,7 +123,7 @@ aside li {
 }
 /* reveal aside */
 .overlay.expanded aside {
-  transform: translateX(calc(var(--aside-width) * -1));
+  transform: translateX(calc(var(--aside-width) * 1));
 }
 
 button.reset {
