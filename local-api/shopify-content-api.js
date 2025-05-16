@@ -1,5 +1,6 @@
 require('dotenv').config();
 const axios = require('axios');
+const {parse} = require('node-html-parser');
 
 const SHOP = process.env.SHOPIFY_STORE;
 const TOKEN = process.env.SHOPIFY_TOKEN;
@@ -34,6 +35,63 @@ const defaultMapping = (item) =>
     key,
     value: JSON.stringify(val),
   }));
+
+/**
+ * Convert an HTML string into Shopify's RichText JSON AST
+ */
+function htmlToRichTextAST(html) {
+  const root = {type: 'root', children: []};
+  const doc = parse(`<div>${html}</div>`);
+  const container = doc.childNodes[0];
+  container.childNodes.forEach((node) => {
+    const tag = node.tagName && node.tagName.toLowerCase();
+    if (tag === 'p') {
+      const paragraph = {type: 'paragraph', children: []};
+      parseChildren(node, paragraph.children);
+      root.children.push(paragraph);
+    }
+  });
+  return root;
+}
+
+/**
+ * Recursively walk HTML nodes to build AST children
+ */
+function parseChildren(node, output) {
+  node.childNodes.forEach((child) => {
+    if (child.nodeType === 3) {
+      output.push({type: 'text', value: child.rawText});
+    } else {
+      const tag = child.tagName && child.tagName.toLowerCase();
+      if (tag === 'em') {
+        const italicNodes = [];
+        parseChildren(child, italicNodes);
+        italicNodes.forEach((n) => (n.italic = true));
+        output.push(...italicNodes);
+      } else if (tag === 'strong' || tag === 'b') {
+        const boldNodes = [];
+        parseChildren(child, boldNodes);
+        boldNodes.forEach((n) => (n.bold = true));
+        output.push(...boldNodes);
+      } else if (tag === 'a') {
+        const linkNode = {
+          type: 'link',
+          url: child.getAttribute('href') || '',
+          title: child.getAttribute('title') || undefined,
+          target: child.getAttribute('target') || undefined,
+          children: [],
+        };
+        parseChildren(child, linkNode.children);
+        output.push(linkNode);
+      } else if (tag === 'br') {
+        // Represent <br> as a newline text node to satisfy schema
+        output.push({type: 'text', value: '\n'});
+      } else {
+        output.push({type: 'text', value: child.toString()});
+      }
+    }
+  });
+}
 
 // Custom field mappings for specific metaobject types
 const mappingFunctions = {
@@ -81,6 +139,40 @@ const mappingFunctions = {
     fields.push({
       key: 'text',
       value: tripleQuoted,
+    });
+
+    return fields;
+  },
+  carousel_item: (item) => {
+    const fields = [];
+    // Map text color to banner.invert_color
+    fields.push({
+      key: 'title',
+      value: JSON.stringify(item.slide_headline),
+    });
+    // Parse raw HTML into Shopify RichText AST
+    const ast = htmlToRichTextAST(item.slide_text || '');
+    console.log(`ast >>> `, ast);
+    const astJson = JSON.stringify(ast);
+    // Wrap AST JSON in GraphQL triple-quoted string literal
+    const tripleQuoted = `"""${astJson}"""`;
+    fields.push({
+      key: 'text',
+      value: tripleQuoted,
+    });
+
+    return fields;
+  },
+  grid_simple_item: (item) => {
+    const fields = [];
+    // Map text color to banner.invert_color
+    fields.push({
+      key: 'title',
+      value: JSON.stringify(item.name),
+    });
+    fields.push({
+      key: 'url',
+      value: JSON.stringify(item.link),
     });
 
     return fields;

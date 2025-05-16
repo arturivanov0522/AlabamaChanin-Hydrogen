@@ -45,6 +45,7 @@ export async function loader({
 export default function Page() {
   const {page} = useLoaderData<PageLoaderData>();
   const sections = page.metafield?.references.nodes ?? [];
+  console.log(`sections >>> `, sections);
   return (
     <div className="page">
       <PageSections sections={sections} />
