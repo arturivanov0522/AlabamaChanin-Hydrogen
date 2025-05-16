@@ -58,12 +58,17 @@ export function Newsletter() {
                 'text-[1.2rem]',
                 'font-normal',
                 'outline-none',
-                'px-[4px]',
+                'md:px-[4px]',
+                'px-0',
                 '!py-[5px]',
-                'tracking-[1.4px]',
+                'md:tracking-[1px]',
+                'tracking-[.7px]',
                 'leading-[1]',
                 'uppercase',
-                'font-[var(--font-primary)]',
+                'md:font-primary',
+                'font-medium',
+                'text-black',
+                'placeholder-black'
               )}
             />
             <button
@@ -76,7 +81,8 @@ export function Newsletter() {
                 'right-3',
                 'top-1/2',
                 '-translate-y-1/2',
-                'font-normal',
+                'md:font-normal',
+                'font-medium',
               )}
             >
               Submit

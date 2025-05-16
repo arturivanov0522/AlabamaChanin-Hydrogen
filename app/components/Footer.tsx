@@ -65,15 +65,18 @@ function BackToTop() {
           className={classNames(
             'flex',
             'items-center',
-            'justify-end',
+            'md:justify-end',
+            'justify-center',
             'w-full',
             'txt-md',
-            'my-12',
+            'md:my-12',
+            'my-11',
             'gap-2',
             'cursor-pointer',
+            'text-[1.12rem]'
           )}
         >
-          Back to Top
+          <span className="relative top-[2px]">Back to Top</span>
           <IconArrow color="dark" aria-hidden="true" className="-rotate-90" />
         </button>
       )}
@@ -104,8 +107,9 @@ function FooterMenu({
         'gap-0',
         'sm:gap-[15px]',
         'uppercase',
-        'font-[var(--font-primary)]',
-        'max-sm:my-[30px]',
+        'md:font-primary',
+        'font-medium',
+        'max-sm:my-[25px]',
         'max-sm:py-0',
       )}
       role="navigation"
@@ -126,7 +130,7 @@ function FooterMenu({
             key={item.id}
             rel="noopener noreferrer"
             target="_blank"
-            className="!text-black md:!text-[1.1rem] uppercase"
+            className="!text-black max-sm:mb-[15px] md:!text-[1.1rem] uppercase font-medium md:font-primary"
           >
             {item.title}
           </a>
@@ -137,7 +141,7 @@ function FooterMenu({
             prefetch="intent"
             style={activeLinkStyle}
             to={url}
-            className="!text-black max-sm:mb-[15px] font-normal"
+            className="!text-black max-sm:mb-[15px] font-medium md:font-primary"
           >
             {item.title}
           </NavLink>
