@@ -179,9 +179,9 @@ export default function Product() {
 
   return (
     <>
-      <div className="product wrapper flex flex-col lg:flex-row">
-        <div className="product-media flex flex-col lg:flex-row w-full pb-16 relative justify-center">
-          <div className="flex flex-col w-full lg:w-1/3 pr-12">
+      <div className="flex flex-col product wrapper lg:flex-row">
+        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row">
+          <div className="flex flex-col w-full pr-12 lg:w-1/3">
             {galleryImages.map((img) => (
               <Image
                 key={img.id}
@@ -195,7 +195,7 @@ export default function Product() {
               />
             ))}
           </div>
-          <div className="w-full lg:w-2/3 pr-12">
+          <div className="w-full pr-12 lg:w-2/3">
             <ProductImage image={selectedVariant?.image} />
           </div>
         </div>
@@ -293,6 +293,7 @@ export default function Product() {
             <Share
               title={product.title}
               imgToShare={product.selectedOrFirstAvailableVariant?.image?.url}
+              containerClassName="border-t border-b border-secondary"
             />
           )}
         </div>
