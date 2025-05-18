@@ -20,7 +20,7 @@ export function GridSimple({
 
   return (
     <div className="wrapper-sm my-36">
-      <h4 className="txt-md text-center my-12">{title}</h4>
+      <h4 className="txt-title-caps text-center my-12">{title}</h4>
       <div className={`grid-simple grid ${colsClass} gap-12 p-4 mb-16`}>
         {items.map((item, index) => (
           <a key={index} href={item.url} className="grid-item">
@@ -32,7 +32,7 @@ export function GridSimple({
                 height={item.image.height}
               />
             )}
-            <div className="txt-md py-6">{item.title}</div>
+            <div className="txt-title-caps py-6">{item.title}</div>
           </a>
         ))}
       </div>

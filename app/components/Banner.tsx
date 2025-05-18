@@ -71,10 +71,10 @@ export function Banner(props: BannerProps) {
       )}
 
       {title && !text && (
-        <div className="absolute inset-0 flex items-center justify-center text-center px-4">
+        <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
           <h2
             className={classNames(
-              'text-2xl sm:text-4xl md:text-5xl leading-normal m-0',
+              'txt-banner-title',
               isInverted ? 'text-black' : 'text-white',
             )}
           >
@@ -102,16 +102,21 @@ export function Banner(props: BannerProps) {
                 },
                 paragraph({node}) {
                   return (
-                    <p className="mt-0 mb-4 last:mb-0 last:pb-0">{node.children}</p>
+                    <p className="mt-0 mb-4 last:mb-0 last:pb-0">
+                      {node.children}
+                    </p>
                   );
                 },
                 heading({node}) {
                   const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                  return <Tag className="text-[1.7rem] md:txt-xl mb-1 md:mb-4 leading-normal">{node.children}</Tag>;
+                  return <Tag className="txt-xl">{node.children}</Tag>;
                 },
                 link({node}) {
                   return (
-                    <a href={node.url} className="txt-md flex items-center gap-4">
+                    <a
+                      href={node.url}
+                      className="flex items-center gap-4 txt-md"
+                    >
                       {node.children}
                       <IconArrow
                         color={isInverted ? 'dark' : 'light'}
