@@ -1,5 +1,5 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import {useLoaderData, type MetaFunction, Link} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
 import {Share} from '~/components/Share';
 
@@ -41,7 +41,12 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
 
   const article = blog.articleByHandle;
 
-  return {article};
+  const articles = blog.articles.nodes;
+  const index = articles.findIndex((a) => a.handle === articleHandle);
+  const prevArticle = index > 0 ? articles[index - 1] : null;
+  const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
+
+  return {article, prevArticle, nextArticle};
 }
 
 /**
@@ -54,7 +59,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Article() {
-  const {article} = useLoaderData<typeof loader>();
+  const {article, prevArticle, nextArticle} = useLoaderData<typeof loader>();
   const {title, image, contentHtml, author} = article;
 
   const publishedDate = new Intl.DateTimeFormat('en-US', {
@@ -62,6 +67,8 @@ export default function Article() {
     month: 'long',
     day: 'numeric',
   }).format(new Date(article.publishedAt));
+
+  const blogHandle = article.blog?.handle ?? 'press';
 
   return (
     <div className="mb-24 article wrapper-sm">
@@ -79,6 +86,24 @@ export default function Article() {
         className="article"
       />
       <Share />
+      <div className="article-navigation">
+        {prevArticle && (
+          <Link
+            to={`/blogs/${blogHandle}/${prevArticle.handle}`}
+            aria-label="Previous article"
+          >
+            ← {prevArticle.title}
+          </Link>
+        )}
+        {nextArticle && (
+          <Link
+            to={`/blogs/${blogHandle}/${nextArticle.handle}`}
+            aria-label="Next article"
+          >
+            {nextArticle.title} →
+          </Link>
+        )}
+      </div>
     </div>
   );
 }
@@ -108,6 +133,12 @@ const ARTICLE_QUERY = `#graphql
         }
         seo {
           description
+          title
+        }
+      }
+      articles(first: 100) {
+        nodes {
+          handle
           title
         }
       }
