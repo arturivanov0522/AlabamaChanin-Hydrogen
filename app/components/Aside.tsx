@@ -60,7 +60,14 @@ export function Aside({
       role="dialog"
     >
       <button className="close-outside" onClick={close} />
-      <aside>
+      <aside
+        className="
+          md:max-w-[var(--aside-width)]
+          md:min-w-[var(--aside-width)]
+          max-w-[100vw]
+          min-w-[100vw]
+        "
+        >
         <header className="wrapper">
           {type == 'cart' && <h3>{heading}</h3>}
           <button

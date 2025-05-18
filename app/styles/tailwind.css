@@ -35,7 +35,7 @@
 
 @layer components {
   .txt-xl {
-    @apply text-6xl leading-title-lg;
+    @apply text-[1.7rem] mb-1 md:mb-4 leading-tight sm:text-6xl;
   }
 
   .txt-lg {
@@ -43,7 +43,7 @@
   }
 
   .txt-md {
-    @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
+    @apply font-medium tracking-widest uppercase font-title-sm text-title-sm;
   }
 
   .txt-sm {
@@ -51,15 +51,15 @@
   }
 
   .txt-xs {
-    @apply text-xs font-normal tracking-wider leading-normal m-0 p-0;
+    @apply p-0 m-0 text-xs font-normal leading-normal tracking-wider;
   }
 
   .txt-title-caps {
-    @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
+    @apply font-medium tracking-widest uppercase font-title-sm text-title-sm;
   }
 
   .txt-banner-title {
-    @apply text-4xl tracking-wider uppercase;
+    @apply m-0 text-2xl leading-normal tracking-wider uppercase sm:text-4xl md:text-5xl;
   }
 
   .wrapper {

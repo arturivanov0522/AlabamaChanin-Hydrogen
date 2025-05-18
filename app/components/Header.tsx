@@ -73,6 +73,7 @@ export function Header({
         'lg:text-black',
         'bg-transparent',
         'lg:bg-white',
+        'bg-white',
         'transition-all',
         'duration-[750ms]',
         'border-b',
@@ -82,6 +83,7 @@ export function Header({
         'font-weight-[500]',
         'font-roman',
         'wrapper',
+        'px-7',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -326,7 +328,7 @@ function HeaderCtas({
   return (
     <nav className="flex items-center justify-end w-full" role="navigation">
       <NavLink
-        className="flex items-center justify-center w-10 h-10"
+        className="flex items-center justify-end w-10 h-10"
         prefetch="intent"
         to="/account"
         style={activeLinkStyle}
@@ -339,10 +341,10 @@ function HeaderCtas({
           </Await>
         </Suspense>
       </NavLink>
-      <div className="flex items-center justify-center w-10 h-10">
+      <div className="flex items-center justify-end w-10 h-10">
         <SearchToggle />
       </div>
-      <div className="flex items-center justify-center w-10 h-10">
+      <div className="flex items-center justify-end w-10 h-10">
         <CartToggle cart={cart} />
       </div>
     </nav>
