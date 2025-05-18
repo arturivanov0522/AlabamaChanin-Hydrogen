@@ -62,10 +62,18 @@ export default function Blog() {
   const {articles} = blog;
 
   return (
-    <div className="blog">
-      <h1>{blog.title}</h1>
+    <div className="blog wrapper">
+      <h1
+        className="text-center txt-title-caps"
+        aria-label="Alabama Chanin Press"
+      >
+        {blog.title}
+      </h1>
       <div className="blog-grid">
-        <PaginatedResourceSection connection={articles}>
+        <PaginatedResourceSection
+          connection={articles}
+          resourcesClassName="masonry"
+        >
           {({node: article, index}) => (
             <ArticleItem
               article={article}
@@ -98,10 +106,11 @@ function ArticleItem({
           <div className="blog-article-image">
             <Image
               alt={article.image.altText || article.title}
-              aspectRatio="3/2"
+              // aspectRatio="3/2"
               data={article.image}
               loading={loading}
               sizes="(min-width: 768px) 50vw, 100vw"
+              className="w-full h-auto"
             />
           </div>
         )}
