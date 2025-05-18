@@ -54,6 +54,14 @@
     @apply text-xs font-normal tracking-wider leading-normal m-0 p-0;
   }
 
+  .txt-title-caps {
+    @apply font-title-sm text-title-sm uppercase tracking-widest font-medium;
+  }
+
+  .txt-banner-title {
+    @apply text-4xl tracking-wider uppercase;
+  }
+
   .wrapper {
     @apply mx-auto px-[34px];
     font-family: var(--font-body);

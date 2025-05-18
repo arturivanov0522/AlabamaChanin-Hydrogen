@@ -236,13 +236,13 @@ function ProductItem({
               aria-hidden="true"
               className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out p-8 tracking-widest text-basic font-secondary bg-secondary"
             >
-              <h3 className="txt-md pb-4">Available Sizes:</h3>
+              <h3 className="txt-title-caps pb-4">Available Sizes:</h3>
               {sizeOption.optionValues.map((size: any) => (
                 <span
                   key={size.name}
                   role="button"
                   tabIndex={-1}
-                  className="txt-md mr-6"
+                  className="txt-title-caps mr-6"
                   aria-label={`Size ${size.name}`}
                 >
                   {size.name}
@@ -255,7 +255,10 @@ function ProductItem({
       <div className="font-secondary pt-5 sm:h-30 md:h-35">
         <h4 className="font-roman">{product.title}</h4>
         <small>
-          <Money data={product.priceRange.minVariantPrice} className="txt-md" />
+          <Money
+            data={product.priceRange.minVariantPrice}
+            className="txt-title-caps"
+          />
         </small>
       </div>
     </>
