@@ -28,7 +28,7 @@ async function loadCriticalData({
   params,
 }: LoaderFunctionArgs) {
   const paginationVariables = getPaginationVariables(request, {
-    pageBy: 12,
+    pageBy: 48,
   });
 
   if (!params.blogHandle) {
@@ -66,10 +66,18 @@ export default function Blog() {
   const {articles} = blog;
 
   return (
-    <div className="blog">
-      <h1>{blog.title}</h1>
+    <div className="blog wrapper">
+      <h1
+        className="text-center txt-title-caps"
+        aria-label={`Alabama Chanin ${blog.title} blog`}
+      >
+        {blog.title}
+      </h1>
       <div className="blog-grid">
-        <PaginatedResourceSection connection={articles}>
+        <PaginatedResourceSection
+          connection={articles}
+          resourcesClassName="masonry"
+        >
           {({node: article, index}) => (
             <ArticleItem
               article={article}
