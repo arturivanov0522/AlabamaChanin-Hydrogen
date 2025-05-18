@@ -1,6 +1,7 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from '@remix-run/react';
 import {Image} from '@shopify/hydrogen';
+import {Share} from '~/components/Share';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.article.title ?? ''} article`}];
@@ -63,8 +64,9 @@ export default function Article() {
   }).format(new Date(article.publishedAt));
 
   return (
-    <div className="article">
-      <h1>
+    <div className="mb-24 article wrapper-sm">
+      <h1 className="text-center txt-title-caps">
+        <span className="block mb-16">Press</span>
         {title}
         <div>
           {publishedDate} &middot; {author?.name}
@@ -76,6 +78,7 @@ export default function Article() {
         dangerouslySetInnerHTML={{__html: contentHtml}}
         className="article"
       />
+      <Share />
     </div>
   );
 }

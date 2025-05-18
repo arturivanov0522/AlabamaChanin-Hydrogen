@@ -115,7 +115,7 @@ export default function Collection() {
         />
       )}
 
-      <div className="my-24 wrapper grid grid-cols-2">
+      <div className="grid grid-cols-2 my-24 wrapper">
         <h1
           className="sr-only"
           aria-label={`Alabama Chanin ${collection.title} Page`}
@@ -144,7 +144,7 @@ export default function Collection() {
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
+        resourcesClassName="wrapper products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
       >
         {({node: product, index}) => {
           return (
@@ -234,15 +234,15 @@ function ProductItem({
             <div
               tabIndex={-1}
               aria-hidden="true"
-              className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out p-8 tracking-widest text-basic font-secondary bg-secondary"
+              className="absolute bottom-0 left-0 right-0 p-8 tracking-widest transition-all duration-300 ease-in-out translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 text-basic font-secondary bg-secondary"
             >
-              <h3 className="txt-title-caps pb-4">Available Sizes:</h3>
+              <h3 className="pb-4 txt-title-caps">Available Sizes:</h3>
               {sizeOption.optionValues.map((size: any) => (
                 <span
                   key={size.name}
                   role="button"
                   tabIndex={-1}
-                  className="txt-title-caps mr-6"
+                  className="mr-6 txt-title-caps"
                   aria-label={`Size ${size.name}`}
                 >
                   {size.name}
@@ -252,7 +252,7 @@ function ProductItem({
           ) : null;
         })()}
       </div>
-      <div className="font-secondary pt-5 sm:h-30 md:h-35">
+      <div className="pt-5 font-secondary sm:h-30 md:h-35">
         <h4 className="font-roman">{product.title}</h4>
         <small>
           <Money

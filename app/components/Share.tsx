@@ -5,6 +5,7 @@ interface Props {
   title?: string;
   urlToShare?: string;
   imgToShare?: string;
+  containerClassName?: string;
 }
 
 export const Share: React.FC<Props> = (props) => {
@@ -42,7 +43,7 @@ export const Share: React.FC<Props> = (props) => {
 
   return (
     <>
-      <div className="py-4 border-t border-b border-secondary">
+      <div className={classNames('py-4', props.containerClassName)}>
         <span
           onClick={() => setMenuOpen(!menuOpen)}
           onKeyUp={(e: any) => {

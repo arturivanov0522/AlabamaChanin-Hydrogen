@@ -43,7 +43,7 @@ export function PaginatedResourceSection<NodesType>({
                 <Masonry>{resourcesMarkup}</Masonry>
               </ResponsiveMasonry>
             ) : (
-              resourcesMarkup
+              <div className={resourcesClassName}>{resourcesMarkup}</div>
             )}
             <NextLink>
               <div className="pt-4 pb-16 text-center">
