@@ -12,7 +12,6 @@ export function TwoBlockContent({
   block1Images,
   block2,
 }: TwoBlockContentProps) {
-  console.log(`block1Images >>> `, block1Images);
   return (
     <div className="two-block-content wrapper-md md:px-28 md:flex md:mt-20 md:mb-44">
       <div className="max-w-[31%] min-w-[42%]">
@@ -55,11 +54,18 @@ export function TwoBlockContent({
             components={{
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return <Tag className="mt-4 mb-12 txt-md">{node.children}</Tag>;
+                return (
+                  <Tag className="mt-4 mb-12 txt-title-caps">
+                    {node.children}
+                  </Tag>
+                );
               },
               link({node}) {
                 return (
-                  <a href={node.url} className="txt-md flex items-center gap-2">
+                  <a
+                    href={node.url}
+                    className="txt-title-caps flex items-center gap-2"
+                  >
                     {node.children}
                     <IconArrow color="dark" aria-hidden="true" />
                   </a>

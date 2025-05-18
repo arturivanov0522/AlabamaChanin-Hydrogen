@@ -28,7 +28,7 @@ export default function CollectionFilters({
       <button
         type="button"
         onClick={toggleOpen}
-        className="flex w-full py-2 txt-md items-center"
+        className="flex w-full py-2 txt-title-caps items-center"
       >
         Filters
         <span
@@ -54,7 +54,7 @@ export default function CollectionFilters({
           <div className="flex flex-wrap w-full justify-evenly gap-48 my-16">
             {availableFilters.map((filterGroup) => (
               <div key={filterGroup.type} className="flex-1 p-2">
-                <h3 className="txt-md mb-16">{filterGroup.label}</h3>
+                <h3 className="txt-title-caps mb-16">{filterGroup.label}</h3>
                 <div className="flex flex-wrap gap-2">
                   {filterGroup.values.map((value) => (
                     <label
@@ -68,7 +68,7 @@ export default function CollectionFilters({
                         defaultChecked={selected.includes(value.input)}
                         className="mr-4 appearance-none h-[5px] w-[5px] border border-tertiary rounded-none checked:bg-black"
                       />
-                      <span className="txt-md">
+                      <span className="txt-title-caps">
                         {value.label}
                         {/* ({value.count}) */}
                       </span>

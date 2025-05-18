@@ -35,7 +35,9 @@ export function Event({event}: {event: any}) {
           },
           paragraph({node}) {
             return (
-              <p className="txt-md m-0 p-0 last:mt-auto">{node.children}</p>
+              <p className="txt-title-caps m-0 p-0 last:mt-auto">
+                {node.children}
+              </p>
             );
           },
           heading({node}) {
@@ -48,7 +50,10 @@ export function Event({event}: {event: any}) {
           },
           link({node}) {
             return (
-              <a href={node.url} className="txt-md flex items-center gap-2">
+              <a
+                href={node.url}
+                className="txt-title-caps flex items-center gap-2"
+              >
                 {node.children}
                 <IconArrow color={'dark'} aria-hidden="true" />
               </a>
@@ -83,7 +88,7 @@ export function EventGroup({
     },
     link({node}: any) {
       return (
-        <a href={node.url} className="txt-md flex items-center gap-2">
+        <a href={node.url} className="txt-title-caps flex items-center gap-2">
           {node.children}
           <IconArrow color={'dark'} aria-hidden="true" />
         </a>

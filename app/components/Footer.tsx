@@ -31,7 +31,7 @@ export function Footer({
           >
             <BackToTop></BackToTop>
 
-            <div className="flex flex-col md:flex-row my-10">
+            <div className="flex flex-col my-10 md:flex-row">
               <Newsletter></Newsletter>
               {footer?.menu && header.shop.primaryDomain?.url && (
                 <FooterMenu
@@ -73,7 +73,7 @@ function BackToTop() {
             'my-11',
             'gap-2',
             'cursor-pointer',
-            'text-[1.12rem]'
+            'text-[1.12rem]',
           )}
         >
           <span className="relative top-[2px]">Back to Top</span>

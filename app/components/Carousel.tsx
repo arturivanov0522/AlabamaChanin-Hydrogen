@@ -1,5 +1,6 @@
 import {RichText} from '@shopify/hydrogen';
 import Swiper from './Swiper';
+import {Wheel} from '~/assets/icons';
 
 export interface CarouselItem {
   title: string;
@@ -19,8 +20,11 @@ export interface CarouselProps {
 
 export function Carousel({title, items}: CarouselProps) {
   return (
-    <section className="pt-8 pb-24 px-4 bg-lightgrey">
-      {title && <h2 className="txt-md text-center m-8 mb-12">{title}</h2>}
+    <section className="relative pt-8 pb-24 px-4 mt-62 bg-lightgrey">
+      <Wheel className="absolute left-24 -top-32 w-48 h-48" />
+      {title && (
+        <h2 className="txt-title-caps text-center m-8 mb-12">{title}</h2>
+      )}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
@@ -28,6 +32,7 @@ export function Carousel({title, items}: CarouselProps) {
             slidesPerView: 2.2,
             centeredSlides: true,
             spaceBetween: 16,
+            loop: true,
           }}
           renderSlide={(item, idx) => (
             <div key={idx} className="m-auto max-w-[550px]">

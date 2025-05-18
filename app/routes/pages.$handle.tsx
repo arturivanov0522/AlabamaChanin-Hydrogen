@@ -28,7 +28,7 @@ export async function loader({
 }: LoaderFunctionArgs): Promise<PageLoaderData> {
   if (!params.handle) throw new Error('Missing page handle');
   const pageData = await context.storefront.query(
-    PAGE_WITH_SECTIONS_QUERY(800),
+    PAGE_WITH_SECTIONS_QUERY(1600),
     {
       variables: {
         handle: params.handle,
@@ -45,6 +45,7 @@ export async function loader({
 export default function Page() {
   const {page} = useLoaderData<PageLoaderData>();
   const sections = page.metafield?.references.nodes ?? [];
+  console.log(`sections >>> `, sections);
   return (
     <div className="page">
       <PageSections sections={sections} />
