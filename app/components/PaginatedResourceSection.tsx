@@ -1,5 +1,6 @@
 import * as React from 'react';
 import {Pagination} from '@shopify/hydrogen';
+import Masonry, {ResponsiveMasonry} from 'react-responsive-masonry';
 
 /**
  * <PaginatedResourceSection > is a component that encapsulate how the previous and next behaviors throughout your application.
@@ -21,22 +22,32 @@ export function PaginatedResourceSection<NodesType>({
         );
 
         return (
-          <div className="wrapper">
+          <div className="">
             <PreviousLink>
-              <div className="text-center pt-4 pb-16">
-                <span className="inline-block mx-auto py-4 px-32 font-roman bg-secondary">
+              <div className="pt-4 pb-16 text-center">
+                <span className="inline-block px-32 py-4 mx-auto font-roman bg-secondary">
                   {isLoading ? 'Loading...' : 'Load previous'}
                 </span>
               </div>
             </PreviousLink>
-            {resourcesClassName ? (
-              <div className={resourcesClassName}>{resourcesMarkup}</div>
+            {resourcesClassName?.includes('masonry') ? (
+              <ResponsiveMasonry
+                columnsCountBreakPoints={{350: 1, 750: 2, 900: 3, 1200: 4}}
+                gutterBreakPoints={{
+                  350: '30px',
+                  750: '30px',
+                  900: '30px',
+                  1200: '30px',
+                }}
+              >
+                <Masonry>{resourcesMarkup}</Masonry>
+              </ResponsiveMasonry>
             ) : (
               resourcesMarkup
             )}
             <NextLink>
-              <div className="text-center pt-4 pb-16">
-                <span className="inline-block mx-auto py-4 px-32 font-roman bg-secondary">
+              <div className="pt-4 pb-16 text-center">
+                <span className="inline-block px-32 py-4 mx-auto font-roman bg-secondary">
                   {isLoading ? 'Loading...' : 'Load more'}
                 </span>
               </div>
