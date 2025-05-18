@@ -71,7 +71,7 @@ export function Banner(props: BannerProps) {
       )}
 
       {title && !text && (
-        <div className="absolute inset-0 flex items-center justify-center text-center px-4">
+        <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
           <h2
             className={classNames(
               'txt-banner-title',
@@ -82,55 +82,54 @@ export function Banner(props: BannerProps) {
           </h2>
         </div>
       )}
-
-      <figcaption
-        className={classNames(
-          'absolute bottom-0 left-0 p-8 w-full leading-none',
-          isInverted ? 'text-black' : 'text-white',
-        )}
-      >
-        {text && (
-          <RichText
-            data={text!}
-            components={{
-              root({node}) {
-                return (
-                  <div className={styles.bannerContentRoot}>
-                    {node.children}
-                  </div>
-                );
-              },
-              paragraph({node}) {
-                return (
-                  <p className="mb-4 last:mb-0 last:pb-0">{node.children}</p>
-                );
-              },
-              heading({node}) {
-                const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return (
-                  <Tag className="txt-lg leading-tight mb-4">
-                    {node.children}
-                  </Tag>
-                );
-              },
-              link({node}) {
-                return (
-                  <a
-                    href={node.url}
-                    className="txt-title-caps flex items-center gap-2"
-                  >
-                    {node.children}
-                    <IconArrow
-                      color={isInverted ? 'dark' : 'light'}
-                      aria-hidden="true"
-                    />
-                  </a>
-                );
-              },
-            }}
-          />
-        )}
-      </figcaption>
+      {text && (
+        <figcaption
+          className={classNames(
+            'md:absolute md:bottom-0 md:left-0 p-8 w-full leading-none',
+            isInverted ? 'text-black' : 'md:text-white text-black',
+          )}
+        >
+          {text && (
+            <RichText
+              data={text!}
+              components={{
+                root({node}) {
+                  return (
+                    <div className={styles.bannerContentRoot}>
+                      {node.children}
+                    </div>
+                  );
+                },
+                paragraph({node}) {
+                  return (
+                    <p className="mt-0 mb-4 last:mb-0 last:pb-0">
+                      {node.children}
+                    </p>
+                  );
+                },
+                heading({node}) {
+                  const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
+                  return <Tag className="txt-xl">{node.children}</Tag>;
+                },
+                link({node}) {
+                  return (
+                    <a
+                      href={node.url}
+                      className="flex items-center gap-4 txt-md"
+                    >
+                      {node.children}
+                      <IconArrow
+                        color={isInverted ? 'dark' : 'light'}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  );
+                },
+              }}
+            />
+          )}
+        </figcaption>
+      )}
     </Wrapper>
   );
 }
