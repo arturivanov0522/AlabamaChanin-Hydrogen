@@ -55,7 +55,7 @@ export function ProductExtras() {
           </div>
         )}
         <h4 className="mt-2 font-roman text-pretty">{p.title}</h4>
-        <Money className="txt-md" data={p.priceRange.minVariantPrice} />
+        <Money className="txt-title-caps" data={p.priceRange.minVariantPrice} />
       </Link>
     );
   };
@@ -65,7 +65,7 @@ export function ProductExtras() {
       <div className="flex items-center justify-center gap-8">
         {relatedProducts.length > 0 && (
           <button
-            className={`txt-md cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
+            className={`txt-title-caps cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
             onClick={() => setActiveTab('related')}
           >
             Related Products
@@ -73,7 +73,7 @@ export function ProductExtras() {
         )}
         {recentProducts.length > 0 && (
           <button
-            className={`txt-md cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
+            className={`txt-title-caps cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
             onClick={() => setActiveTab('recent')}
           >
             Recently Viewed
@@ -81,7 +81,7 @@ export function ProductExtras() {
         )}
         {materialProducts.length > 0 && (
           <button
-            className={`txt-md cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
+            className={`txt-title-caps cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
             onClick={() => setActiveTab('material')}
           >
             More in This Material

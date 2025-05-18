@@ -22,7 +22,9 @@ export function Carousel({title, items}: CarouselProps) {
   return (
     <section className="relative pt-8 pb-24 px-4 mt-62 bg-lightgrey">
       <Wheel className="absolute left-24 -top-32 w-48 h-48" />
-      {title && <h2 className="txt-md text-center m-8 mb-12">{title}</h2>}
+      {title && (
+        <h2 className="txt-title-caps text-center m-8 mb-12">{title}</h2>
+      )}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
