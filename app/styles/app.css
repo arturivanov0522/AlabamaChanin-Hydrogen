@@ -28,9 +28,14 @@ aside {
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
   height: 100vh;
   position: fixed;
-  left: calc(-1 * var(--aside-width));
+  right: calc(-1 * var(--aside-width));
   top: 0;
   transition: transform 200ms ease-in-out;
+}
+
+.aside-mobile {
+  left: auto;
+  left: calc(-1 * var(--aside-width));
 }
 
 aside header {
@@ -117,8 +122,14 @@ aside li {
   pointer-events: auto;
   visibility: visible;
 }
+
 /* reveal aside */
 .overlay.expanded aside {
+  transform: translateX(calc(var(--aside-width) * -1));
+}
+
+/* reveal aside */
+.overlay.expanded .aside-mobile {
   transform: translateX(calc(var(--aside-width) * 1));
 }
 

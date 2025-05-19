@@ -67,6 +67,10 @@
     font-family: var(--font-body);
   }
 
+  .wrapper-xs {
+    @apply px-5 mx-auto max-w-[736px];
+  }
+
   .wrapper-sm {
     @apply px-5 mx-auto max-w-[1024px];
   }
