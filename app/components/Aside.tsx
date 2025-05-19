@@ -61,13 +61,14 @@ export function Aside({
     >
       <button className="close-outside" onClick={close} />
       <aside
-        className="
+        className={`
+          aside-${type}
           md:max-w-[var(--aside-width)]
           md:min-w-[var(--aside-width)]
           max-w-[100vw]
           min-w-[100vw]
-        "
-        >
+        `}
+      >
         <header className="wrapper">
           {type == 'cart' && <h3>{heading}</h3>}
           <button

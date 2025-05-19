@@ -1,6 +1,6 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {Link, useLoaderData, type MetaFunction} from '@remix-run/react';
-import {Image, getPaginationVariables} from '@shopify/hydrogen';
+import {Image, getPaginationVariables, RichText} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 
@@ -73,6 +73,12 @@ export default function Blog() {
       >
         {blog.title}
       </h1>
+      {blog.metafield?.value && (
+        <div className="text-center blog-richtext wrapper-xs">
+          <RichText data={blog.metafield.value} />
+        </div>
+      )}
+
       <div className="blog-grid">
         <PaginatedResourceSection
           connection={articles}
@@ -139,6 +145,18 @@ const BLOGS_QUERY = `#graphql
       seo {
         title
         description
+      }
+      metafield(namespace: "custom", key: "text") {
+        value
+        type
+        reference {
+          ... on Metaobject {
+            fields {
+              key
+              value
+            }
+          }
+        }
       }
       articles(
         first: $first,
