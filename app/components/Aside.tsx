@@ -6,6 +6,7 @@ import {
   useState,
 } from 'react';
 import {IconClose} from '~/assets/icons';
+import classNames from 'classnames';
 
 type AsideType = 'search' | 'cart' | 'mobile' | 'closed';
 type AsideContextValue = {
@@ -53,6 +54,8 @@ export function Aside({
     return () => abortController.abort();
   }, [close, expanded]);
 
+  console.log(type);
+
   return (
     <div
       aria-modal
@@ -61,23 +64,35 @@ export function Aside({
     >
       <button className="close-outside" onClick={close} />
       <aside
-        className="
-          md:max-w-[var(--aside-width)]
-          md:min-w-[var(--aside-width)]
-          max-w-[100vw]
-          min-w-[100vw]
-        "
+        className={classNames(
+          'md:max-w-[var(--aside-width)]',
+          'md:min-w-[var(--aside-width)]',
+          'max-w-[100vw]',
+          'min-w-[100vw]',
+          type === 'mobile' ? 'from-left' : 'from-right'
+        )}
         >
-        <header className="wrapper">
-          {type == 'cart' && <h3>{heading}</h3>}
-          <button
-            className="close reset absolute right-[18px] top-[18px] w-6 h-6"
-            onClick={close}
-            aria-label="Close"
-          >
-            <IconClose color="text" />
-          </button>
-        </header>
+
+        {type === 'search' ? (
+            <button
+              className={`close reset absolute w-6 h-6 right-[18px] top-[26px] z-1`}
+              onClick={close}
+              aria-label="Close"
+            >
+              <IconClose color="text" />
+            </button>
+        ) : (
+          <header className="relative wrapper">
+            {type == 'cart' && <h3>{heading}</h3>}
+            <button
+              className={`close reset absolute w-6 h-6 ${type == 'mobile' ? 'left-[18px] bottom-0' : 'right-[18px] top-[18px]'}`}
+              onClick={close}
+              aria-label="Close"
+            >
+              <IconClose color="text" />
+            </button>
+          </header>
+        )}
         <main>{children}</main>
       </aside>
     </div>

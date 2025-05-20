@@ -272,14 +272,14 @@ export const IconSearch: React.FC<{
 export const IconClose: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'text', size = 6}) => {
+}> = ({color = 'text', size = '12'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       stroke={`var(--color-text)`}
-      className={`w-${size} h-${size}]`}
+      className={`w-[12px] h-[12px]`}
       role="presentation"
     >
       <line x1="0" y1="0" x2="24" y2="24" strokeWidth="1" />
