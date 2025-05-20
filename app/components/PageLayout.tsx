@@ -78,6 +78,9 @@ function SearchAside() {
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <div className="flex items-center gap-2">
+              <button onClick={goToSearch} className="absolute left-0 h-16">
+                <IconSearch color="text" size={10} />
+              </button>              
               <input
                 name="q"
                 onChange={fetchResults}
@@ -86,11 +89,9 @@ function SearchAside() {
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
-                className="flex-1 h-16"
+                className="flex-1 h-24 text-[25px] text-center !border-b rounded-none !border-[#d9d9d9] placeholder-black !text-black"
               />
-              <button onClick={goToSearch} className="h-16">
-                <IconSearch color="secondary" size={10} />
-              </button>
+
             </div>
           )}
         </SearchFormPredictive>

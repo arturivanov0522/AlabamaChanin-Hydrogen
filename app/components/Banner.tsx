@@ -115,7 +115,7 @@ export function Banner(props: BannerProps) {
                   return (
                     <a
                       href={node.url}
-                      className="flex items-center gap-4 txt-md"
+                      className="flex items-center gap-4 txt-md tracking-[.1em]"
                     >
                       {node.children}
                       <IconArrow

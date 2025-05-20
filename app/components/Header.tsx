@@ -15,6 +15,7 @@ import {
   IconBag,
   IconSearch,
   IconCart,
+  IconArrow
 } from '~/assets/icons';
 
 interface HeaderProps {
@@ -137,7 +138,7 @@ export function Header({
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div className="relative hidden clearfix sm:block pt-2 pb-4">
+      <div className="relative hidden clearfix pt-2 pb-4 sm:block">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -202,9 +203,9 @@ export function HeaderMenu({
                   'header-menu-item',
                   'relative',
                   'inline-block',
-                  'p-[15px]',
                   'align-middle',
                   'sm:p-[10px]',
+                  viewport === 'desktop' ? 'p-[15px]' : 'p-[9px]'
                 )}
                 end
                 onClick={close}
@@ -212,7 +213,7 @@ export function HeaderMenu({
                 style={activeLinkStyle}
                 to={url}
               >
-                <span className="hover:underline hover:underline-offset-[5px]">
+                <span className="hover:underline hover:underline-offset-[5px] font-medium">
                   {item.title}
                 </span>
               </NavLink>
@@ -276,43 +277,35 @@ export function HeaderMenu({
 
       {viewport === 'mobile' && (
         <div
-          className={`block flex-1 lg+1:hidden px-5 pt-12 sm:pr-5 pb-5 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
+          className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-8 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
         >
-          <p className={classNames(`uppercase tracking-xl sm:text-11px`)}>
+          <p className={classNames(`uppercase tracking-xl text-[11px] p-0 m-0 leading-normal`)}>
             Speak with a stylist
           </p>
-          <p className={classNames(`lg:text-base pt-1 font-book sm:text-13px`)}>
+          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
             Monday - Friday 8:00 am - 5:00 pm CT
           </p>
-          <p
-            className={classNames(
-              `lg:text-base pt-1 pb-4 font-book sm:text-13px`,
-            )}
-          >
+          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
             Email us anytime:{' '}
             <a href="mailto:office@alabamachanin.com">
               office@alabamachanin.com
             </a>
           </p>
           <a
-            className="w-full"
+            className="flex items-center w-full mt-7"
             href="mailto:office@alabamachanin.com"
             aria-label="Say hello"
           >
             <span
               className={classNames(
-                `uppercase tracking-xl leading-none sm:text-11px`,
+                `uppercase tracking-xl leading-none text-[11px] mr-[3px]`,
               )}
             >
               Say hello
             </span>
-            <img
-              className={`inline ml-2`}
-              // src="/assets/cta-arrow@2x.png"
-              width="16"
-              height="auto"
-              alt="Call to action arrow icon"
-              role="presentation"
+            <IconArrow
+              color='dark'
+              aria-hidden="true"
             />
           </a>
         </div>
@@ -394,7 +387,7 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset w-6 h-6" onClick={() => open('search')}>
+    <button className="w-6 h-6 reset" onClick={() => open('search')}>
       <IconSearch />
     </button>
   );

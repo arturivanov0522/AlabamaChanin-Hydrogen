@@ -4,6 +4,7 @@
   --cart-aside-summary-height: 250px;
   --grid-item-width: 355px;
   --header-height: 52px;
+  --header-height-drawer: 60px;
   --color-dark: #000;
   --color-light: #fff;
 }
@@ -32,15 +33,22 @@ aside {
   box-shadow: 0 0 50px rgba(0, 0, 0, 0.3);
   height: 100vh;
   position: fixed;
-  left: calc(-1 * var(--aside-width));
   top: 0;
-  transition: transform 200ms ease-in-out;
+  transition: transform .4s cubic-bezier(.77,0,.175,1);
+}
+
+aside.from-left {
+  left: calc(-1 * var(--aside-width));
+}
+
+aside.from-right {
+  right: calc(-1 * var(--aside-width));
 }
 
 aside header {
   align-items: center;
   display: flex;
-  height: var(--header-height);
+  height: var(--header-height-drawer);
   justify-content: space-between;
 }
 
@@ -68,7 +76,7 @@ aside header h2 {
 }
 
 aside p {
-  margin: 0 0 0.25rem;
+  margin: 0 0 0.35rem;
 }
 
 aside p:last-child {
@@ -122,8 +130,12 @@ aside li {
   visibility: visible;
 }
 /* reveal aside */
-.overlay.expanded aside {
+.overlay.expanded aside.from-left {
   transform: translateX(calc(var(--aside-width) * 1));
+}
+
+.overlay.expanded aside.from-right {
+  transform: translateX(calc(var(--aside-width) * -1));
 }
 
 button.reset {
