@@ -139,7 +139,10 @@ export default function Collection() {
           )}
         </h2>
 
-        <p className="collection-description">{collection.description}</p>
+        <div
+          className="prose collection-description max-w-none"
+          dangerouslySetInnerHTML={{__html: collection.descriptionHtml ?? ''}}
+        />
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>
@@ -362,7 +365,7 @@ const COLLECTION_QUERY = `#graphql
       id
       handle
       title
-      description
+      descriptionHtml
       altTitle: metafield(namespace: "custom", key: "alt_title") {
         value
       }
