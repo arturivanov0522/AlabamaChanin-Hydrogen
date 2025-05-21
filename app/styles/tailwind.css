@@ -79,6 +79,10 @@
     @apply px-5 mx-auto max-w-[1280px];
   }
 
+  .btn-primary {
+    @apply block w-full px-12 py-5 text-center text-white bg-black border border-black;
+  }
+
   @media (max-width: 1024px) {
     .wrapper {
       @apply px-5;
