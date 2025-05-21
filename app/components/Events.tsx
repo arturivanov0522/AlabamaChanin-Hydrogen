@@ -1,4 +1,4 @@
-import {Link} from '@remix-run/react';
+import { Link } from 'react-router';
 import {RichText} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
 import {Image} from '@shopify/hydrogen';

@@ -1,4 +1,4 @@
-import {Link, useLoaderData} from '@remix-run/react';
+import { Link, useLoaderData } from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import type {ProductFragment} from 'storefrontapi.generated';
 import {useEffect, useState} from 'react';

@@ -1,5 +1,5 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction, Link} from '@remix-run/react';
+import { useLoaderData, type MetaFunction, Link } from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {Share} from '~/components/Share';
 
