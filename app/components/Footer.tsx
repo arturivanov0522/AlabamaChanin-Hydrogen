@@ -69,8 +69,10 @@ function BackToTop() {
             'justify-center',
             'w-full',
             'txt-md',
-            'md:my-12',
-            'my-11',
+            'md:mt-12',
+            'md:mb-16',
+            'mt-11',
+            'mb-11',
             'gap-2',
             'cursor-pointer',
             'text-[1.12rem]',
@@ -107,7 +109,6 @@ function FooterMenu({
         'gap-0',
         'sm:gap-[15px]',
         'uppercase',
-        'md:font-primary',
         'font-medium',
         'max-sm:my-[25px]',
         'max-sm:py-0',
@@ -130,7 +131,7 @@ function FooterMenu({
             key={item.id}
             rel="noopener noreferrer"
             target="_blank"
-            className="!text-black max-sm:mb-[15px] md:!text-[1.1rem] uppercase font-medium md:font-primary"
+            className="!text-black max-sm:mb-[15px] md:!text-[1.1rem] uppercase font-medium"
           >
             {item.title}
           </a>
@@ -141,7 +142,7 @@ function FooterMenu({
             prefetch="intent"
             style={activeLinkStyle}
             to={url}
-            className="!text-black max-sm:mb-[15px] font-medium md:font-primary"
+            className="!text-black max-sm:mb-[15px] font-medium"
           >
             {item.title}
           </NavLink>

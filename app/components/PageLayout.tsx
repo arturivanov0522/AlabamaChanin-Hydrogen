@@ -58,7 +58,7 @@ export function PageLayout({
 
 function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
   return (
-    <Aside type="cart" heading="CART">
+    <Aside type="cart" heading="Shopping Bag">
       <Suspense fallback={<p>Loading cart ...</p>}>
         <Await resolve={cart}>
           {(cart) => {
@@ -79,7 +79,7 @@ function SearchAside() {
           {({fetchResults, goToSearch, inputRef}) => (
             <div className="flex items-center gap-2">
               <button onClick={goToSearch} className="absolute left-0 h-16">
-                <IconSearch color="text" size={10} />
+                <IconSearch color="text" />
               </button>              
               <input
                 name="q"
@@ -89,7 +89,7 @@ function SearchAside() {
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
-                className="flex-1 h-24 text-[25px] text-center !border-b rounded-none !border-[#d9d9d9] placeholder-black !text-black"
+                className="flex-1 h-24 md:h-[95px] text-[25px] text-center !border-b rounded-none !border-[#d9d9d9] placeholder-black !text-black md:m-0 md:p-0"
               />
 
             </div>

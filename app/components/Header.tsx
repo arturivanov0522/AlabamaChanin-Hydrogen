@@ -85,6 +85,7 @@ export function Header({
         'font-roman',
         'wrapper',
         'px-7',
+        'md:px-16',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -217,20 +218,22 @@ export function HeaderMenu({
                   {item.title}
                 </span>
               </NavLink>
-              {hasSubmenu && hoveredId === item.id && (
+              {hasSubmenu && (
                 <div
                   className={classNames(
                     'header-submenu',
                     'top-full',
-                    'bg-white',
+                    'bg-[rgba(255,255,255,0.95)]',
                     'p-16',
                     'pt-8',
                     'z-50',
                     'flex',
                     'flex-col',
                     'min-w-[350px]',
-                    'bg-red-50',
+                    'transition-all',
+                    'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
+                    hoveredId === item.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                   )}
                 >
                   {item.items.map((subItem) => {
@@ -263,8 +266,10 @@ export function HeaderMenu({
                         prefetch="intent"
                         style={activeLinkStyle}
                         to={subUrl || '/'}
-                      >
-                        {title}
+                      >  
+                        <span className="hover:underline hover:underline-offset-[5px] font-medium">
+                          {title}
+                        </span>
                       </NavLink>
                     );
                   })}
@@ -298,7 +303,7 @@ export function HeaderMenu({
           >
             <span
               className={classNames(
-                `uppercase tracking-xl leading-none text-[11px] mr-[3px]`,
+                `uppercase tracking-[.15em] leading-none text-[11px] mr-[3px]`,
               )}
             >
               Say hello
@@ -328,16 +333,16 @@ function HeaderCtas({
       >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <div className="w-6 h-6">
+            <div className="w-[12px] h-[12px] md:w-[18px] md:h-[18px]">
               <IconUser />
             </div>
           </Await>
         </Suspense>
       </NavLink>
-      <div className="flex items-center justify-end w-10 h-10">
+      <div className="flex items-center justify-end w-[12px] h-[12px] md:w-[18px] md:h-[18px] md:ml-1">
         <SearchToggle />
       </div>
-      <div className="flex items-center justify-end w-10 h-10">
+      <div className="flex items-center justify-end w-[12px] h-[12px]md:w-[18px] md:h-[18px]  md:ml-1">
         <CartToggle cart={cart} />
       </div>
     </nav>

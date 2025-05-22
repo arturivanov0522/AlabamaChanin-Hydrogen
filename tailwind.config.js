@@ -10,9 +10,6 @@ export default {
         primary: 'var(--font-primary)',
         medium: 'var(--font-medium)',
       },
-      leading: {
-        tight: '20px'
-      }
     },
   },
   plugins: [

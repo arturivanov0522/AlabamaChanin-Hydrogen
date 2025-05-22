@@ -188,7 +188,7 @@ export const IconUser: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      className={`w-[15px] h-[15px] md:w-[20px] md:h-[20px]`}
       role="presentation"
     >
       <path
@@ -211,7 +211,7 @@ export const IconBag: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
       role="presentation"
     >
       <path
@@ -257,7 +257,7 @@ export const IconSearch: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
       role="presentation"
     >
       <path
@@ -272,14 +272,14 @@ export const IconSearch: React.FC<{
 export const IconClose: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
   size?: number;
-}> = ({color = 'text', size = '12'}) => {
+}> = ({color = 'text', size = 6}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       stroke={`var(--color-text)`}
-      className={`w-[12px] h-[12px]`}
+      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
       role="presentation"
     >
       <line x1="0" y1="0" x2="24" y2="24" strokeWidth="1" />
