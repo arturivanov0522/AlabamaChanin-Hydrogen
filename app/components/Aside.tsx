@@ -54,8 +54,6 @@ export function Aside({
     return () => abortController.abort();
   }, [close, expanded]);
 
-  console.log(type);
-
   return (
     <div
       aria-modal
@@ -71,21 +69,20 @@ export function Aside({
           'min-w-[100vw]',
           type === 'mobile' ? 'from-left' : 'from-right'
         )}
-        >
-
+      >
         {type === 'search' ? (
             <button
-              className={`close reset absolute w-6 h-6 right-[18px] top-[26px] z-1`}
+              className={`close reset absolute w-6 h-6 right-[18px] top-[26px] z-1 md:right-[] md:top-[]`}
               onClick={close}
               aria-label="Close"
             >
               <IconClose color="text" />
             </button>
         ) : (
-          <header className="relative wrapper">
-            {type == 'cart' && <h3>{heading}</h3>}
+          <header className={`relative wrapper ${type == 'cart' ? 'border-b border-secondary cart-header' : ''}`}>
+            {type == 'cart' && <h3 className="text-[1.8rem] relative top-[4px]">{heading}</h3>}
             <button
-              className={`close reset absolute w-6 h-6 ${type == 'mobile' ? 'left-[18px] bottom-0' : 'right-[18px] top-[18px]'}`}
+              className={`close reset absolute w-6 h-6 ${type == 'mobile' ? 'left-[18px] bottom-0' : 'right-[18px] top-[15px]'}`}
               onClick={close}
               aria-label="Close"
             >
