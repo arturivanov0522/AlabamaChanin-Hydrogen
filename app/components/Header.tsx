@@ -1,5 +1,5 @@
 import {Suspense, useState, useEffect} from 'react';
-import { Await, NavLink, useAsyncValue } from 'react-router';
+import {Await, NavLink, useAsyncValue} from 'react-router';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -137,7 +137,7 @@ export function Header({
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div className="relative hidden clearfix sm:block pt-2 pb-4">
+      <div className="relative hidden clearfix pt-2 pb-4 sm:block">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -189,6 +189,7 @@ export function HeaderMenu({
             item.url.includes(primaryDomainUrl)
               ? new URL(item.url).pathname
               : item.url;
+          const isExternal = url.startsWith('http');
           const hasSubmenu = item.items && item.items.length > 0;
           return (
             <div
@@ -197,25 +198,44 @@ export function HeaderMenu({
               onMouseEnter={() => setHoveredId(item.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              <NavLink
-                className={classNames(
-                  'header-menu-item',
-                  'relative',
-                  'inline-block',
-                  'p-[15px]',
-                  'align-middle',
-                  'sm:p-[10px]',
-                )}
-                end
-                onClick={close}
-                prefetch="intent"
-                style={activeLinkStyle}
-                to={url}
-              >
-                <span className="hover:underline hover:underline-offset-[5px]">
-                  {item.title}
-                </span>
-              </NavLink>
+              {isExternal ? (
+                <a
+                  className={classNames(
+                    'header-menu-item',
+                    'relative',
+                    'inline-block',
+                    'p-[15px]',
+                    'sm:p-[10px]',
+                  )}
+                  href={url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={close}
+                >
+                  <span className="hover:underline hover:underline-offset-[5px]">
+                    {item.title}
+                  </span>
+                </a>
+              ) : (
+                <NavLink
+                  className={classNames(
+                    'header-menu-item',
+                    'relative',
+                    'inline-block',
+                    'p-[15px]',
+                    'sm:p-[10px]',
+                  )}
+                  end
+                  onClick={close}
+                  prefetch="intent"
+                  style={activeLinkStyle}
+                  to={url}
+                >
+                  <span className="hover:underline hover:underline-offset-[5px]">
+                    {item.title}
+                  </span>
+                </NavLink>
+              )}
               {hasSubmenu && hoveredId === item.id && (
                 <div
                   className={classNames(
@@ -243,6 +263,7 @@ export function HeaderMenu({
                       subItem.url?.includes(primaryDomainUrl)
                         ? new URL(subItem.url).pathname
                         : subItem.url;
+                    const isSubExternal = subUrl?.startsWith('http');
                     return isSpacer ? (
                       <div
                         key={subItem.id}
@@ -250,6 +271,20 @@ export function HeaderMenu({
                       >
                         {title}
                       </div>
+                    ) : isSubExternal ? (
+                      <a
+                        key={subItem.id}
+                        className={classNames(
+                          'header-submenu-item',
+                          'py-[5px]',
+                        )}
+                        href={subUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={close}
+                      >
+                        {title}
+                      </a>
                     ) : (
                       <NavLink
                         key={subItem.id}
@@ -394,7 +429,7 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="reset w-6 h-6" onClick={() => open('search')}>
+    <button className="w-6 h-6 reset" onClick={() => open('search')}>
       <IconSearch />
     </button>
   );
