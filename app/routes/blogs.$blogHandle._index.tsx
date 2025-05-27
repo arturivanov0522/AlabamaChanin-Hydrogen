@@ -118,7 +118,7 @@ export default function Blog() {
         </nav>
       ) : (
         <nav className="flex justify-center my-6 blog-tags-menu">
-          <Link to=".">All</Link>
+          {tags.length > 0 && <Link to=".">All</Link>}
           {tags.map((tag) => (
             <Link
               key={tag}
