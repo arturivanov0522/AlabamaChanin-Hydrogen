@@ -58,7 +58,7 @@ export function PageLayout({
 
 function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
   return (
-    <Aside type="cart" heading="Shopping Bag">
+    <Aside type="cart" heading="Shopping Bag" classes={'lg:!max-w-[500px] lg:!min-w-[500px] md:!max-w-[380px] md:!min-w-[380px]'}>
       <Suspense fallback={<p>Loading cart ...</p>}>
         <Await resolve={cart}>
           {(cart) => {
@@ -78,8 +78,8 @@ function SearchAside() {
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <div className="flex items-center gap-2">
-              <button onClick={goToSearch} className="absolute left-0 h-16">
-                <IconSearch color="text" />
+              <button onClick={goToSearch} className="absolute left-0 cursor-pointer">
+                <IconSearch color="text" size='h-[26px] w-[26px] md:h-[40px] md:w-[40px]' />
               </button>              
               <input
                 name="q"
@@ -89,7 +89,7 @@ function SearchAside() {
                 ref={inputRef}
                 type="search"
                 list={queriesDatalistId}
-                className="flex-1 h-24 md:h-[95px] text-[25px] text-center !border-b rounded-none !border-[#d9d9d9] placeholder-black !text-black md:m-0 md:p-0"
+                className="flex-1 h-24 md:h-[95px] text-[25px] md:text-[35px] text-center !border-b rounded-none !border-[#d9d9d9] placeholder-black !text-black md:m-0 md:p-0"
               />
 
             </div>

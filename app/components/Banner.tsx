@@ -113,8 +113,7 @@ export function Banner(props: BannerProps) {
                 },
                 link({node}) {
                   return (
-                    <a
-                      href={node.url}
+                    <span
                       className="flex items-center gap-4 txt-md tracking-[.1em]"
                     >
                       {node.children}
@@ -122,7 +121,7 @@ export function Banner(props: BannerProps) {
                         color={isInverted ? 'dark' : 'light'}
                         aria-hidden="true"
                       />
-                    </a>
+                    </span>
                   );
                 },
               }}

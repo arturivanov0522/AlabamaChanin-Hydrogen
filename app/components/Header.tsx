@@ -84,7 +84,7 @@ export function Header({
         'font-weight-[500]',
         'font-roman',
         'wrapper',
-        'px-7',
+        'px-8',
         'md:px-16',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
@@ -205,8 +205,9 @@ export function HeaderMenu({
                   'relative',
                   'inline-block',
                   'align-middle',
-                  'sm:p-[10px]',
-                  viewport === 'desktop' ? 'p-[15px]' : 'p-[9px]'
+                  'sm:py-[10px]',
+                  'sm:px-[15px]',
+                  viewport === 'desktop' ? 'p-[15px]' : 'py-[9px] px-[15px]'
                 )}
                 end
                 onClick={close}
@@ -214,7 +215,12 @@ export function HeaderMenu({
                 style={activeLinkStyle}
                 to={url}
               >
-                <span className="hover:underline hover:underline-offset-[5px] font-medium">
+                <span className={classNames(
+                  'hover:underline',
+                  'hover:underline-offset-[5px]',
+                  'font-medium',
+                  hoveredId === item.id ? 'underline underline-offset-[5px]' : ''
+                )}>
                   {item.title}
                 </span>
               </NavLink>
@@ -223,56 +229,63 @@ export function HeaderMenu({
                   className={classNames(
                     'header-submenu',
                     'top-full',
-                    'bg-[rgba(255,255,255,0.95)]',
-                    'p-16',
-                    'pt-8',
-                    'z-50',
-                    'flex',
-                    'flex-col',
-                    'min-w-[350px]',
+                    'bg-[rgba(255,255,255,0.96)]',
+                    'md:min-w-[350px]',
                     'transition-all',
                     'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
-                    hoveredId === item.id ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+                    hoveredId === item.id ? 'max-h-[auto] opacity-100 pointer-events-auto' : 'max-h-0 opacity-0 pointer-events-none'
                   )}
                 >
-                  {item.items.map((subItem) => {
-                    const isSpacer = subItem.title.startsWith('(SPACER) ');
-                    const title = isSpacer
-                      ? subItem.title.replace('(SPACER) ', '')
-                      : subItem.title;
-                    const subUrl =
-                      subItem.url?.includes('myshopify.com') ||
-                      subItem.url?.includes(publicStoreDomain) ||
-                      subItem.url?.includes(primaryDomainUrl)
-                        ? new URL(subItem.url).pathname
-                        : subItem.url;
-                    return isSpacer ? (
-                      <div
-                        key={subItem.id}
-                        className="mt-12 mb-4 font-semibold header-submenu-heading"
-                      >
-                        {title}
-                      </div>
-                    ) : (
-                      <NavLink
-                        key={subItem.id}
-                        className={classNames(
-                          'header-submenu-item',
-                          'py-[5px]',
-                        )}
-                        end
-                        onClick={close}
-                        prefetch="intent"
-                        style={activeLinkStyle}
-                        to={subUrl || '/'}
-                      >  
-                        <span className="hover:underline hover:underline-offset-[5px] font-medium">
+                  <div className={classNames(
+                    'md:p-16',
+                    'md:pt-8',
+                    'pl-18',
+                    'md:pb-16',
+                    'pb-3',
+                    'z-50',
+                    'flex',
+                    'flex-col',                    
+                  )}>
+                    {item.items.map((subItem) => {
+                      const isSpacer = subItem.title.startsWith('(SPACER) ');
+                      const title = isSpacer
+                        ? subItem.title.replace('(SPACER) ', '')
+                        : subItem.title;
+                      const subUrl =
+                        subItem.url?.includes('myshopify.com') ||
+                        subItem.url?.includes(publicStoreDomain) ||
+                        subItem.url?.includes(primaryDomainUrl)
+                          ? new URL(subItem.url).pathname
+                          : subItem.url;
+                      return isSpacer ? (
+                        <div
+                          key={subItem.id}
+                          className="relative left-[-15px] md:left-0 mb-4 font-semibold mt-7 md:mt-12 header-submenu-heading"
+                        >
                           {title}
-                        </span>
-                      </NavLink>
-                    );
-                  })}
+                        </div>
+                      ) : (
+                        <NavLink
+                          key={subItem.id}
+                          className={classNames(
+                            'header-submenu-item',
+                            'py-[9px]',
+                            'md:py-[5px]',
+                          )}
+                          end
+                          onClick={close}
+                          prefetch="intent"
+                          style={activeLinkStyle}
+                          to={subUrl || '/'}
+                        >  
+                          <span className="hover:underline hover:underline-offset-[5px] font-medium">
+                            {title}
+                          </span>
+                        </NavLink>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -324,25 +337,25 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="flex items-center justify-end w-full" role="navigation">
+    <nav className="flex items-center justify-end w-full gap-x-3 md:gap-x-4" role="navigation">
       <NavLink
-        className="flex items-center justify-end w-10 h-10"
+        className="items-center justify-end hidden md:flex"
         prefetch="intent"
         to="/account"
         style={activeLinkStyle}
       >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <div className="w-[12px] h-[12px] md:w-[18px] md:h-[18px]">
+            <div className="flex items-center justify-end">
               <IconUser />
             </div>
           </Await>
         </Suspense>
       </NavLink>
-      <div className="flex items-center justify-end w-[12px] h-[12px] md:w-[18px] md:h-[18px] md:ml-1">
+      <div className="flex items-center justify-end">
         <SearchToggle />
       </div>
-      <div className="flex items-center justify-end w-[12px] h-[12px]md:w-[18px] md:h-[18px]  md:ml-1">
+      <div className="flex items-center justify-end">
         <CartToggle cart={cart} />
       </div>
     </nav>
@@ -392,8 +405,8 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="w-6 h-6 reset" onClick={() => open('search')}>
-      <IconSearch />
+    <button className="reset" onClick={() => open('search')}>
+      <IconSearch size="h-[18px] w-[18px]" />
     </button>
   );
 }
@@ -416,7 +429,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <div className="w-6 h-6">
+      <div className="">
         <IconBag />
       </div>
     </a>
@@ -490,6 +503,6 @@ function activeLinkStyle({
 }) {
   return {
     // fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'black',
+    color: isPending ? 'grey' : 'black'
   };
 }
