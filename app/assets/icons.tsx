@@ -156,8 +156,8 @@ export function IconArrow({
 
 export const IconStar: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -165,7 +165,7 @@ export const IconStar: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      className={size}
       role="presentation"
     >
       <path
@@ -179,8 +179,8 @@ export const IconStar: React.FC<{
 
 export const IconUser: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -188,7 +188,7 @@ export const IconUser: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-[15px] h-[15px] md:w-[20px] md:h-[20px]`}
+      className={size}
       role="presentation"
     >
       <path
@@ -202,8 +202,8 @@ export const IconUser: React.FC<{
 
 export const IconBag: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -211,7 +211,7 @@ export const IconBag: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
+      className={size}
       role="presentation"
     >
       <path
@@ -225,8 +225,8 @@ export const IconBag: React.FC<{
 
 export const IconCart: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -234,7 +234,7 @@ export const IconCart: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-${size} h-${size}`}
+      className={size}
       role="presentation"
     >
       <path
@@ -248,8 +248,8 @@ export const IconCart: React.FC<{
 
 export const IconSearch: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string;
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
@@ -257,7 +257,7 @@ export const IconSearch: React.FC<{
       viewBox="0 0 24 24"
       strokeWidth="1"
       style={{stroke: `var(--color-${color})`}}
-      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
+      className={size}
       role="presentation"
     >
       <path
@@ -271,15 +271,15 @@ export const IconSearch: React.FC<{
 
 export const IconClose: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: number;
-}> = ({color = 'text', size = 6}) => {
+  size?: string
+}> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
       xmlns="http://www.w3.org/2000/svg"
       fill="none"
       viewBox="0 0 24 24"
       stroke={`var(--color-text)`}
-      className={`w-[12px] h-[12px] md:w-[18px] md:h-[18px]`}
+      className={size}
       role="presentation"
     >
       <line x1="0" y1="0" x2="24" y2="24" strokeWidth="1" />

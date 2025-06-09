@@ -26,19 +26,18 @@ export function CartLineItem({
   const {close} = useAside();
 
   return (
-    <li key={id} className="cart-line">
+    <li key={id} className="flex cart-line">
       {image && (
+        <div className="w-1/3 mr-6">
         <Image
           alt={title}
-          aspectRatio="1/1"
           data={image}
-          height={100}
           loading="lazy"
-          width={100}
         />
+        </div>
       )}
 
-      <div>
+      <div className="w-2/3">
         <Link
           prefetch="intent"
           to={lineItemUrl}
@@ -48,12 +47,10 @@ export function CartLineItem({
             }
           }}
         >
-          <p>
-            <strong>{product.title}</strong>
-          </p>
+          <span className="inline-block mb-2">{product.title}</span>
         </Link>
-        <ProductPrice price={line?.cost?.totalAmount} />
-        <ul>
+        {/* <ProductPrice price={line?.cost?.totalAmount} /> */}
+        {/* <ul>
           {selectedOptions.map((option) => (
             <li key={option.name}>
               <small>
@@ -61,7 +58,7 @@ export function CartLineItem({
               </small>
             </li>
           ))}
-        </ul>
+        </ul> */}
         <CartLineQuantity line={line} />
       </div>
     </li>
@@ -81,30 +78,32 @@ function CartLineQuantity({line}: {line: CartLine}) {
 
   return (
     <div className="cart-line-quantity">
-      <small>Quantity: {quantity} &nbsp;&nbsp;</small>
-      <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
-        <button
-          aria-label="Decrease quantity"
-          disabled={quantity <= 1 || !!isOptimistic}
-          name="decrease-quantity"
-          value={prevQuantity}
-        >
-          <span>&#8722; </span>
-        </button>
-      </CartLineUpdateButton>
-      &nbsp;
-      <CartLineUpdateButton lines={[{id: lineId, quantity: nextQuantity}]}>
-        <button
-          aria-label="Increase quantity"
-          name="increase-quantity"
-          value={nextQuantity}
-          disabled={!!isOptimistic}
-        >
-          <span>&#43;</span>
-        </button>
-      </CartLineUpdateButton>
-      &nbsp;
-      <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
+      <small className="font-medium tracking-widest uppercase">Qty: {quantity} &nbsp;&nbsp;</small>
+      <div className="flex gap-3 mt-4">
+        <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
+          <button
+            aria-label="Decrease quantity"
+            disabled={quantity <= 1 || !!isOptimistic}
+            name="decrease-quantity"
+            value={prevQuantity}
+          >
+            <span>&#8722; </span>
+          </button>
+        </CartLineUpdateButton>
+        &nbsp;
+        <CartLineUpdateButton lines={[{id: lineId, quantity: nextQuantity}]}>
+          <button
+            aria-label="Increase quantity"
+            name="increase-quantity"
+            value={nextQuantity}
+            disabled={!!isOptimistic}
+          >
+            <span>&#43;</span>
+          </button>
+        </CartLineUpdateButton>
+        &nbsp;
+        <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
+      </div>
     </div>
   );
 }

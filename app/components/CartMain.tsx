@@ -26,7 +26,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main pt-10 ${withDiscount ? 'with-discount' : ''} wrapper`;
+  const className = `cart-main pt-8 md:pt-12 ${withDiscount ? 'with-discount' : ''} wrapper`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
 
   return (
@@ -55,10 +55,9 @@ function CartEmpty({
   const {close} = useAside();
   return (
     <div hidden={hidden}>
-      <br />
       <p className="p-0 m-0 !mb-3 tracking-[.01em]">You have no items in your bag.</p>
       <Link to="/collections" onClick={close} prefetch="viewport">
-        <span className="flex items-center gap-12 txt-md tracking-[.15em]">
+        <span className="flex items-center gap-6 md:gap-4 txt-md tracking-[.15em]">
           Shop Collection
           <IconArrow color='dark' />
         </span>
