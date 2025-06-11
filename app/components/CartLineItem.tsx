@@ -26,7 +26,7 @@ export function CartLineItem({
   const {close} = useAside();
 
   return (
-    <li key={id} className="flex cart-line">
+    <li key={id} className="flex py-10 cart-line">
       {image && (
         <div className="w-1/3 mr-6">
         <Image
@@ -79,6 +79,9 @@ function CartLineQuantity({line}: {line: CartLine}) {
   return (
     <div className="cart-line-quantity">
       <small className="font-medium tracking-widest uppercase">Qty: {quantity} &nbsp;&nbsp;</small>
+      <div className="mt-2">
+        <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
+      </div>
       <div className="flex gap-3 mt-4">
         <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
           <button
@@ -87,10 +90,10 @@ function CartLineQuantity({line}: {line: CartLine}) {
             name="decrease-quantity"
             value={prevQuantity}
           >
-            <span>&#8722; </span>
+            <span>&#8722;</span>
           </button>
         </CartLineUpdateButton>
-        &nbsp;
+        {quantity}
         <CartLineUpdateButton lines={[{id: lineId, quantity: nextQuantity}]}>
           <button
             aria-label="Increase quantity"
@@ -101,8 +104,6 @@ function CartLineQuantity({line}: {line: CartLine}) {
             <span>&#43;</span>
           </button>
         </CartLineUpdateButton>
-        &nbsp;
-        <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
       </div>
     </div>
   );
@@ -126,7 +127,7 @@ function CartLineRemoveButton({
       action={CartForm.ACTIONS.LinesRemove}
       inputs={{lineIds}}
     >
-      <button disabled={disabled} type="submit">
+      <button disabled={disabled} type="submit" className="font-medium tracking-widest text-[.7em] border-b-1 uppercase">
         Remove
       </button>
     </CartForm>
