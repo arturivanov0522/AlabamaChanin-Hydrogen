@@ -82,7 +82,7 @@ export function Aside({
                 onClick={close}
                 aria-label="Close"
               >
-                <IconClose color="text" size="w-[15px] h-[15px] md:w-[25px] md:h-[25px]" />
+                <IconClose color="text" size="w-[13px] h-[13px] md:w-[25px] md:h-[25px]" />
               </button>
           ) : (
             <header className={`relative wrapper flex items-center justify-between ${type == 'cart' ? 'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]' : ''}`}>

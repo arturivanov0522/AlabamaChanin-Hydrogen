@@ -109,7 +109,7 @@ export function Banner(props: BannerProps) {
                 },
                 heading({node}) {
                   const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                  return <Tag className="mb-2 txt-xl">{node.children}</Tag>;
+                  return <Tag className="mb-2 tracking-[.02em] txt-xl">{node.children}</Tag>;
                 },
                 link({node}) {
                   return (
