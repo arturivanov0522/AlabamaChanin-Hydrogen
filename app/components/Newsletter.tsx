@@ -37,10 +37,10 @@ export function Newsletter() {
   };
 
   return (
-    <div className="text-black p-6 md:w-[40%]">
-      <div className="">
+    <div className="text-black p-6 lg:w-[50%] max-w-[350px] w-full lg:max-w-full">
+      <div className="max-w-[350px] w-full">
         {/* //sm:max-w-3xl sm:mx-auto sm:text-center */}
-        <form onSubmit={onFormSubmit}>
+        <form onSubmit={onFormSubmit} className="max-w-[350px] w-full">
           <div className="relative">
             <input
               aria-label="Your email address"

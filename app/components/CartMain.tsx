@@ -33,7 +33,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
     <div className={className}>
       <CartEmpty hidden={linesCount} layout={layout} />
       <div className="cart-details">
-        <div aria-labelledby="cart-lines" className="px-6">
+        <div aria-labelledby="cart-lines" className="px-[18px]">
           <ul>
             {(cart?.lines?.nodes ?? []).map((line) => (
               <CartLineItem key={line.id} line={line} layout={layout} />
@@ -54,7 +54,7 @@ function CartEmpty({
 }) {
   const {close} = useAside();
   return (
-    <div hidden={hidden}>
+    <div hidden={hidden} className="px-[18px] mt-12">
       <p className="p-0 m-0 !mt-6 !mb-3 tracking-[.01em]">You have no items in your bag.</p>
       <Link to="/collections" onClick={close} prefetch="viewport">
         <span className="flex items-center gap-6 md:gap-4 txt-md tracking-[.15em]">

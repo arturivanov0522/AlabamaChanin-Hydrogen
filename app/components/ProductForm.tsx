@@ -8,6 +8,7 @@ import type {
 import {AddToCartButton} from './AddToCartButton';
 import {useAside} from './Aside';
 import type {ProductFragment} from 'storefrontapi.generated';
+import {IconChevron} from '~/assets/icons';
 
 export function ProductForm({
   productOptions,
@@ -19,6 +20,7 @@ export function ProductForm({
   const navigate = useNavigate();
   const {open} = useAside();
   const [quantity, setQuantity] = useState<number>(1);
+  const [openOption, setOpenOption] = useState<string | null>(null);
 
   return (
     <div className="product-form">
@@ -28,88 +30,106 @@ export function ProductForm({
 
         return (
           <div
-            className="product-options py-5 border-t border-secondary"
+            className="py-5 border-t product-options border-secondary"
             key={option.name}
           >
-            <h5 className="txt-title-caps">
-              {option.name}
-              <span className="text-tertiary">
-                {option.optionValues.find((v) => v.selected)?.name
-                  ? ` ${option.optionValues.find((v) => v.selected)?.name}`
-                  : ''}
-              </span>
-            </h5>
-            <div className="product-options-grid">
-              {option.optionValues.map((value) => {
-                const {
-                  name,
-                  handle,
-                  variantUriQuery,
-                  selected,
-                  available,
-                  exists,
-                  isDifferentProduct,
-                  swatch,
-                } = value;
+            <button className={`${
+                openOption === option.name ? 'open' : ''
+              } txt-title-caps tracking-[.15em] my-2 cursor-pointer flex justify-between w-full items-center`}
+              onClick={() =>
+                setOpenOption((prev) => (prev === option.name ? null : option.name))
+              }
+            >
+              <div>
+                {option.name}
+                <span className="ml-2 text-tertiary">
+                  {option.optionValues.find((v) => v.selected)?.name
+                    ? ` ${option.optionValues.find((v) => v.selected)?.name}`
+                    : ''}
+                </span>
+              </div>
+              <div className={openOption === option.name ? 'rotate-180 transition-all' : ''}>
+                <IconChevron />
+              </div>
+            </button>
+ 
+            <div
+              className={`overflow-hidden transition-all duration-300 ease-in-out product-options-grid ${
+                openOption === option.name ? 'max-h-[40px]' : 'max-h-0'
+              }`}
+            >              
+              <div className="mt-4 mb-2">
+                {option.optionValues.map((value) => {
+                  const {
+                    name,
+                    handle,
+                    variantUriQuery,
+                    selected,
+                    available,
+                    exists,
+                    isDifferentProduct,
+                    swatch,
+                  } = value;
 
-                if (isDifferentProduct) {
-                  // SEO
-                  // When the variant is a combined listing child product
-                  // that leads to a different url, we need to render it
-                  // as an anchor tag
-                  return (
-                    <Link
-                      key={option.name + name}
-                      prefetch="intent"
-                      preventScrollReset
-                      replace
-                      to={`/products/${handle}?${variantUriQuery}`}
-                      className={`product-options-item border ${
-                        selected ? 'border-secondary' : 'border-transparent'
-                      } ${available ? 'opacity-100' : 'opacity-30'}${
-                        exists && !selected ? ' link' : ''
-                      }`}
-                    >
-                      <ProductOptionSwatch swatch={swatch} name={name} />
-                    </Link>
-                  );
-                } else {
-                  // SEO
-                  // When the variant is an update to the search param,
-                  // render it as a button with javascript navigating to
-                  // the variant so that SEO bots do not index these as
-                  // duplicated links
-                  return (
-                    <button
-                      type="button"
-                      className={`product-options-item border ${
-                        selected ? 'border-secondary' : 'border-transparent'
-                      } ${available ? 'opacity-100' : 'opacity-30'}${
-                        exists && !selected ? ' link' : ''
-                      }`}
-                      key={option.name + name}
-                      disabled={!exists}
-                      onClick={() => {
-                        if (!selected) {
-                          navigate(`?${variantUriQuery}`, {
-                            replace: true,
-                            preventScrollReset: true,
-                          });
-                        }
-                      }}
-                    >
-                      <ProductOptionSwatch swatch={swatch} name={name} />
-                    </button>
-                  );
-                }
-              })}
+                  if (isDifferentProduct) {
+                    // SEO
+                    // When the variant is a combined listing child product
+                    // that leads to a different url, we need to render it
+                    // as an anchor tag
+                    return (
+                      <Link
+                        key={option.name + name}
+                        prefetch="intent"
+                        preventScrollReset
+                        replace
+                        to={`/products/${handle}?${variantUriQuery}`}
+                        className={`product-options-item border pr-3 mr-8 py-2 lg:mr-9 border-none ${
+                          selected ? 'opacity-100' : 'opacity-60'
+                        } ${
+                          exists && !selected ? ' link' : ''
+                        }`}
+                      >
+                        <ProductOptionSwatch swatch={swatch} name={name} />
+                      </Link>
+                    );
+                  } else {
+                    // SEO
+                    // When the variant is an update to the search param,
+                    // render it as a button with javascript navigating to
+                    // the variant so that SEO bots do not index these as
+                    // duplicated links
+                    return (
+                      <button
+                        type="button"
+                        className={`product-options-item border pr-3 mr-8 py-2 lg:mr-9 border-none ${
+                          selected ? 'opacity-100' : 'opacity-60'
+                        } ${
+                          exists && !selected ? ' link' : ''
+                        }`}
+                        key={option.name + name}
+                        disabled={!exists}
+                        onClick={() => {
+                          if (!selected) {
+                            navigate(`?${variantUriQuery}`, {
+                              replace: true,
+                              preventScrollReset: true,
+                            });
+                          }
+                        }}
+                      >
+                        <ProductOptionSwatch swatch={swatch} name={name} />
+                      </button>
+                    );
+                  }
+                })}
+              </div>
             </div>
           </div>
         );
       })}
-      <div className="product-quantity items-center border-t border-secondary py-5">
+      <div className="items-center py-4 border-t md:py-5 product-quantity border-secondary">
         <div className="flex items-center space-x-2">
-          <label htmlFor="quantity" className="mr-2 txt-title-caps">
+          <label htmlFor="quantity" className="mr-6 lg:mr-0 txt-title-caps">
             Qty:
           </label>
           <input
@@ -123,22 +143,24 @@ export function ProductForm({
               const val = Math.max(1, Math.min(10, Number(e.target.value)));
               setQuantity(val);
             }}
-            className="w-16 text-center txt-title-caps border-0"
+            className="w-16 m-0 text-center border-0 txt-title-caps"
           />
-          <button
-            type="button"
-            onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-            className="border-0 text-tertiary"
-          >
-            −
-          </button>
-          <button
-            type="button"
-            onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-            className="border-0 text-tertiary"
-          >
-            +
-          </button>
+          <div className="hidden lg:flex lg:ml-auto gap-x-3">
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+              className="border-0 text-tertiary"
+            >
+              −
+            </button>
+            <button
+              type="button"
+              onClick={() => setQuantity((q) => Math.min(10, q + 1))}
+              className="border-0 text-tertiary"
+            >
+              +
+            </button>
+          </div>
         </div>
       </div>
       <div className="py-4 border-t border-secondary">
@@ -176,7 +198,7 @@ function ProductOptionSwatch({
   const image = swatch?.image?.previewImage?.url;
   const color = swatch?.color;
 
-  if (!image && !color) return <span className="p-4 text-xs">{name}</span>;
+  if (!image && !color) return <span className="text-[1.3rem] md:text-xs font-book lg:!text-[1.1rem]">{name}</span>;
 
   return (
     <div

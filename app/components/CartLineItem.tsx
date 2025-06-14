@@ -47,7 +47,7 @@ export function CartLineItem({
             }
           }}
         >
-          <span className="inline-block mb-2">{product.title}</span>
+          <span className="inline-block mb-2 font-book">{product.title}</span>
         </Link>
         {/* <ProductPrice price={line?.cost?.totalAmount} /> */}
         {/* <ul>
