@@ -103,10 +103,12 @@ export default function Collection() {
 
   return (
     <div className="collection">
-      <CollectionFilters
-        availableFilters={availableFilters}
-        handle={currentCollectionHandle}
-      />
+      <div className="hidden md:block">
+        <CollectionFilters
+          availableFilters={availableFilters}
+          handle={currentCollectionHandle}
+        />
+      </div>
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -115,7 +117,7 @@ export default function Collection() {
         />
       )}
 
-      <div className="grid grid-cols-2 my-24 wrapper">
+      <div className="my-11 md:grid md:grid-cols-2 md:my-24 lg:mt-20 lg:mb-34 wrapper mx-[7.5px] mb-[90px] md:mb-0">
         <h1
           className="sr-only"
           aria-label={`Alabama Chanin ${collection.title} Page`}
@@ -123,7 +125,7 @@ export default function Collection() {
           {collection.title}
         </h1>
 
-        <h2 className="txt-xl">
+        <h2 className="mb-13 md:mb-3 txt-xl lg:text-[3.6rem]">
           {collection.altTitle?.value ? (
             collection.altTitle.value.includes(':') ? (
               <>
@@ -139,15 +141,12 @@ export default function Collection() {
           )}
         </h2>
 
-        <div
-          className="prose collection-description max-w-none"
-          dangerouslySetInnerHTML={{__html: collection.descriptionHtml ?? ''}}
-        />
+        <p className="text-[1.4rem] tracking-[.024rem] lg:pl-6 max-w-[480px] md:text-[1.6rem]">{collection.description}</p>
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="wrapper products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
+        resourcesClassName="products-grid grid gap-x-8 gap-y-16 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12 px-[7.5px] md:px-initial"
       >
         {({node: product, index}) => {
           return (
@@ -255,12 +254,12 @@ function ProductItem({
           ) : null;
         })()}
       </div>
-      <div className="pt-5 font-secondary sm:h-30 md:h-35">
-        <h4 className="font-roman">{product.title}</h4>
-        <small>
+      <div className="pt-3 md:pt-5 font-secondary sm:h-30 md:h-35">
+        <h4 className="font-roman text-[1.4rem] tracking-[.04rem] lg:text-[1.6rem]">{product.title}</h4>
+        <small className="inline-block mt-1">
           <Money
             data={product.priceRange.minVariantPrice}
-            className="txt-title-caps"
+            className="txt-title-caps lg:text-[1.1rem]"
           />
         </small>
       </div>

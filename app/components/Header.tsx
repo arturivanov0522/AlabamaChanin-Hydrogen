@@ -15,6 +15,7 @@ import {
   IconBag,
   IconSearch,
   IconCart,
+  IconArrow
 } from '~/assets/icons';
 
 interface HeaderProps {
@@ -83,7 +84,8 @@ export function Header({
         'font-weight-[500]',
         'font-roman',
         'wrapper',
-        'px-7',
+        'px-8',
+        'lg:px-16',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -137,7 +139,7 @@ export function Header({
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div className="relative hidden clearfix pt-2 pb-4 sm:block">
+      <div className="relative hidden clearfix pt-2 pb-4 lg:block">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -168,10 +170,10 @@ export function HeaderMenu({
     <>
       <nav
         className={classNames(
-          'sm:flex',
-          'sm:justify-center',
-          'sm:items-center',
-          'sm:gap-4',
+          'lg:flex',
+          'lg:justify-center',
+          'lg:items-center',
+          'lg:gap-4',
           'text-[1.1rem]',
           'tracking-[1.5px]',
           'uppercase',
@@ -198,110 +200,91 @@ export function HeaderMenu({
               onMouseEnter={() => setHoveredId(item.id)}
               onMouseLeave={() => setHoveredId(null)}
             >
-              {isExternal ? (
-                <a
-                  className={classNames(
-                    'header-menu-item',
-                    'relative',
-                    'inline-block',
-                    'p-[15px]',
-                    'sm:p-[10px]',
-                  )}
-                  href={url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  onClick={close}
-                >
-                  <span className="hover:underline hover:underline-offset-[5px]">
-                    {item.title}
-                  </span>
-                </a>
-              ) : (
-                <NavLink
-                  className={classNames(
-                    'header-menu-item',
-                    'relative',
-                    'inline-block',
-                    'p-[15px]',
-                    'sm:p-[10px]',
-                  )}
-                  end
-                  onClick={close}
-                  prefetch="intent"
-                  style={activeLinkStyle}
-                  to={url}
-                >
-                  <span className="hover:underline hover:underline-offset-[5px]">
-                    {item.title}
-                  </span>
-                </NavLink>
-              )}
-              {hasSubmenu && hoveredId === item.id && (
+              <NavLink
+                className={classNames(
+                  'header-menu-item',
+                  'relative',
+                  'inline-block',
+                  'align-middle',
+                  viewport === 'desktop' ? 'px-[12px] py-[15px]' : 'py-[9px] px-[15px]'
+                )}
+                end
+                onClick={close}
+                prefetch="intent"
+                style={activeLinkStyle}
+                to={url}
+              >
+                <span className={classNames(
+                  'hover:underline',
+                  'hover:underline-offset-[5px]',
+                  'font-medium',
+                  hoveredId === item.id ? 'underline underline-offset-[5px]' : ''
+                )}>
+                  {item.title}
+                </span>
+              </NavLink>
+              {hasSubmenu && (
                 <div
                   className={classNames(
                     'header-submenu',
                     'top-full',
-                    'bg-white',
-                    'p-16',
-                    'pt-8',
-                    'z-50',
-                    'flex',
-                    'flex-col',
-                    'min-w-[350px]',
-                    'bg-red-50',
+                    'bg-[rgba(255,255,255,0.96)]',
+                    'lg:min-w-[350px]',
+                    'transition-all',
+                    'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
+                    hoveredId === item.id ? 'max-h-[auto] opacity-100 pointer-events-auto' : 'max-h-0 opacity-0 pointer-events-none'
                   )}
                 >
-                  {item.items.map((subItem) => {
-                    const isSpacer = subItem.title.startsWith('(SPACER) ');
-                    const title = isSpacer
-                      ? subItem.title.replace('(SPACER) ', '')
-                      : subItem.title;
-                    const subUrl =
-                      subItem.url?.includes('myshopify.com') ||
-                      subItem.url?.includes(publicStoreDomain) ||
-                      subItem.url?.includes(primaryDomainUrl)
-                        ? new URL(subItem.url).pathname
-                        : subItem.url;
-                    const isSubExternal = subUrl?.startsWith('http');
-                    return isSpacer ? (
-                      <div
-                        key={subItem.id}
-                        className="mt-12 mb-4 font-semibold header-submenu-heading"
-                      >
-                        {title}
-                      </div>
-                    ) : isSubExternal ? (
-                      <a
-                        key={subItem.id}
-                        className={classNames(
-                          'header-submenu-item',
-                          'py-[5px]',
-                        )}
-                        href={subUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={close}
-                      >
-                        {title}
-                      </a>
-                    ) : (
-                      <NavLink
-                        key={subItem.id}
-                        className={classNames(
-                          'header-submenu-item',
-                          'py-[5px]',
-                        )}
-                        end
-                        onClick={close}
-                        prefetch="intent"
-                        style={activeLinkStyle}
-                        to={subUrl || '/'}
-                      >
-                        {title}
-                      </NavLink>
-                    );
-                  })}
+                  <div className={classNames(
+                    'lg:p-16',
+                    'lg:pt-8',
+                    'pl-18',
+                    'lg:pb-16',
+                    'pb-3',
+                    'z-50',
+                    'flex',
+                    'flex-col',                    
+                  )}>
+                    {item.items.map((subItem) => {
+                      const isSpacer = subItem.title.startsWith('(SPACER) ');
+                      const title = isSpacer
+                        ? subItem.title.replace('(SPACER) ', '')
+                        : subItem.title;
+                      const subUrl =
+                        subItem.url?.includes('myshopify.com') ||
+                        subItem.url?.includes(publicStoreDomain) ||
+                        subItem.url?.includes(primaryDomainUrl)
+                          ? new URL(subItem.url).pathname
+                          : subItem.url;
+                      return isSpacer ? (
+                        <div
+                          key={subItem.id}
+                          className="relative left-[-15px] lg:left-0 mb-4 font-semibold mt-7 lg:mt-12 header-submenu-heading"
+                        >
+                          {title}
+                        </div>
+                      ) : (
+                        <NavLink
+                          key={subItem.id}
+                          className={classNames(
+                            'header-submenu-item',
+                            'py-[9px]',
+                            'lg:py-[5px]',
+                          )}
+                          end
+                          onClick={close}
+                          prefetch="intent"
+                          style={activeLinkStyle}
+                          to={subUrl || '/'}
+                        >  
+                          <span className="hover:underline hover:underline-offset-[5px] font-medium">
+                            {title}
+                          </span>
+                        </NavLink>
+                      );
+                    })}
+                  </div>
                 </div>
               )}
             </div>
@@ -311,43 +294,35 @@ export function HeaderMenu({
 
       {viewport === 'mobile' && (
         <div
-          className={`block flex-1 lg+1:hidden px-5 pt-12 sm:pr-5 pb-5 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
+          className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-8 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
         >
-          <p className={classNames(`uppercase tracking-xl sm:text-11px`)}>
+          <p className={classNames(`uppercase tracking-xl text-[11px] p-0 m-0 leading-normal`)}>
             Speak with a stylist
           </p>
-          <p className={classNames(`lg:text-base pt-1 font-book sm:text-13px`)}>
+          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
             Monday - Friday 8:00 am - 5:00 pm CT
           </p>
-          <p
-            className={classNames(
-              `lg:text-base pt-1 pb-4 font-book sm:text-13px`,
-            )}
-          >
+          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
             Email us anytime:{' '}
             <a href="mailto:office@alabamachanin.com">
               office@alabamachanin.com
             </a>
           </p>
           <a
-            className="w-full"
+            className="flex items-center w-full mt-7"
             href="mailto:office@alabamachanin.com"
             aria-label="Say hello"
           >
             <span
               className={classNames(
-                `uppercase tracking-xl leading-none sm:text-11px`,
+                `uppercase tracking-[.15em] leading-none text-[11px] mr-[3px]`,
               )}
             >
               Say hello
             </span>
-            <img
-              className={`inline ml-2`}
-              // src="/assets/cta-arrow@2x.png"
-              width="16"
-              height="auto"
-              alt="Call to action arrow icon"
-              role="presentation"
+            <IconArrow
+              color='dark'
+              aria-hidden="true"
             />
           </a>
         </div>
@@ -361,25 +336,25 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="flex items-center justify-end w-full" role="navigation">
+    <nav className="flex items-center justify-end w-full gap-x-3 lg:gap-x-4" role="navigation">
       <NavLink
-        className="flex items-center justify-end w-10 h-10"
+        className="items-center justify-end hidden lg:flex"
         prefetch="intent"
         to="/account"
         style={activeLinkStyle}
       >
         <Suspense fallback="Sign in">
           <Await resolve={isLoggedIn} errorElement="Sign in">
-            <div className="w-6 h-6">
+            <div className="flex items-center justify-end">
               <IconUser />
             </div>
           </Await>
         </Suspense>
       </NavLink>
-      <div className="flex items-center justify-end w-10 h-10">
+      <div className="flex items-center justify-end">
         <SearchToggle />
       </div>
-      <div className="flex items-center justify-end w-10 h-10">
+      <div className="flex items-center justify-end">
         <CartToggle cart={cart} />
       </div>
     </nav>
@@ -395,7 +370,7 @@ function HeaderMenuMobileToggle() {
           'header-menu-mobile-toggle',
           'reset',
           'block',
-          'sm:hidden',
+          'lg:hidden',
         )}
         onClick={() => open('mobile')}
       >
@@ -421,7 +396,7 @@ function HeaderMenuMobileToggle() {
           className={classNames('block', 'w-6', 'h-[1px]', 'bg-current')}
         ></span>
       </button>
-      <div className={classNames('hidden', 'sm:block')}></div>
+      <div className={classNames('hidden', 'lg:block')}></div>
     </>
   );
 }
@@ -429,8 +404,8 @@ function HeaderMenuMobileToggle() {
 function SearchToggle() {
   const {open} = useAside();
   return (
-    <button className="w-6 h-6 reset" onClick={() => open('search')}>
-      <IconSearch />
+    <button className="reset" onClick={() => open('search')}>
+      <IconSearch size="h-[18px] w-[18px]" />
     </button>
   );
 }
@@ -453,7 +428,7 @@ function CartBadge({count}: {count: number | null}) {
         } as CartViewPayload);
       }}
     >
-      <div className="w-6 h-6">
+      <div className="">
         <IconBag />
       </div>
     </a>
@@ -527,6 +502,6 @@ function activeLinkStyle({
 }) {
   return {
     // fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'black',
+    color: isPending ? 'grey' : 'black'
   };
 }
