@@ -165,12 +165,6 @@ button.reset:hover:not(:has(> *)) {
   z-index: 1;
 }
 
-.header-menu-mobile-toggle {
-  @media (min-width: 48em) {
-    display: none;
-  }
-}
-
 .header-menu-mobile {
   display: flex;
   flex-direction: column;
@@ -374,14 +368,6 @@ button.reset:hover:not(:has(> *)) {
 * routes/collections.$handle.tsx
 * --------------------------------------------------
 */
-.collection-description {
-  margin-bottom: 1rem;
-  max-width: 95%;
-  @media (min-width: 45em) {
-    max-width: 600px;
-  }
-}
-
 .products-grid {
   /* display: grid;
   grid-gap: 1.5rem;

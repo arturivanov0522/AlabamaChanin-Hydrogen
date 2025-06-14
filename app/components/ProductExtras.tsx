@@ -50,8 +50,8 @@ export function ProductExtras() {
         {imageData ? (
           <Image data={imageData} width={200} />
         ) : (
-          <div className="w-48 h-48 bg-gray-100 flex items-center justify-center">
-            <span className="txt-sm text-gray-500">No image available</span>
+          <div className="flex items-center justify-center w-48 h-48 bg-gray-100">
+            <span className="text-gray-500 txt-sm">No image available</span>
           </div>
         )}
         <h4 className="mt-2 font-roman text-pretty">{p.title}</h4>
@@ -61,7 +61,7 @@ export function ProductExtras() {
   };
 
   return (
-    <section className="wrapper my-32">
+    <section className="my-2 md:my-32 wrapper">
       <div className="flex items-center justify-center gap-8">
         {relatedProducts.length > 0 && (
           <button

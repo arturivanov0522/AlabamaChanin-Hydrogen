@@ -103,10 +103,12 @@ export default function Collection() {
 
   return (
     <div className="collection">
-      <CollectionFilters
-        availableFilters={availableFilters}
-        handle={currentCollectionHandle}
-      />
+      <div className="hidden md:block">
+        <CollectionFilters
+          availableFilters={availableFilters}
+          handle={currentCollectionHandle}
+        />
+      </div>
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -115,7 +117,7 @@ export default function Collection() {
         />
       )}
 
-      <div className="my-24 wrapper grid grid-cols-2">
+      <div className="my-11 md:grid md:grid-cols-2 md:my-24 lg:mt-20 lg:mb-34 wrapper mx-[7.5px] mb-[90px] md:mb-0">
         <h1
           className="sr-only"
           aria-label={`Alabama Chanin ${collection.title} Page`}
@@ -123,7 +125,7 @@ export default function Collection() {
           {collection.title}
         </h1>
 
-        <h2 className="txt-xl">
+        <h2 className="mb-13 md:mb-3 txt-xl lg:text-[3.6rem]">
           {collection.altTitle?.value ? (
             collection.altTitle.value.includes(':') ? (
               <>
@@ -139,12 +141,12 @@ export default function Collection() {
           )}
         </h2>
 
-        <p className="collection-description">{collection.description}</p>
+        <p className="text-[1.4rem] tracking-[.024rem] lg:pl-6 max-w-[480px] md:text-[1.6rem]">{collection.description}</p>
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
+        resourcesClassName="products-grid grid gap-x-8 gap-y-16 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12 px-[7.5px] md:px-initial"
       >
         {({node: product, index}) => {
           return (
@@ -234,15 +236,15 @@ function ProductItem({
             <div
               tabIndex={-1}
               aria-hidden="true"
-              className="absolute bottom-0 left-0 right-0 translate-y-full group-hover:translate-y-0 opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out p-8 tracking-widest text-basic font-secondary bg-secondary"
+              className="absolute bottom-0 left-0 right-0 p-8 tracking-widest transition-all duration-300 ease-in-out translate-y-full opacity-0 group-hover:translate-y-0 group-hover:opacity-100 text-basic font-secondary bg-secondary"
             >
-              <h3 className="txt-title-caps pb-4">Available Sizes:</h3>
+              <h3 className="pb-4 txt-title-caps">Available Sizes:</h3>
               {sizeOption.optionValues.map((size: any) => (
                 <span
                   key={size.name}
                   role="button"
                   tabIndex={-1}
-                  className="txt-title-caps mr-6"
+                  className="mr-6 txt-title-caps"
                   aria-label={`Size ${size.name}`}
                 >
                   {size.name}
@@ -252,12 +254,12 @@ function ProductItem({
           ) : null;
         })()}
       </div>
-      <div className="font-secondary pt-5 sm:h-30 md:h-35">
-        <h4 className="font-roman">{product.title}</h4>
-        <small>
+      <div className="pt-3 md:pt-5 font-secondary sm:h-30 md:h-35">
+        <h4 className="font-roman text-[1.4rem] tracking-[.04rem] lg:text-[1.6rem]">{product.title}</h4>
+        <small className="inline-block mt-1">
           <Money
             data={product.priceRange.minVariantPrice}
-            className="txt-title-caps"
+            className="txt-title-caps lg:text-[1.1rem]"
           />
         </small>
       </div>

@@ -85,7 +85,7 @@ export function Header({
         'font-roman',
         'wrapper',
         'px-8',
-        'md:px-16',
+        'lg:px-16',
         {
           'text-[var(--color-text)] lg:text-white': headerConfig.invert,
           'bg-[rgba(255,255,255,0.95)] lg:bg-white text-[var(--color-text)]':
@@ -139,7 +139,7 @@ export function Header({
         </figure>
         <HeaderCtas isLoggedIn={isLoggedIn} cart={cart} />
       </div>
-      <div className="relative hidden clearfix pt-2 pb-4 sm:block">
+      <div className="relative hidden clearfix pt-2 pb-4 lg:block">
         <HeaderMenu
           menu={menu}
           viewport="desktop"
@@ -170,10 +170,10 @@ export function HeaderMenu({
     <>
       <nav
         className={classNames(
-          'sm:flex',
-          'sm:justify-center',
-          'sm:items-center',
-          'sm:gap-4',
+          'lg:flex',
+          'lg:justify-center',
+          'lg:items-center',
+          'lg:gap-4',
           'text-[1.1rem]',
           'tracking-[1.5px]',
           'uppercase',
@@ -205,9 +205,7 @@ export function HeaderMenu({
                   'relative',
                   'inline-block',
                   'align-middle',
-                  'sm:py-[10px]',
-                  'sm:px-[15px]',
-                  viewport === 'desktop' ? 'p-[15px]' : 'py-[9px] px-[15px]'
+                  viewport === 'desktop' ? 'px-[12px] py-[15px]' : 'py-[9px] px-[15px]'
                 )}
                 end
                 onClick={close}
@@ -230,7 +228,7 @@ export function HeaderMenu({
                     'header-submenu',
                     'top-full',
                     'bg-[rgba(255,255,255,0.96)]',
-                    'md:min-w-[350px]',
+                    'lg:min-w-[350px]',
                     'transition-all',
                     'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
@@ -238,10 +236,10 @@ export function HeaderMenu({
                   )}
                 >
                   <div className={classNames(
-                    'md:p-16',
-                    'md:pt-8',
+                    'lg:p-16',
+                    'lg:pt-8',
                     'pl-18',
-                    'md:pb-16',
+                    'lg:pb-16',
                     'pb-3',
                     'z-50',
                     'flex',
@@ -261,7 +259,7 @@ export function HeaderMenu({
                       return isSpacer ? (
                         <div
                           key={subItem.id}
-                          className="relative left-[-15px] md:left-0 mb-4 font-semibold mt-7 md:mt-12 header-submenu-heading"
+                          className="relative left-[-15px] lg:left-0 mb-4 font-semibold mt-7 lg:mt-12 header-submenu-heading"
                         >
                           {title}
                         </div>
@@ -271,7 +269,7 @@ export function HeaderMenu({
                           className={classNames(
                             'header-submenu-item',
                             'py-[9px]',
-                            'md:py-[5px]',
+                            'lg:py-[5px]',
                           )}
                           end
                           onClick={close}
@@ -337,9 +335,9 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="flex items-center justify-end w-full gap-x-3 md:gap-x-4" role="navigation">
+    <nav className="flex items-center justify-end w-full gap-x-3 lg:gap-x-4" role="navigation">
       <NavLink
-        className="items-center justify-end hidden md:flex"
+        className="items-center justify-end hidden lg:flex"
         prefetch="intent"
         to="/account"
         style={activeLinkStyle}
@@ -371,7 +369,7 @@ function HeaderMenuMobileToggle() {
           'header-menu-mobile-toggle',
           'reset',
           'block',
-          'sm:hidden',
+          'lg:hidden',
         )}
         onClick={() => open('mobile')}
       >
@@ -397,7 +395,7 @@ function HeaderMenuMobileToggle() {
           className={classNames('block', 'w-6', 'h-[1px]', 'bg-current')}
         ></span>
       </button>
-      <div className={classNames('hidden', 'sm:block')}></div>
+      <div className={classNames('hidden', 'lg:block')}></div>
     </>
   );
 }

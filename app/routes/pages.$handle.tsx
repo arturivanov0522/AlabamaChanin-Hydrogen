@@ -48,7 +48,7 @@ export default function Page() {
   console.log(`sections >>> `, sections);
   return (
     <div className="page">
-      <PageSections sections={sections} />
+      <PageSections sections={sections} page={page.title} />
     </div>
   );
 }
