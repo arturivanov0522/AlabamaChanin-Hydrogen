@@ -37,10 +37,10 @@ export function Newsletter() {
   };
 
   return (
-    <div className="text-black p-6 md:w-[40%]">
-      <div className="">
+    <div className="text-black p-6 lg:w-[50%] max-w-[350px] w-full lg:max-w-full">
+      <div className="max-w-[350px] w-full">
         {/* //sm:max-w-3xl sm:mx-auto sm:text-center */}
-        <form onSubmit={onFormSubmit}>
+        <form onSubmit={onFormSubmit} className="max-w-[350px] w-full">
           <div className="relative">
             <input
               aria-label="Your email address"
@@ -58,14 +58,12 @@ export function Newsletter() {
                 'text-[1.2rem]',
                 'font-normal',
                 'outline-none',
-                'md:px-[4px]',
                 'px-0',
                 '!py-[5px]',
-                'md:tracking-[1px]',
+                'md:!py-[10px]',
                 'tracking-[.7px]',
                 'leading-[1]',
                 'uppercase',
-                'md:font-primary',
                 'font-medium',
                 'text-black',
                 'placeholder-black'
@@ -78,7 +76,8 @@ export function Newsletter() {
                 'bg-white',
                 'text-[1.2rem]',
                 'absolute',
-                'right-3',
+                'right-0',
+                'md:right-3',
                 'top-1/2',
                 '-translate-y-1/2',
                 'md:font-normal',

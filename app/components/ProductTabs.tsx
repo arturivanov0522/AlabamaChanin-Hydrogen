@@ -13,14 +13,14 @@ export const ProductTabsFromDesc: React.FC<{
 
   const processedHTML = useMemo(() => {
     const raw = tabsData[activeTab] || '<p>No content available.</p>';
-    return raw.replace(/<p(?![^>]*class)([^>]*)>/g, '<p class="txt-sm"$1>');
+    return raw.replace(/<p(?![^>]*class)([^>]*)>/g, '<p class="txt-sm leading-[1.8em] pb-1 lg:text-[1.2rem] lg:pb-0 lg:leading-normal"$1>');
   }, [tabsData, activeTab]);
 
   if (Object.keys(tabsData).length === 0) return null;
 
   return (
     <>
-      <div className="flex gap-8 py-8 border-t border-secondary">
+      <div className="flex gap-8 pt-5 pb-3 border-t border-secondary">
         {tabsData &&
           Object.entries(tabsData).map(([key, value]) => (
             <button
@@ -31,7 +31,7 @@ export const ProductTabsFromDesc: React.FC<{
                   setActiveTab(key);
                 }
               }}
-              className={classNames('txt-title-caps text-11px', {
+              className={classNames('txt-title-caps text-11px lg:text-[1.1rem]', {
                 'underline underline-offset-4': activeTab === key,
               })}
               aria-label={`Product information tab ${key}`}
