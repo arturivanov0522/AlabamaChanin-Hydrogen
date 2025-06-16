@@ -1,5 +1,5 @@
 import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { useLoaderData, Link, type MetaFunction } from 'react-router';
+import {useLoaderData, Link, type MetaFunction} from 'react-router';
 import {
   getPaginationVariables,
   Image,
@@ -156,9 +156,13 @@ export default function Collection() {
               product={product}
               loading={index < 24 ? 'eager' : undefined}
               isAltLayout={
-                product.collectionsAltLayout?.references?.nodes?.some(
-                  (node: any) => node.handle === currentCollectionHandle,
-                ) ?? false
+                (collection.alternateProductLayout?.references?.nodes?.some(
+                  (node: any) => node.handle === product.handle,
+                ) &&
+                  product.images?.nodes?.some((img: any) =>
+                    img.altText?.toLowerCase().includes('double'),
+                  )) ??
+                false
               }
               isExternal={product.externalLink ?? null}
             />
@@ -320,17 +324,6 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
         name
       }
     }
-    collectionsAltLayout: metafield(namespace: "custom", key: "collections_alt_layout") {
-      references(first: 10) {
-        nodes {
-          ... on Collection {
-            id
-            handle
-            title
-          }
-        }
-      }
-    }
     externalLink: metafield(
       namespace: "custom_fields"
       key: "external_shopping_link"
@@ -406,6 +399,16 @@ const COLLECTION_QUERY = `#graphql
                   }
                 }
               }
+            }
+          }
+        }
+      }
+      alternateProductLayout: metafield(namespace: "custom", key: "alternate_product_layout") {
+        references(first: 100) {
+          nodes {
+            ... on Product {
+              id
+              handle
             }
           }
         }
