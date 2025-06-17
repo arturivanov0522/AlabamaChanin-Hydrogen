@@ -319,12 +319,12 @@ export default function Product() {
         </div>
       </div>
 
-      <ProductExtras />
-
       {/* Render custom carousel if items exist */}
       {carouselItems.length > 0 && (
         <Carousel title={carouselTitle} items={carouselItems} />
       )}
+
+      <ProductExtras />
 
       <Analytics.ProductView
         data={{
