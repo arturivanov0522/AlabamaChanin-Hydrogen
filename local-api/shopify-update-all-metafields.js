@@ -490,7 +490,15 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         const html = contents[i];
         const titleMatch = /<strong>(.*?)<\/strong>/.exec(html);
         const itemTitle = titleMatch ? titleMatch[1] : '';
-        const itemText = htmlToRichTextAST(html);
+        // Strip the title segment and underline tags from HTML before AST conversion
+        const sanitizedHtml = html
+          .replace(/<strong>.*?<\/strong>\s*/i, '')
+          .replace(/<\/?u>/gi, '')
+          // Collapse any sequence of two or more <br> tags or literal newlines into a single <br />
+          .replace(/(?:(?:<br\s*\/?>)|\r?\n){2,}/gi, '<br />')
+          // Remove empty paragraph tags
+          .replace(/<p>\s*<\/p>/gi, '');
+        const itemText = htmlToRichTextAST(sanitizedHtml);
         const imgMatch = /<img[^>]+src="([^"]+)"/.exec(images[i]);
         let imageGID;
         if (imgMatch && imgMatch[1]) {
