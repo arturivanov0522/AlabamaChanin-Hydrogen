@@ -20,10 +20,10 @@ export interface CarouselProps {
 
 export function Carousel({title, items}: CarouselProps) {
   return (
-    <section className="relative pt-8 pb-24 px-4 mt-62 bg-lightgrey">
-      <Wheel className="absolute left-24 -top-32 w-48 h-48" />
+    <section className="relative px-4 pt-8 pb-24 mt-62 bg-lightgrey">
+      <Wheel className="absolute w-48 h-48 left-24 -top-32" />
       {title && (
-        <h2 className="txt-title-caps text-center m-8 mb-12">{title}</h2>
+        <h2 className="m-8 mb-12 text-center txt-title-caps">{title}</h2>
       )}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
@@ -42,11 +42,11 @@ export function Carousel({title, items}: CarouselProps) {
                   alt={item.image.altText || ''}
                   width={item.image.width}
                   height={item.image.height}
-                  className="w-full object-cover"
+                  className="object-cover w-full"
                 />
               )}
               {item.title && (
-                <h3 className="text-xl font-semibold mb-2 border-t border-secondary pt-8">
+                <h3 className="pt-8 mb-2 text-xl font-semibold border-t border-secondary">
                   {idx + 1}/{items.length} – {item.title}
                 </h3>
               )}
@@ -57,6 +57,13 @@ export function Carousel({title, items}: CarouselProps) {
                     components={{
                       paragraph({node}) {
                         return <p className="txt-sm">{node.children}</p>;
+                      },
+                      link({node}) {
+                        return (
+                          <a href={node.url} className="underline">
+                            {node.children}
+                          </a>
+                        );
                       },
                     }}
                   />
