@@ -1,7 +1,12 @@
 // TODO: add zoom
 
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { Link, useLoaderData, type MetaFunction, useRouteLoaderData } from 'react-router';
+import {
+  Link,
+  useLoaderData,
+  type MetaFunction,
+  useRouteLoaderData,
+} from 'react-router';
 import type {RootLoader} from '~/root';
 import {
   getSelectedProductOptions,
@@ -21,7 +26,8 @@ import {ProductTabsFromDesc} from '~/components/ProductTabs';
 import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
 import {ProductExtras} from '~/components/ProductExtras';
-import {useEffect, useState} from 'react';
+import {useEffect} from 'react';
+import {Carousel} from '~/components/Carousel';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -90,6 +96,25 @@ function loadDeferredData({context, params}: LoaderFunctionArgs) {
 
 export default function Product() {
   const {product} = useLoaderData<typeof loader>();
+
+  // Prepare carousel data
+  const carouselObj = product.customCarousel?.reference;
+  const carouselItems =
+    carouselObj?.fields
+      .find((f: any) => f.key === 'items')
+      ?.references?.nodes.map((item: any) => {
+        const title =
+          item.fields.find((f: any) => f.key === 'title')?.value || '';
+        const text =
+          item.fields.find((f: any) => f.key === 'text')?.value || '';
+        const imageRef = item.fields.find(
+          (f: any) => f.key === 'image',
+        )?.reference;
+        return {title, text, image: imageRef?.image || null};
+      }) || [];
+  const carouselTitle =
+    carouselObj?.fields.find((f: any) => f.key === 'title')?.value || '';
+
   // Access global settings loaded at the root
   const {globalSettings} = useRouteLoaderData<RootLoader>('root');
 
@@ -295,6 +320,12 @@ export default function Product() {
       </div>
 
       <ProductExtras />
+
+      {/* Render custom carousel if items exist */}
+      {carouselItems.length > 0 && (
+        <Carousel title={carouselTitle} items={carouselItems} />
+      )}
+
       <Analytics.ProductView
         data={{
           products: [
@@ -404,6 +435,38 @@ const PRODUCT_FRAGMENT = `#graphql
       key: "external_shopping_link"
     ) {
       value
+    }
+    customCarousel: metafield(namespace: "custom", key: "carousel") {
+      reference {
+        ... on Metaobject {
+          id
+          fields {
+            key
+            type
+            value
+            reference {
+              __typename
+              ... on MediaImage { image { url width height altText } }
+            }
+            references(first: 10) {
+              nodes {
+                ... on Metaobject {
+                  id
+                  fields {
+                    key
+                    type
+                    value
+                    reference {
+                      __typename
+                      ... on MediaImage { image { url width height altText } }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
 
   }

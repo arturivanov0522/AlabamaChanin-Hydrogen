@@ -1,13 +1,12 @@
 /*
-// TODO:
-✅ - alt collections
-  - materials products
+TODO:
+ - materials products
  - materials collection
  - related products
  - related collection
  - content carousel to simple grid (content carouse items and title)
  - feature images and content
- 
+
 custom_fields.material_products -> custom.material_products
 custom_fields.material_products_collection -> custom.material_products_collection
 
@@ -18,16 +17,80 @@ custom_fields.related_products_collection -> custom.related_products_collection
 require('dotenv').config();
 const axios = require('axios');
 const {parse} = require('node-html-parser');
+const fs = require('fs');
 
 const SHOP = process.env.SHOPIFY_STORE;
 const TOKEN = process.env.SHOPIFY_TOKEN;
-const ITEMS_FILE = process.argv[3] || './items.json';
+const ITEMS_FILE = process.argv[3] || './items-test.json';
 
-// List of Shopify product handles to process
-const productHandles = [
-  'test-zero-waste-waffle-crew-tunic',
-  // add additional handles here
-];
+// Read Shopify product handles from the items file
+const productHandles = (() => {
+  const content = fs.readFileSync(ITEMS_FILE, 'utf-8');
+  return JSON.parse(content);
+})();
+
+/**
+ * Convert an HTML string into Shopify's RichText JSON AST
+ */
+function htmlToRichTextAST(html) {
+  const root = {type: 'root', children: []};
+  const doc = parse(`<div>${html}</div>`);
+  const container = doc.childNodes[0];
+  container.childNodes.forEach((node) => {
+    const tag = node.tagName && node.tagName.toLowerCase();
+    if (tag === 'p') {
+      const paragraph = {type: 'paragraph', children: []};
+      parseChildren(node, paragraph.children);
+      root.children.push(paragraph);
+    } else if (tag && tag.match(/^h[1-6]$/)) {
+      // Convert heading tags to RichText AST heading nodes
+      const level = parseInt(tag.charAt(1), 10);
+      const headingNode = {type: 'heading', level: level, children: []};
+      parseChildren(node, headingNode.children);
+      root.children.push(headingNode);
+    }
+  });
+  return JSON.stringify(root);
+}
+
+/**
+ * Recursively walk HTML nodes to build AST children
+ */
+function parseChildren(node, output) {
+  node.childNodes.forEach((child) => {
+    if (child.nodeType === 3) {
+      output.push({type: 'text', value: child.rawText});
+    } else {
+      const tag = child.tagName && child.tagName.toLowerCase();
+      if (tag === 'em') {
+        const italicNodes = [];
+        parseChildren(child, italicNodes);
+        italicNodes.forEach((n) => (n.italic = true));
+        output.push(...italicNodes);
+      } else if (tag === 'strong' || tag === 'b') {
+        const boldNodes = [];
+        parseChildren(child, boldNodes);
+        boldNodes.forEach((n) => (n.bold = true));
+        output.push(...boldNodes);
+      } else if (tag === 'a') {
+        const linkNode = {
+          type: 'link',
+          url: child.getAttribute('href') || '',
+          title: child.getAttribute('title') || undefined,
+          target: child.getAttribute('target') || undefined,
+          children: [],
+        };
+        parseChildren(child, linkNode.children);
+        output.push(linkNode);
+      } else if (tag === 'br') {
+        // Represent <br> as a newline text node to satisfy schema
+        output.push({type: 'text', value: '\n'});
+      } else {
+        output.push({type: 'text', value: child.toString()});
+      }
+    }
+  });
+}
 
 // Fetch the Shopify GID for a collection handle
 async function getCollectionGID(handle) {
@@ -56,6 +119,7 @@ async function getProductByHandle(handle) {
     query {
       productByHandle(handle: "${handle}") {
         id
+        title
         metafields(first: 100) {
           edges {
             node {
@@ -81,113 +145,217 @@ async function getProductByHandle(handle) {
   return resp.data.data.productByHandle;
 }
 
-async function updateMetafield(id, value) {
+/**
+ * Create a Shopify File object from a public URL and return its GraphQL ID.
+ */
+async function createFileResource(imageUrl) {
   const mutation = `
-    mutation {
-      metafieldUpdate(input: { id: "${id}", value: "${value}" }) {
-        metafield { id value }
+    mutation createFile($src: String!) {
+      fileCreate(files: [{ originalSource: $src }]) {
+        files { id }
         userErrors { field message }
       }
     }`;
-  try {
-    const response = await axios.post(
-      `https://${SHOP}/admin/api/2024-04/graphql.json`,
-      {query: mutation},
-      {
-        headers: {
-          'X-Shopify-Access-Token': TOKEN,
-          'Content-Type': 'application/json',
-        },
+  const variables = {src: imageUrl};
+  const resp = await axios.post(
+    `https://${SHOP}/admin/api/2024-04/graphql.json`,
+    {query: mutation, variables},
+    {
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json',
       },
-    );
-    // Handle GraphQL-level errors
-    if (response.data.errors) {
-      console.error(
-        '❌ GraphQL errors updating metafield:',
-        response.data.errors,
-      );
-      return {userErrors: [], errors: response.data.errors};
-    }
-    // Ensure the expected data is present
-    const update = response.data.data && response.data.data.metafieldUpdate;
-    if (!update) {
-      console.error(
-        '❌ Unexpected response for metafieldUpdate:',
-        response.data,
-      );
-      return {
-        userErrors: [],
-        errors: [{message: 'No metafieldUpdate in response'}],
-      };
-    }
-    return update;
-  } catch (err) {
-    // Catch network or Axios-level errors
-    console.error(
-      '❌ Exception in updateMetafield:',
-      err.response ? err.response.data : err.message,
-    );
-    return {userErrors: [], errors: [err.message || err]};
+    },
+  );
+  // Check for GraphQL-level errors
+  if (resp.data.errors && resp.data.errors.length) {
+    console.error('❌ GraphQL errors creating File:', resp.data.errors);
+    throw new Error(resp.data.errors.map((e) => e.message).join('; '));
   }
+  // Ensure we have the expected data
+  if (!resp.data.data || !resp.data.data.fileCreate) {
+    console.error(
+      '❌ Unexpected response from fileCreate mutation:',
+      resp.data,
+    );
+    throw new Error('No fileCreate data in response');
+  }
+  const result = resp.data.data.fileCreate;
+  if (result.userErrors.length) {
+    throw new Error(
+      `File create errors: ${result.userErrors.map((e) => e.message).join('; ')}`,
+    );
+  }
+  return result.files[0].id;
 }
 
-// Upsert (create or update) a product metafield by ownerId, namespace, key, value, and type
-async function upsertMetafield(
-  ownerId,
-  namespace,
-  key,
-  value,
-  fieldType = 'single_line_text_field',
-) {
-  const mutation = `
-    mutation {
-      metafieldsSet(metafields: [
-        {
-          ownerId: "${ownerId}",
-          namespace: "${namespace}",
-          key: "${key}",
-          type: "${fieldType}",
-          value: """${value}"""
+/**
+ * Given a product handle and an image URL string, return the Shopify GraphQL ID for that image.
+ */
+async function getImageGIDByUrl(handle, imageUrl) {
+  const query = `
+    query productImages($handle: String!, $first: Int!) {
+      productByHandle(handle: $handle) {
+        images(first: $first) {
+          edges {
+            node { id src }
+          }
         }
-      ]) {
+      }
+    }
+  `;
+  const variables = {handle, first: 250};
+  const resp = await axios.post(
+    `https://${SHOP}/admin/api/2024-04/graphql.json`,
+    {query, variables},
+    {
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+  const images =
+    resp.data.data.productByHandle?.images.edges.map((e) => e.node) || [];
+  const normalize = (url) => {
+    try {
+      return new URL(url).origin + new URL(url).pathname;
+    } catch {
+      return url.split('?')[0];
+    }
+  };
+  const match = images.find(
+    (img) => normalize(img.src) === normalize(imageUrl),
+  );
+  if (!match) {
+    throw new Error(`No image found on "${handle}" with src="${imageUrl}"`);
+  }
+  return match.id;
+}
+
+/**
+ * Create a carousel_item metaobject with title, text, and image fields.
+ */
+async function createCarouselItem({title, text, image}) {
+  console.log(`→ createCarouselItem: title="${title}", image="${image}"`);
+  const mutation = `
+    mutation createCarouselItem($input: MetaobjectCreateInput!) {
+      metaobjectCreate(metaobject: $input) {
+        metaobject { id }
+        userErrors { field message }
+      }
+    }`;
+  const variables = {
+    input: {
+      type: 'carousel_item',
+      capabilities: {publishable: {status: 'ACTIVE'}},
+      fields: [
+        {key: 'title', value: title},
+        {key: 'text', value: text},
+        {key: 'image', value: image},
+      ],
+    },
+  };
+  const resp = await axios.post(
+    `https://${SHOP}/admin/api/2024-04/graphql.json`,
+    {query: mutation, variables},
+    {
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+  console.log('← createCarouselItem response:', resp.data);
+  const result = resp.data.data.metaobjectCreate;
+  if (result.userErrors.length) {
+    throw new Error(
+      `CarouselItem create errors: ${result.userErrors.map((e) => e.message).join('; ')}`,
+    );
+  }
+  return result.metaobject.id;
+}
+
+/**
+ * Create a carousel metaobject with title and items fields.
+ */
+async function createCarouselMetaobject(title, items) {
+  const mutation = `
+    mutation createCarousel($input: MetaobjectCreateInput!) {
+      metaobjectCreate(metaobject: $input) {
+        metaobject { id }
+        userErrors { field message }
+      }
+    }`;
+  const variables = {
+    input: {
+      type: 'carousel',
+      capabilities: {publishable: {status: 'ACTIVE'}},
+      fields: [
+        {key: 'title', value: title},
+        {key: 'items', value: JSON.stringify(items)},
+      ],
+    },
+  };
+  const resp = await axios.post(
+    `https://${SHOP}/admin/api/2024-04/graphql.json`,
+    {query: mutation, variables},
+    {
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json',
+      },
+    },
+  );
+  if (resp.data.errors && resp.data.errors.length) {
+    console.error('❌ GraphQL errors creating Carousel:', resp.data.errors);
+    throw new Error(resp.data.errors.map((e) => e.message).join('; '));
+  }
+  const result = resp.data.data.metaobjectCreate;
+  if (result.userErrors.length) {
+    throw new Error(
+      `Carousel create errors: ${result.userErrors.map((e) => e.message).join('; ')}`,
+    );
+  }
+  return result.metaobject.id;
+}
+
+// Upsert multiple metafields in one Shopify API call
+async function upsertMetafields(ownerId, metafieldsArray) {
+  const mutation = `
+    mutation upsertMultipleMetafields($metafields: [MetafieldsSetInput!]!) {
+      metafieldsSet(metafields: $metafields) {
         metafields { id value }
         userErrors { field message }
       }
     }`;
-  try {
-    const response = await axios.post(
-      `https://${SHOP}/admin/api/2024-04/graphql.json`,
-      {query: mutation},
-      {
-        headers: {
-          'X-Shopify-Access-Token': TOKEN,
-          'Content-Type': 'application/json',
-        },
+  const variables = {
+    metafields: metafieldsArray.map((mf) => ({
+      ownerId: ownerId,
+      namespace: mf.namespace,
+      key: mf.key,
+      type: mf.type || 'single_line_text_field',
+      value: mf.value,
+    })),
+  };
+  const response = await axios.post(
+    `https://${SHOP}/admin/api/2024-04/graphql.json`,
+    {query: mutation, variables},
+    {
+      headers: {
+        'X-Shopify-Access-Token': TOKEN,
+        'Content-Type': 'application/json',
       },
-    );
-    if (response.data.errors) {
-      console.error(
-        '❌ GraphQL errors upserting metafield:',
-        response.data.errors,
-      );
-      return {userErrors: [], errors: response.data.errors};
-    }
-    const upsert = response.data.data && response.data.data.metafieldsSet;
-    if (!upsert) {
-      console.error('❌ Unexpected response for metafieldsSet:', response.data);
-      return {
-        userErrors: [],
-        errors: [{message: 'No metafieldsSet in response'}],
-      };
-    }
-    return upsert;
-  } catch (err) {
+    },
+  );
+  if (response.data.errors) {
     console.error(
-      '❌ Exception in upsertMetafield:',
-      err.response ? err.response.data : err.message,
+      '❌ GraphQL errors batch upserting metafields:',
+      response.data.errors,
     );
-    return {userErrors: [], errors: [err.message || err]};
+    return {userErrors: [], errors: response.data.errors};
   }
+  return response.data.data.metafieldsSet;
 }
 
 (async () => {
@@ -196,6 +364,9 @@ async function upsertMetafield(
   );
 
   for (const handle of productHandles) {
+    // Prepare batch updates for this product
+    const batchMetafields = [];
+
     console.log(`\n🟢 Processing product handle: ${handle}`);
     const product = await getProductByHandle(handle);
     if (!product) {
@@ -204,130 +375,172 @@ async function upsertMetafield(
     }
     const metafields = product.metafields.edges.map((e) => e.node);
 
+    // Prepare for carousel metaobject creation
+    let carouselContentVal = null;
+    let carouselImgVal = null;
+
+    console.log(`metafields >>> `, metafields);
+
     for (const mf of metafields) {
-      // Handle alternate_image_collections
+      // Capture raw carousel data
       if (
         mf.namespace === 'custom_fields' &&
-        mf.key === 'alternate_image_collections'
+        mf.key === 'pdp_carousel_content'
       ) {
-        // Handle alternate_image_collections: support pipe-separated handles
-        const handles = mf.value
-          .split('|')
-          .map((h) => h.trim())
-          .filter(Boolean);
-        const colGIDs = [];
-        for (const h of handles) {
-          const gid = h.startsWith('gid://') ? h : await getCollectionGID(h);
-          if (gid) {
-            colGIDs.push(gid);
-          } else {
-            console.error('❌ Collection not found for value:', h);
-          }
-        }
-        if (colGIDs.length) {
-          try {
-            const resUp = await upsertMetafield(
-              product.id,
-              'custom',
-              'collections_alt_layout',
-              JSON.stringify(colGIDs),
-              'list.collection_reference',
-            );
-            if (resUp.userErrors && resUp.userErrors.length) {
-              console.error(
-                '❌ Error upserting collections_alt_layout',
-                resUp.userErrors,
-              );
-            } else {
-              console.log('✅ Upserted collections_alt_layout to', colGIDs);
-            }
-          } catch (err) {
-            console.error('❌ Exception updating collections_alt_layout', err);
-          }
-        }
+        carouselContentVal = mf.value;
+        continue;
       }
-      // Handle related_products_collection
-      else if (
-        mf.namespace === 'custom_fields' &&
-        mf.key === 'related_products_collection'
-      ) {
-        // Determine GID: if value is already a GID, use it; otherwise fetch by handle
-        let matGID;
-        if (mf.value.startsWith('gid://')) {
-          matGID = mf.value;
-        } else {
-          matGID = await getCollectionGID(mf.value);
-        }
-        if (matGID) {
-          try {
-            // Upsert into custom.materials_collection
-            const resUpMat = await upsertMetafield(
-              product.id,
-              'custom',
-              'related_products_collection',
-              matGID,
-              'collection_reference',
-            );
-            if (resUpMat.userErrors.length) {
-              console.error(
-                '❌ Error upserting related_products_collection',
-                resUpMat.userErrors,
-              );
-            } else {
-              console.log('✅ Upserted related_products_collection to', matGID);
-            }
-          } catch (err) {
-            console.error(
-              '❌ Exception updating related_products_collection',
-              err,
-            );
-          }
-        } else {
-          console.error('❌ Collection not found for value:', mf.value);
-        }
+      if (mf.namespace === 'custom_fields' && mf.key === 'pdp_carousel_img') {
+        carouselImgVal = mf.value;
+        continue;
       }
-      // Handle material_products_collection
-      else if (
-        mf.namespace === 'custom_fields' &&
-        mf.key === 'material_products_collection'
-      ) {
-        // Determine GID: if value is already a GID, use it; otherwise fetch by handle
-        let matGID;
-        if (mf.value.startsWith('gid://')) {
-          matGID = mf.value;
-        } else {
-          matGID = await getCollectionGID(mf.value);
-        }
-        if (matGID) {
+      // // Handle feature_1_content
+      // if (mf.namespace === 'custom_fields' && mf.key === 'feature_1_content') {
+      //   // Convert HTML to RichText AST
+      //   const ast = htmlToRichTextAST(mf.value);
+      //   console.log(`ast >>> `, ast);
+
+      //   batchMetafields.push({
+      //     namespace: 'custom',
+      //     key: mf.key,
+      //     type: 'rich_text_field',
+      //     value: ast,
+      //   });
+      // }
+      // // Handle feature_2_content
+      // else if (
+      //   mf.namespace === 'custom_fields' &&
+      //   mf.key === 'feature_2_content'
+      // ) {
+      //   // Convert HTML to RichText AST
+      //   const ast = htmlToRichTextAST(mf.value);
+      //   console.log(`ast >>> `, ast);
+      //   batchMetafields.push({
+      //     namespace: 'custom',
+      //     key: mf.key,
+      //     type: 'rich_text_field',
+      //     value: ast,
+      //   });
+      // }
+      // // Handle any image metafield (e.g., feature_1_image, feature_2_image)
+      // else if (
+      //   mf.namespace === 'custom_fields' &&
+      //   mf.key.startsWith('feature_') &&
+      //   mf.key.endsWith('_image')
+      // ) {
+      //   console.log(`image >>> `, mf.value);
+      //   const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
+      //   if (match && match[1]) {
+      //     const imageUrl = match[1];
+      //     try {
+      //       const imageGID = await getImageGIDByUrl(handle, imageUrl);
+      //       batchMetafields.push({
+      //         namespace: 'custom',
+      //         key: mf.key,
+      //         type: 'file_reference',
+      //         value: imageGID,
+      //       });
+      //     } catch (err) {
+      //       console.warn(
+      //         `⚠️ No product image for ${mf.key}, attempting to create File resource:`,
+      //         err.message,
+      //       );
+      //       try {
+      //         const fileId = await createFileResource(imageUrl);
+      //         batchMetafields.push({
+      //           namespace: 'custom',
+      //           key: mf.key,
+      //           type: 'file_reference',
+      //           value: fileId,
+      //         });
+      //         console.log(
+      //           `✅ Created File resource and queued metafield ${mf.key} with ID ${fileId}`,
+      //         );
+      //       } catch (fileErr) {
+      //         console.error(`❌ Failed to create File for ${mf.key}:`, fileErr);
+      //       }
+      //     }
+      //   } else {
+      //     console.error(
+      //       `❌ Unable to parse image URL from ${mf.key} value:`,
+      //       mf.value,
+      //     );
+      //   }
+      // }
+    }
+
+    // Build and attach carousel metaobject if data available
+    if (carouselContentVal && carouselImgVal) {
+      console.log('Building carousel for', handle, 'with content and images');
+      console.log('Raw content:', carouselContentVal);
+      console.log('Raw images:', carouselImgVal);
+      const contents = carouselContentVal
+        .split('|###|')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const images = carouselImgVal
+        .split('|###|')
+        .map((s) => s.trim())
+        .filter(Boolean);
+      const carouselItemIds = [];
+      for (let i = 0; i < contents.length; i++) {
+        console.log(`-- Processing carousel item ${i + 1}/${contents.length}`);
+        console.log('   HTML:', contents[i]);
+        console.log('   Image tag:', images[i]);
+        const html = contents[i];
+        const titleMatch = /<strong>(.*?)<\/strong>/.exec(html);
+        const itemTitle = titleMatch ? titleMatch[1] : '';
+        const itemText = htmlToRichTextAST(html);
+        const imgMatch = /<img[^>]+src="([^"]+)"/.exec(images[i]);
+        let imageGID;
+        if (imgMatch && imgMatch[1]) {
           try {
-            // Upsert into custom.materials_collection
-            const resUpMat = await upsertMetafield(
-              product.id,
-              'custom',
-              'material_products_collection',
-              matGID,
-              'collection_reference',
-            );
-            if (resUpMat.userErrors.length) {
-              console.error(
-                '❌ Error upserting material_products_collection',
-                resUpMat.userErrors,
-              );
-            } else {
-              console.log(
-                '✅ Upserted material_products_collection to',
-                matGID,
-              );
-            }
-          } catch (err) {
-            console.error(
-              '❌ Exception updating material_products_collection',
-              err,
-            );
+            imageGID = await getImageGIDByUrl(handle, imgMatch[1]);
+          } catch {
+            imageGID = await createFileResource(imgMatch[1]);
           }
-        } else {
-          console.error('❌ Collection not found for value:', mf.value);
         }
+        const itemId = await createCarouselItem({
+          title: itemTitle,
+          text: itemText,
+          image: imageGID,
+        });
+        console.log(`   → Created carousel_item id: ${itemId}`);
+        carouselItemIds.push(itemId);
+      }
+      // Create the carousel metaobject with items
+      const carouselId = await createCarouselMetaobject(
+        product.title,
+        carouselItemIds,
+      );
+      console.log(
+        `→ Created carousel metaobject ${carouselId} with ${carouselItemIds.length} items`,
+      );
+      batchMetafields.push({
+        namespace: 'custom',
+        key: 'carousel',
+        type: 'metaobject_reference',
+        value: carouselId,
+      });
+    }
+
+    // Execute batch metafield updates if any
+    if (batchMetafields.length > 0) {
+      console.log(`batchMetafields >>> `, batchMetafields);
+      try {
+        const result = await upsertMetafields(product.id, batchMetafields);
+        if (result.userErrors.length) {
+          console.error(
+            '❌ Errors in batch metafield upsert:',
+            result.userErrors,
+          );
+        } else {
+          console.log(
+            `✅ Batch upserted ${batchMetafields.length} metafields for ${handle}`,
+          );
+        }
+      } catch (err) {
+        console.error('❌ Exception in batch upsert:', err);
       }
     }
   }
