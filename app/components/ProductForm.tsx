@@ -149,14 +149,14 @@ export function ProductForm({
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.max(1, q - 1))}
-              className="border-0 text-tertiary"
+              className="border-0 cursor-pointer text-tertiary"
             >
               −
             </button>
             <button
               type="button"
               onClick={() => setQuantity((q) => Math.min(10, q + 1))}
-              className="border-0 text-tertiary"
+              className="border-0 cursor-pointer text-tertiary"
             >
               +
             </button>

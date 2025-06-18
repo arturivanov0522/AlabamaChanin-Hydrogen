@@ -20,19 +20,30 @@ export interface CarouselProps {
 
 export function Carousel({title, items}: CarouselProps) {
   return (
-    <section className="relative pt-8 pb-24 px-4 mt-62 bg-lightgrey">
-      <Wheel className="absolute left-24 -top-32 w-48 h-48" />
+    <section className="relative px-4 pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24">
+      <Wheel className="absolute hidden w-48 h-48 left-24 -top-32 sm:block sm:w-24 sm:h-24 sm:-top-10 lg:w-48 lg:h-48 lg:-top-34" />
       {title && (
-        <h2 className="txt-title-caps text-center m-8 mb-12">{title}</h2>
+        <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">{title}</h2>
       )}
       <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
           config={{
-            slidesPerView: 2.2,
             centeredSlides: true,
             spaceBetween: 16,
             loop: true,
+            pagination: {
+              el: '.swiper-pagination',
+              clickable: true,
+            },            
+            breakpoints: {
+              0: {
+                slidesPerView: 1, // For mobile screens
+              },
+              1024: {
+                slidesPerView: 2.2, // For tablets and up
+              },
+            },            
           }}
           renderSlide={(item, idx) => (
             <div key={idx} className="m-auto max-w-[550px]">
@@ -42,11 +53,11 @@ export function Carousel({title, items}: CarouselProps) {
                   alt={item.image.altText || ''}
                   width={item.image.width}
                   height={item.image.height}
-                  className="w-full object-cover"
+                  className="object-cover w-full"
                 />
               )}
               {item.title && (
-                <h3 className="text-xl font-semibold mb-2 border-t border-secondary pt-8">
+                <h3 className="pt-8 mb-10 md:mb-2 sm:mb-2 text-[1.4rem] tracking-[.02em] md:text-xl border-t font-roman border-secondary">
                   {idx + 1}/{items.length} – {item.title}
                 </h3>
               )}
@@ -56,7 +67,7 @@ export function Carousel({title, items}: CarouselProps) {
                     data={item.text}
                     components={{
                       paragraph({node}) {
-                        return <p className="txt-sm">{node.children}</p>;
+                        return <p className="leading-[2.4rem] txt-sm">{node.children}</p>;
                       },
                     }}
                   />
@@ -65,6 +76,7 @@ export function Carousel({title, items}: CarouselProps) {
             </div>
           )}
         />
+        <div className="mt-4 swiper-pagination" />
       </div>
     </section>
   );

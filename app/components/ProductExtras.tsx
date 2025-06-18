@@ -89,23 +89,23 @@ export function ProductExtras() {
         )}
       </div>
       <div className="my-8">
-        {activeTab === 'related' && relatedProducts.length && (
+        {activeTab === 'related' && relatedProducts.length > 0 && (
           <div className="flex justify-center">
-            {relatedProducts.map((p) => (
+            {relatedProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'recent' && recentProducts.length && (
+        {activeTab === 'recent' && recentProducts.length > 0 && (
           <div className="flex justify-center">
-            {recentProducts.map((p) => (
+            {recentProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'material' && materialProducts.length && (
+        {activeTab === 'material' && materialProducts.length > 0 && (
           <div className="flex justify-center">
-            {materialProducts.map((p) => (
+            {materialProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>

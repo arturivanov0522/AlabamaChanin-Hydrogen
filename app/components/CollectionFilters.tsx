@@ -23,8 +23,6 @@ export default function CollectionFilters({
 
   const submit = useSubmit();
 
-  console.log()
-
   return (
     <div className="w-full max-w-full my-8 wrapper lg:mt-0">
       <button
@@ -54,8 +52,9 @@ export default function CollectionFilters({
           }`}
         >
           <div className={`${availableFilters.length > 3 ? 'gap-8' : 'gap-48'} flex flex-wrap w-full my-16 justify-evenly`}>
-            {availableFilters.map((filterGroup) => (
-              <div key={filterGroup.type} className="flex-1 p-2">
+            {availableFilters.map((filterGroup, index) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <div key={`${filterGroup.type}-${index}`} className="flex-1 p-2">
                 <h3 className="mb-16 txt-title-caps">{filterGroup.label}</h3>
                 <div className="flex flex-wrap gap-2">
                   {filterGroup.values.map((value) => (
