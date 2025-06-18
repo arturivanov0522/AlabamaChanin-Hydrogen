@@ -25,7 +25,7 @@ export function AddToCartButton({
           />
           <button
             type="submit"
-            className="w-full py-5 text-white bg-black border border-black txt-title-caps font-book"
+            className="w-full py-5 text-white bg-black border border-black cursor-pointer txt-title-caps font-book"
             onClick={onClick}
             disabled={disabled ?? fetcher.state !== 'idle'}
           >
