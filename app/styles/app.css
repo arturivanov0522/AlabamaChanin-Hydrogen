@@ -460,3 +460,22 @@ button.reset:hover:not(:has(> *)) {
 .account-logout {
   display: inline-block;
 }
+
+/*
+* --------------------------------------------------
+* Swiper Carousel Custom
+* --------------------------------------------------
+*/
+
+.swiper-pagination-bullet {
+  width: 3px !important;
+  height: 3px !important;
+  background-color: #d1d5db !important; /* Default gray (e.g., Tailwind's gray-300) */
+  opacity: 1 !important;
+  margin: 0 8px !important;
+  border-radius: 9999px !important;
+}
+
+.swiper-pagination-bullet-active {
+  background-color: #000000 !important; /* Black active dot */
+}
