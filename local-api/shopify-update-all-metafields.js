@@ -279,7 +279,7 @@ async function createCarouselItem({title, text, image}) {
 /**
  * Create a carousel metaobject with title and items fields.
  */
-async function createCarouselMetaobject(title, items) {
+async function createCarouselMetaobject(title, admin_title, items) {
   const mutation = `
     mutation createCarousel($input: MetaobjectCreateInput!) {
       metaobjectCreate(metaobject: $input) {
@@ -292,6 +292,7 @@ async function createCarouselMetaobject(title, items) {
       type: 'carousel',
       capabilities: {publishable: {status: 'ACTIVE'}},
       fields: [
+        {key: 'admin_title', value: admin_title},
         {key: 'title', value: title},
         {key: 'items', value: JSON.stringify(items)},
       ],
@@ -392,6 +393,13 @@ async function upsertMetafields(ownerId, metafieldsArray) {
       }
       if (mf.namespace === 'custom_fields' && mf.key === 'pdp_carousel_img') {
         carouselImgVal = mf.value;
+        continue;
+      }
+      if (
+        mf.namespace === 'custom_fields' &&
+        mf.key === 'pdp_content_carousel_title'
+      ) {
+        carouselTitleVal = mf.value;
         continue;
       }
       // // Handle feature_1_content
@@ -518,6 +526,7 @@ async function upsertMetafields(ownerId, metafieldsArray) {
       }
       // Create the carousel metaobject with items
       const carouselId = await createCarouselMetaobject(
+        carouselTitleVal,
         product.title,
         carouselItemIds,
       );
