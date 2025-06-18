@@ -117,7 +117,7 @@ export default function Collection() {
         />
       )}
 
-      <div className="my-11 md:grid md:grid-cols-2 md:my-24 lg:mt-20 lg:mb-34 wrapper mx-[7.5px] mb-[90px] md:mb-0">
+      <div className="my-11 md:grid md:grid-cols-2 md:my-24 lg:mt-20 lg:mb-34 wrapper mx-[7.5px] lg:mx-0 mb-[90px] md:mb-0">
         <h1
           className="sr-only"
           aria-label={`Alabama Chanin ${collection.title} Page`}
@@ -141,7 +141,7 @@ export default function Collection() {
           )}
         </h2>
 
-        <p className="text-[1.4rem] tracking-[.024rem] lg:pl-6 max-w-[480px] md:text-[1.6rem]">{collection.description}</p>
+        <p className="text-[1.6rem] tracking-[.024rem] lg:pl-6 max-w-[480px]">{collection.description}</p>
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>

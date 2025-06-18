@@ -182,8 +182,8 @@ export default function Product() {
   return (
     <>
       <div className="flex flex-col product wrapper lg:flex-row">
-        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row">
-          <div className="flex flex-col w-full lg:w-1/3 lg:pr-7">
+        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
+          <div className="flex flex-col w-full lg:w-1/3 lg:pr-8 xl:pr-12">
           
           {/* TODO: Carousel on mobile */}
             {/* {galleryImages?.length > 0 && (
@@ -224,12 +224,12 @@ export default function Product() {
               />
             ))}
           </div>
-          <div className="w-full lg:w-2/3 lg:pr-12">
+          <div className="w-full lg:w-2/3 lg:pr-10 xl:pr-14">
             <ProductImage image={selectedVariant?.image} />
           </div>
         </div>
-        <div className="flex-none w-full product-details lg:w-3/12">
-          <div className="py-5 pt-5 border-none lg:pt-0 lg:border-t border-secondary">
+        <div className="flex-none w-full product-details lg:w-[27%] xl:w-[20%]">
+          <div className="py-5 pt-5 border-t lg:pt-0 border-secondary lg:border-none">
             <h1 className="mb-1 font-roman text-[1.4rem]">{title}</h1>
             <ProductPrice
               price={selectedVariant?.price}
@@ -261,7 +261,7 @@ export default function Product() {
                       </span>
                       &nbsp;or&nbsp;
                     </span>
-                    <Link to="/contact" aria-label="Customer Care">
+                    <Link to="/pages/contact" aria-label="Customer Care">
                       <span className={`underline underline-offset-2`}>
                         Customer Care
                       </span>
@@ -271,7 +271,7 @@ export default function Product() {
               ) : (
                 <p className="txt-xs">
                   Questions about this item?{' '}
-                  <Link to="/contact" aria-label="Customer Care">
+                  <Link to="/pages/contact" aria-label="Customer Care">
                     <span className={`underline underline-offset-2`}>
                       Customer Care
                     </span>

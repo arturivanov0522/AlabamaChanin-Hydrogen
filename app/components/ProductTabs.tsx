@@ -31,7 +31,7 @@ export const ProductTabsFromDesc: React.FC<{
                   setActiveTab(key);
                 }
               }}
-              className={classNames('txt-title-caps text-11px lg:text-[1.1rem]', {
+              className={classNames('cursor-pointer txt-title-caps text-11px lg:text-[1.1rem]', {
                 'underline underline-offset-4': activeTab === key,
               })}
               aria-label={`Product information tab ${key}`}

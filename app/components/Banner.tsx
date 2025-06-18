@@ -87,7 +87,7 @@ export function Banner(props: BannerProps) {
       {text && (
         <figcaption
           className={classNames(
-            'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none',
+            'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none lg:bottom-0',
             isInverted ? 'text-black' : 'md:text-white text-black',
           )}
         >

@@ -55,7 +55,7 @@ export const Share: React.FC<Props> = (props) => {
           aria-label="Open social sharing menu"
           aria-controls="social-share"
           aria-expanded={menuOpen ? 'true' : 'false'}
-          className="txt-title-caps lg:text-[1.1rem]"
+          className="txt-title-caps lg:text-[1.1rem] cursor-pointer"
         >
           share <span>{menuOpen ? '–' : '+'}</span>
         </span>

@@ -133,11 +133,7 @@
   }
 
   p {
-    margin-top: 1rem;
-    margin-bottom: 1rem;
-    line-height: 2.6rem;
-    font-size: 1.6rem;
-    padding-bottom: 15px;
+    @apply my-[1rem] text-[1.4rem] xl:text-[1.6rem] pb-[10px] leading-[2.4rem] tracking-[.03em];
   }
 
   a {
