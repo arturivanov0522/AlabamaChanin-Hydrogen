@@ -31,7 +31,7 @@ export function Footer({
           >
             <BackToTop></BackToTop>
 
-            <div className="flex flex-col items-center my-10 lg:flex-row">
+            <div className="flex flex-col items-center my-10 lg:flex-wrap lg:flex-row">
               <Newsletter></Newsletter>
               {footer?.menu && header.shop.primaryDomain?.url && (
                 <FooterMenu

@@ -28,7 +28,7 @@ export default function CollectionFilters({
       <button
         type="button"
         onClick={toggleOpen}
-        className="flex w-full py-2 txt-title-caps items-center tracking-[.2em]"
+        className="flex w-full py-2 txt-title-caps items-center tracking-[.2em] cursor-pointer"
       >
         Filters
         <span

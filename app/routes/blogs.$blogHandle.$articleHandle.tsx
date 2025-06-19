@@ -73,8 +73,8 @@ export default function Article() {
   return (
     <div className="mb-24 article wrapper-sm">
       <h1 className="text-center txt-title-caps">
-        <span className="block mb-16">Press</span>
-        {title}
+        <span className="block mb-6">Press</span>
+        <span className="text-[1.6rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
         <div>
           {publishedDate} &middot; {author?.name}
         </div>
