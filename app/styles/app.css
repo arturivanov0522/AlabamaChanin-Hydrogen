@@ -479,3 +479,8 @@ button.reset:hover:not(:has(> *)) {
 .swiper-pagination-bullet-active {
   background-color: #000000 !important; /* Black active dot */
 }
+
+.swiper-slide.swiper-slide-active .slide-text-wrap {
+  opacity: 1;
+  pointer-events: auto;
+}

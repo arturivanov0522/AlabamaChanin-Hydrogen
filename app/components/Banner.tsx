@@ -111,7 +111,7 @@ export function Banner(props: BannerProps) {
                 },
                 heading({node}) {
                   const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                  return <Tag className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem]' : 'txt-xl'} mb-2 tracking-[.02em]`}>{node.children}</Tag>;
+                  return <Tag className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem]' : 'txt-xl sm:text-[2.25rem]'} mb-2 tracking-[.02em]`}>{node.children}</Tag>;
                 },
                 link({node}) {
                   return (

@@ -100,7 +100,7 @@ export default function Blog() {
         {blog.title}
       </h1>
       {menu ? (
-        <nav className="flex justify-center my-6 blog-menu">
+        <nav className="flex items-center justify-center my-12 blog-menu">
           {menu.items.map((item) => (
             <Link key={item.id} to={item.url} className="mx-6 txt-title-caps">
               {item.title}
@@ -117,8 +117,8 @@ export default function Blog() {
           ))}
         </nav>
       ) : (
-        <nav className="flex justify-center my-6 blog-tags-menu">
-          {tags.length > 0 && <Link to=".">All</Link>}
+        <nav className="flex items-center justify-center my-12 blog-tags-menu">
+          {tags.length > 0 && <Link className="mx-6 txt-title-caps" to=".">All</Link>}
           {tags.map((tag) => (
             <Link
               key={tag}
@@ -177,7 +177,7 @@ function ArticleItem({
     day: 'numeric',
   }).format(new Date(article.publishedAt!));
   return (
-    <div className="blog-article" key={article.id}>
+    <div className="sm:mb-18 blog-article" key={article.id}>
       <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
         {article.image && (
           <div className="blog-article-image">
@@ -190,8 +190,8 @@ function ArticleItem({
             />
           </div>
         )}
-        <h3>{article.title}</h3>
-        <small>{publishedAt}</small>
+        <h3 className="mt-6 mb-2 font-roman font-[1.6rem] leading-[2.6rem]">{article.title}</h3>
+        <small className="text-[1.1rem] tracking-[.04em] font-roman m-0">{publishedAt}</small>
       </Link>
     </div>
   );
