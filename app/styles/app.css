@@ -42,6 +42,11 @@ aside.from-right {
   right: calc(-1 * var(--aside-width));
 }
 
+.aside-mobile {
+  left: auto;
+  left: calc(-1 * var(--aside-width));
+}
+
 aside header {
   height: var(--header-height-drawer);
 }
@@ -120,6 +125,7 @@ aside li {
   pointer-events: auto;
   visibility: visible;
 }
+
 /* reveal aside */
 .overlay.expanded aside.from-left {
   transform: translateX(calc(var(--aside-width) * 1));
@@ -435,15 +441,6 @@ button.reset:hover:not(:has(> *)) {
   margin-bottom: 2rem;
 }
 
-.blog-article-image {
-  aspect-ratio: 3/2;
-  display: block;
-}
-
-.blog-article-image img {
-  height: 100%;
-}
-
 /*
 * --------------------------------------------------
 * routes/blog.$articlehandle.tsx
@@ -481,4 +478,9 @@ button.reset:hover:not(:has(> *)) {
 
 .swiper-pagination-bullet-active {
   background-color: #000000 !important; /* Black active dot */
+}
+
+.swiper-slide.swiper-slide-active .slide-text-wrap {
+  opacity: 1;
+  pointer-events: auto;
 }

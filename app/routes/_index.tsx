@@ -1,4 +1,4 @@
-import {useLoaderData, type MetaFunction} from '@remix-run/react';
+import { useLoaderData, type MetaFunction } from 'react-router';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {HOME_PAGE_SECTIONS_QUERY} from '~/graphql/PageQueries';
 import type {HomePageSectionsData, MetaobjectField} from '~/types/index';

@@ -71,6 +71,7 @@ export interface TwoBlockContentProps {
 
 export interface GridSimpleItem {
   title: string;
+  subtitle: string;
   image: Image;
   url: string;
 }

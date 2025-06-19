@@ -1,5 +1,5 @@
 import {Suspense, useState, useEffect} from 'react';
-import {Await, NavLink, useAsyncValue} from '@remix-run/react';
+import {Await, NavLink, useAsyncValue} from 'react-router';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -191,6 +191,7 @@ export function HeaderMenu({
             item.url.includes(primaryDomainUrl)
               ? new URL(item.url).pathname
               : item.url;
+          const isExternal = url.startsWith('http');
           const hasSubmenu = item.items && item.items.length > 0;
           return (
             <div
