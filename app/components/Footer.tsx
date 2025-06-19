@@ -1,5 +1,5 @@
 import {Suspense, useEffect, useState} from 'react';
-import {Await, NavLink} from '@remix-run/react';
+import { Await, NavLink } from 'react-router';
 import type {FooterQuery, HeaderQuery} from 'storefrontapi.generated';
 import classNames from 'classnames';
 import {Newsletter} from './Newsletter';
@@ -31,7 +31,7 @@ export function Footer({
           >
             <BackToTop></BackToTop>
 
-            <div className="flex flex-col items-center my-10 lg:flex-row">
+            <div className="flex flex-col items-center my-10 lg:flex-wrap lg:flex-row">
               <Newsletter></Newsletter>
               {footer?.menu && header.shop.primaryDomain?.url && (
                 <FooterMenu

@@ -1,4 +1,4 @@
-import {Link, useLoaderData} from '@remix-run/react';
+import { Link, useLoaderData } from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import type {ProductFragment} from 'storefrontapi.generated';
 import {useEffect, useState} from 'react';
@@ -60,12 +60,14 @@ export function ProductExtras() {
     );
   };
 
+  const buttonClasses = 'txt-title-caps tracking-[.12em] cursor-pointer';
+
   return (
-    <section className="my-2 md:my-32 wrapper">
+    <section className="mt-16 mb-2 md:my-32 wrapper">
       <div className="flex items-center justify-center gap-8">
         {relatedProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'related' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('related')}
           >
             Related Products
@@ -73,7 +75,7 @@ export function ProductExtras() {
         )}
         {recentProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'recent' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('recent')}
           >
             Recently Viewed
@@ -81,7 +83,7 @@ export function ProductExtras() {
         )}
         {materialProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'material' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('material')}
           >
             More in This Material

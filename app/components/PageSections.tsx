@@ -103,6 +103,7 @@ export function PageSections({sections, page}: {sections: any[], page: string}) 
               );
               return {
                 title: itemFields.title,
+                subtitle: itemFields.subtitle,
                 image: itemFields.image?.image,
                 url: itemFields.url,
               };

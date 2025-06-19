@@ -1,4 +1,4 @@
-import {Form, useSearchParams, useSubmit} from '@remix-run/react';
+import { Form, useSearchParams, useSubmit } from 'react-router';
 import {useState} from 'react';
 import {IconChevron} from '~/assets/icons';
 
@@ -28,7 +28,7 @@ export default function CollectionFilters({
       <button
         type="button"
         onClick={toggleOpen}
-        className="flex w-full py-2 txt-title-caps items-center tracking-[.2em]"
+        className="flex w-full py-2 txt-title-caps items-center tracking-[.2em] cursor-pointer"
       >
         Filters
         <span

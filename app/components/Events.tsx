@@ -1,4 +1,4 @@
-import {Link} from '@remix-run/react';
+import { Link } from 'react-router';
 import {RichText} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
 import {Image} from '@shopify/hydrogen';
@@ -20,7 +20,7 @@ export function Event({event}: {event: any}) {
   const imageData = fieldMap.image;
   const richTextData = fieldMap.text;
   return (
-    <div className="py-6 border-t border-secondary flex gap-4 first:pt-0 first:border-t-0 first:mt-0">
+    <div className="flex gap-4 py-6 border-t border-secondary first:pt-0 first:border-t-0 first:mt-0">
       <Image
         data={imageData}
         alt={imageData.altText || 'Event Image'}
@@ -35,7 +35,7 @@ export function Event({event}: {event: any}) {
           },
           paragraph({node}) {
             return (
-              <p className="txt-title-caps m-0 p-0 last:mt-auto">
+              <p className="p-0 m-0 txt-title-caps last:mt-auto">
                 {node.children}
               </p>
             );
@@ -43,7 +43,7 @@ export function Event({event}: {event: any}) {
           heading({node}) {
             const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
             return (
-              <Tag className="font-normal text-pretty mb-1">
+              <Tag className="mb-1 font-normal text-pretty sm:text-[1.2rem] sm:leading-[1.8rem] sm:mb-0">
                 {node.children}
               </Tag>
             );
@@ -52,7 +52,7 @@ export function Event({event}: {event: any}) {
             return (
               <a
                 href={node.url}
-                className="txt-title-caps flex items-center gap-2"
+                className="flex items-center gap-2 txt-title-caps"
               >
                 {node.children}
                 <IconArrow color={'dark'} aria-hidden="true" />
@@ -84,11 +84,11 @@ export function EventGroup({
     },
     heading({node}: any) {
       const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-      return <Tag className="txt-xl mb-4">{node.children}</Tag>;
+      return <Tag className="mb-4 txt-xl">{node.children}</Tag>;
     },
     link({node}: any) {
       return (
-        <a href={node.url} className="txt-title-caps flex items-center gap-2">
+        <a href={node.url} className="flex items-center gap-2 txt-title-caps">
           {node.children}
           <IconArrow color={'dark'} aria-hidden="true" />
         </a>
@@ -97,9 +97,9 @@ export function EventGroup({
   };
   return (
     <div className="event-group wrapper">
-      <div className="md:grid md:grid-cols-2 lg:gap-8 py-12 border-t border-secondary">
+      <div className="py-2 border-t md:grid md:grid-cols-2 lg:gap-8 lg:py-12 border-secondary">
         <div className="max-w-md">
-          <h3 className="txt-xl mb-4 mt-6 text-pretty">
+          <h3 className="mt-6 mb-4 txt-xl text-pretty">
             {title.includes(':') ? (
               <>
                 {title.split(':', 2)[0]}:

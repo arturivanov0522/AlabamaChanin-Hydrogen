@@ -1,12 +1,7 @@
 // TODO: add zoom
 
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {
-  Link,
-  useLoaderData,
-  type MetaFunction,
-  useRouteLoaderData,
-} from '@remix-run/react';
+import { Link, useLoaderData, type MetaFunction, useRouteLoaderData } from 'react-router';
 import type {RootLoader} from '~/root';
 import {
   getSelectedProductOptions,
@@ -322,6 +317,7 @@ export default function Product() {
             <Share
               title={product.title}
               imgToShare={product.selectedOrFirstAvailableVariant?.image?.url}
+              containerClassName="border-t border-b border-secondary"
             />
           )}
         </div>

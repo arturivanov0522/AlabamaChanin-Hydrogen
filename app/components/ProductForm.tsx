@@ -1,4 +1,4 @@
-import {Link, useNavigate} from '@remix-run/react';
+import { Link, useNavigate } from 'react-router';
 import {useState} from 'react';
 import {type MappedProductOptions} from '@shopify/hydrogen';
 import type {

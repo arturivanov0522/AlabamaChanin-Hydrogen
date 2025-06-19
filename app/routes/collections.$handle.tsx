@@ -1,5 +1,5 @@
 import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, Link, type MetaFunction} from '@remix-run/react';
+import { useLoaderData, Link, type MetaFunction } from 'react-router';
 import {
   getPaginationVariables,
   Image,
@@ -103,7 +103,7 @@ export default function Collection() {
 
   return (
     <div className="collection">
-      <div className="hidden md:block">
+      <div className="hidden lg:block">
         <CollectionFilters
           availableFilters={availableFilters}
           handle={currentCollectionHandle}
@@ -117,36 +117,45 @@ export default function Collection() {
         />
       )}
 
-      <div className="my-11 md:grid md:grid-cols-2 md:my-24 lg:mt-20 lg:mb-34 wrapper mx-[7.5px] lg:mx-0 mb-[90px] md:mb-0">
-        <h1
-          className="sr-only"
-          aria-label={`Alabama Chanin ${collection.title} Page`}
-        >
-          {collection.title}
-        </h1>
+      <div className="my-11 sm:grid sm:grid-cols-2 md:my-24 lg:mt-[50px] lg:mb-22 wrapper mx-[7.5px] lg:mx-0 mb-[35px]">
+        
+        <div>
+          <h1
+            className="sr-only"
+            aria-label={`Alabama Chanin ${collection.title} Page`}
+          >
+            {collection.title}
+          </h1>
 
-        <h2 className="mb-13 md:mb-3 txt-xl lg:text-[3.6rem]">
-          {collection.altTitle?.value ? (
-            collection.altTitle.value.includes(':') ? (
-              <>
-                {collection.altTitle.value.split(':')[0]}:
-                <br />
-                {collection.altTitle.value.split(':').slice(1).join(':').trim()}
-              </>
+          <h2 className="mb-13 md:mb-3 text-[1.7rem] sm:text-[2.2rem] lg:text-[2.5rem] xl:text-[3.6rem] xl:leading-[4.1rem]">
+            {collection.altTitle?.value ? (
+              collection.altTitle.value.includes(':') ? (
+                <>
+                  {collection.altTitle.value.split(':')[0]}:
+                  <br />
+                  {collection.altTitle.value.split(':').slice(1).join(':').trim()}
+                </>
+              ) : (
+                collection.altTitle.value
+              )
             ) : (
-              collection.altTitle.value
-            )
-          ) : (
-            collection.title
-          )}
-        </h2>
+              collection.title
+            )}
+          </h2>
+        </div>
 
-        <p className="text-[1.6rem] tracking-[.024rem] lg:pl-6 max-w-[480px]">{collection.description}</p>
+        {/* <p className="text-[1.6rem] tracking-[.024rem] lg:pl-6 max-w-[480px]">{collection.description}</p> */}
+        {collection.descriptionHtml && (
+          <div
+            className="collection-description text-[1.6rem] sm:text-[1.2rem] sm:leading-[1.8rem] tracking-[.024rem] lg:pl-6 max-w-[480px] lg:max-w-[400px] xl:max-w-[500px] sm:pl-[7%]"
+            dangerouslySetInnerHTML={{__html: collection.descriptionHtml || ''}}
+          />
+        )}
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="products-grid grid gap-x-8 gap-y-16 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12 px-[7.5px] md:px-initial"
+        resourcesClassName="products-grid grid gap-x-8 gap-y-16 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12 px-[20px] pb-20 md:px-initial xl:px-[30px]"
       >
         {({node: product, index}) => {
           return (
@@ -255,7 +264,7 @@ function ProductItem({
         })()}
       </div>
       <div className="pt-3 md:pt-5 font-secondary sm:h-30 md:h-35">
-        <h4 className="font-roman text-[1.4rem] tracking-[.04rem] lg:text-[1.6rem]">{product.title}</h4>
+        <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">{product.title}</h4>
         <small className="inline-block mt-1">
           <Money
             data={product.priceRange.minVariantPrice}
@@ -364,7 +373,7 @@ const COLLECTION_QUERY = `#graphql
       id
       handle
       title
-      description
+      descriptionHtml
       altTitle: metafield(namespace: "custom", key: "alt_title") {
         value
       }
