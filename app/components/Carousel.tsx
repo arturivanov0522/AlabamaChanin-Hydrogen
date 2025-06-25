@@ -16,6 +16,7 @@ export interface CarouselItem {
 export interface CarouselProps {
   title?: string;
   items: CarouselItem[];
+  loop: boolean;
 }
 
 export function Carousel({title, items}: CarouselProps) {

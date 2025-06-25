@@ -115,6 +115,12 @@ export default function Product() {
   const carouselTitle =
     carouselObj?.fields.find((f: any) => f.key === 'title')?.value || '';
 
+  // If there are fewer than 3 items, duplicate them for a continuous loop
+  const carouselDisplayItems =
+    carouselItems.length > 0 && carouselItems.length < 3
+      ? [...carouselItems, ...carouselItems]
+      : carouselItems;
+
   // Access global settings loaded at the root
   const {globalSettings} = useRouteLoaderData<RootLoader>('root');
 
@@ -319,9 +325,12 @@ export default function Product() {
         </div>
       </div>
 
-      {/* Render custom carousel if items exist */}
-      {carouselItems.length > 0 && (
-        <Carousel title={carouselTitle} items={carouselItems} />
+      {carouselDisplayItems.length > 0 && (
+        <Carousel
+          title={carouselTitle}
+          items={carouselDisplayItems}
+          loop={true}
+        />
       )}
 
       <ProductExtras />
