@@ -206,23 +206,37 @@ export default function Product() {
   return (
     <>
       <div className="flex flex-col product wrapper lg:flex-row">
-        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row">
-          <div className="flex flex-col w-full pr-12 lg:w-1/3">
-            {galleryImages.map((img) => (
+        <div className=" product-media">
+          <div className="relative flex flex-col justify-center w-full pb-16 lg:flex-row">
+            <div className="flex flex-col w-full lg:pr-12 lg:w-1/3">
+              {galleryImages.slice(0, 2).map((img) => (
+                <Image
+                  key={img.id}
+                  data={{
+                    url: img.url,
+                    width: img.width,
+                    altText: img.altText,
+                  }}
+                  className="pb-12"
+                />
+              ))}
+            </div>
+            <div className="w-full lg:pr-12 lg:w-2/3">
+              <ProductImage image={selectedVariant?.image} />
+            </div>
+          </div>
+          <div className="flex flex-col w-full lg:w-1/3">
+            {galleryImages.slice(2).map((img) => (
               <Image
                 key={img.id}
                 data={{
                   url: img.url,
                   width: img.width,
-
                   altText: img.altText,
                 }}
-                className="lg:pb-12"
+                className="pb-12 lg:pr-12"
               />
             ))}
-          </div>
-          <div className="w-full pr-12 lg:w-2/3">
-            <ProductImage image={selectedVariant?.image} />
           </div>
         </div>
         <div className="product-details w-full lg:w-[300px] flex-none">
