@@ -155,6 +155,10 @@
     @apply font-medium uppercase tracking-[.18em] text-[1.1rem] underline;
   }
 
+  .two-block-content.contact h2 {
+    @apply xl:!text-[3rem] xl:!font-book xl:!mb-20 xl:!tracking-normal;
+  }
+
   .two-block-content-right-column p {
     @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
   }
@@ -163,8 +167,41 @@
     @apply xl:text-[1.6rem];
   }
 
+  .two-block-content a {
+    @apply uppercase text-[1.1rem] font-medium tracking-[.14em];
+  }
+
+  .two-block-content p {
+    @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
+  }
+
+  .two-block-content.legal {
+    @apply bg-[#f7f7f7] lg:bg-white;
+  }
+
+  .two-block-content.legal h2 {
+    @apply !mt-0 !text-center !text-[1.8rem] !leading-[2.8rem] sm:!text-[1.2rem] sm:!leading-[3rem] !tracking-[.02em] !font-book px-[8%] sm:px-[0] lg:!text-left xl:!text-[3rem] xl:!leading-[4rem];
+  }
+
+  .site-map {
+    @apply sm:mt-5;
+  }
+
+  .site-map h3 {
+    @apply !text-[1.1rem] font-medium tracking-[.15em] mb-12;
+  }
+
+  .article,
+  .article p {
+    @apply text-[1.6rem] leading-[2.4rem];
+  }
+
   .header-submenu-item.active span {
     @apply underline underline-offset-[5px];
+  }
+
+  .event-description p {
+    @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
   }
 
   .slide-text a {

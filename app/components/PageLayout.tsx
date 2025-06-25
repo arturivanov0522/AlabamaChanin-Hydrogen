@@ -74,7 +74,7 @@ function SearchAside() {
   const queriesDatalistId = useId();
   return (
     <Aside type="search">
-      <div className="predictive-search wrapper">
+      <div className="predictive-search wrapper md:px-[30px]">
         <SearchFormPredictive>
           {({fetchResults, goToSearch, inputRef}) => (
             <div className="flex items-center gap-2">

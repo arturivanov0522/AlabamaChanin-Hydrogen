@@ -45,8 +45,9 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
   const index = articles.findIndex((a) => a.handle === articleHandle);
   const prevArticle = index > 0 ? articles[index - 1] : null;
   const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
+  const theActualBlogHandle = blogHandle;
 
-  return {article, prevArticle, nextArticle};
+  return {article, prevArticle, nextArticle, theActualBlogHandle};
 }
 
 /**
@@ -59,7 +60,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Article() {
-  const {article, prevArticle, nextArticle} = useLoaderData<typeof loader>();
+  const {article, prevArticle, nextArticle, theActualBlogHandle} = useLoaderData<typeof loader>();
   const {title, image, contentHtml, author} = article;
 
   const publishedDate = new Intl.DateTimeFormat('en-US', {
@@ -70,17 +71,25 @@ export default function Article() {
 
   const blogHandle = article.blog?.handle ?? 'press';
 
+
   return (
-    <div className="mb-24 article wrapper-sm">
-      <h1 className="text-center txt-title-caps">
-        <span className="block mb-6">Press</span>
-        <span className="text-[1.6rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
-        <div>
-          {publishedDate} &middot; {author?.name}
-        </div>
-      </h1>
+    <div className="mb-24 article wrapper-sm max-w-[1220px]">
+      <div className="my-4">
+        <Link to={`${theActualBlogHandle == 'press' ? '/blogs/press' : '/blogs/the-journal'}`} className="font-medium uppercase tracking-[.12em] text-[1.1rem]">
+          Back to {theActualBlogHandle == 'press' ? 'Press' : 'Journal'}
+        </Link>
+      </div>
 
       {image && <Image data={image} sizes="90vw" loading="eager" />}
+
+      <h1 className="text-left txt-title-caps font-book text-[1.9rem] tracking-normal mb-1">
+        <div className="text-[9px] tracking-normal font-light mb-3 antialiased">{publishedDate} &middot; {author?.name}</div>
+        {article.blog?.title &&
+          <span className="block mb-6">{article.blog?.title}</span>
+        }
+        <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
+      </h1>
+
       <div
         dangerouslySetInnerHTML={{__html: contentHtml}}
         className="article"

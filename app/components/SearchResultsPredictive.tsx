@@ -45,6 +45,8 @@ export function SearchResultsPredictive({
   const aside = useAside();
   const {term, inputRef, fetcher, total, items} = usePredictiveSearch();
 
+  const searchClasses = 'grid grid-cols-2 gap-10';
+
   /*
    * Utility that resets the search input
    */
@@ -88,9 +90,10 @@ function SearchResultsPredictiveArticles({
   if (!articles.length) return null;
 
   return (
-    <div className="predictive-search-result py-8" key="articles">
-      <h5>Articles</h5>
-      <ul>
+    <div className="py-4 mb-10 md:py-8 predictive-search-result" key="articles">
+      <h5 className="mb-6 text-[2.2rem] sm:hidden">Articles</h5>
+      <ul className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-3">
+        <li className="mb-6 text-[2.2rem] hidden sm:block lg:text-[2.5rem]">Articles</li>
         {articles.map((article) => {
           const articleUrl = urlWithTrackingParams({
             baseUrl: `/blogs/${article.blog.handle}/${article.handle}`,
@@ -105,12 +108,13 @@ function SearchResultsPredictiveArticles({
                   <Image
                     alt={article.image.altText ?? ''}
                     src={article.image.url}
-                    width={50}
-                    height={50}
+                    width={400}
+                    height={500}
+                    className="w-full"
                   />
                 )}
-                <div>
-                  <span>{article.title}</span>
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{article.title}</p>
                 </div>
               </Link>
             </li>
@@ -129,9 +133,10 @@ function SearchResultsPredictiveCollections({
   if (!collections.length) return null;
 
   return (
-    <div className="predictive-search-result" key="collections">
-      <h5>Collections</h5>
-      <ul>
+    <div className="py-4 mb-10 md:py-8 predictive-search-result" key="collections">
+      <h5 className="mb-6 text-[2.2rem] sm:hidden">Collections</h5>
+      <ul className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-3">
+        <li className="mb-6 text-[2.2rem] hidden sm:block lg:text-[2.5rem]">Collections</li>
         {collections.map((collection) => {
           const collectionUrl = urlWithTrackingParams({
             baseUrl: `/collections/${collection.handle}`,
@@ -146,12 +151,13 @@ function SearchResultsPredictiveCollections({
                   <Image
                     alt={collection.image.altText ?? ''}
                     src={collection.image.url}
-                    width={50}
-                    height={50}
+                    width={400}
+                    height={500}
+                    className="w-full"
                   />
                 )}
-                <div>
-                  <span>{collection.title}</span>
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{collection.title}</p>
                 </div>
               </Link>
             </li>
@@ -170,9 +176,10 @@ function SearchResultsPredictivePages({
   if (!pages.length) return null;
 
   return (
-    <div className="predictive-search-result" key="pages">
-      <h5>Pages</h5>
-      <ul>
+    <div className="py-4 mb-10 md:py-8 predictive-search-result" key="pages">
+      <h5 className="mb-6 text-[2.2rem] sm:hidden">Pages</h5>
+      <ul className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-3">
+        <li className="mb-6 text-[2.2rem] hidden sm:block lg:text-[2.5rem]">Pages</li>
         {pages.map((page) => {
           const pageUrl = urlWithTrackingParams({
             baseUrl: `/pages/${page.handle}`,
@@ -183,8 +190,8 @@ function SearchResultsPredictivePages({
           return (
             <li className="predictive-search-result-item" key={page.id}>
               <Link onClick={closeSearch} to={pageUrl}>
-                <div>
-                  <span>{page.title}</span>
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{page.title}</p>
                 </div>
               </Link>
             </li>
@@ -203,9 +210,10 @@ function SearchResultsPredictiveProducts({
   if (!products.length) return null;
 
   return (
-    <div className="predictive-search-result" key="products">
-      <h5>Products</h5>
-      <ul>
+    <div className="py-4 mb-10 md:py-8 predictive-search-result" key="products">
+      <h5 className="mb-6 text-[2.2rem] sm:hidden">Shop</h5>
+      <ul className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-3">
+        <li className="mb-6 text-[2.2rem] hidden sm:block lg:text-[2.5rem]">Shop</li>
         {products.map((product) => {
           const productUrl = urlWithTrackingParams({
             baseUrl: `/products/${product.handle}`,
@@ -222,13 +230,17 @@ function SearchResultsPredictiveProducts({
                   <Image
                     alt={image.altText ?? ''}
                     src={image.url}
-                    width={50}
-                    height={50}
+                    width={400}
+                    height={500}
+                    className="w-full"
                   />
                 )}
-                <div>
-                  <p>{product.title}</p>
-                  <small>{price && <Money data={price} />}</small>
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{product.title}</p>
+                  {price &&
+                    <small className="inline-block mt-0 font-medium text-[1.1rem] xl:text-[.8rem] lg:text-[1.1rem] leading-normal tracking-[.05em] lg:tracking-[.15em]"><Money data={price} /></small>
+                  }
+                  <div className="uppercase text-[#b5b9a0] font-medium text-[1.1rem] tracking-[.1em] mt-3 leading-normal">More Options</div>
                 </div>
               </Link>
             </li>

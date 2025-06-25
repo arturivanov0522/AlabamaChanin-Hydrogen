@@ -20,9 +20,9 @@ export function TwoBlockContent({
   let pageSpecificHeadingClasses = '';
   const containerClasses = 'two-block-content lg:flex px-8 xl:px-0 md:mt-20 md:mb-44 md:px-28';
   const containerLeftColumnClasses = 'text-center mb-15 mt-12 sm:mt-20 sm:mb-32 lg:w-[42%] lg:pr-[5%] lg:text-left lg:mb-0 lg:mt-0 xl:pr-0';
-  const containerLeftColumnTextClasses = 'px-[15%] lg:px-[0]';
+  const containerLeftColumnTextClasses = 'sm:px-[15%] lg:px-[0]';
   const containerRightColumnClasses = 'pb-3 sm:max-w-[475px] sm:mx-auto lg:pb-0 lg:w-[58%] lg:pr-[5%] lg:pl-[5%] xl:pl-[7.5%] xl:pr-[3%] xl:max-w-full';
-  const headingClasses = 'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem]'
+  const headingClasses = 'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem] font-medium'
   
   switch (page) {
     case 'About Alabama Chanin':
@@ -45,7 +45,22 @@ export function TwoBlockContent({
     case 'Project Threadways':
       pageSpecificLeftTextColumnClasses = '!px-[5%]';
       pageSpecificHeadingClasses = '';
-      break;      
+      break;  
+    case 'Contact':
+      pageSpecificContainerClasses = 'contact !px-[7.5px]';
+      pageSpecificLeftTextColumnClasses = 'text-left px-0 sm:px-[10%]';
+      pageSpecificHeadingClasses = 'uppercase text-[1.1rem] font-medium !tracking-[.14em] sm:text-left sm:mb-12 lg:mt-[10px] xl:!text-[1.1rem] xl:!leading-[1.6rem]';
+      break;
+    case 'Legal':
+      pageSpecificContainerClasses = 'legal mt-0 md:!mt-0 !mb-0 pb-12 lg:pb-20';
+      pageSpecificLeftColumnClasses = '!mt-0 pt-12 sm:pt-20';
+      pageSpecificLeftTextColumnClasses = 'text-left !mt-0';
+      pageSpecificRightColumnClasses = 'lg:pt-18';
+      pageSpecificHeadingClasses = 'text-left !text-[1.1rem] !tracking-[.14em]';
+      break;
+    case 'The Factory':
+      pageSpecificHeadingClasses = 'font-roman text-[2.2rem]';
+      break;
     default:
   }
 

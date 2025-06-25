@@ -39,9 +39,9 @@ function SearchResultsArticles({
   }
 
   return (
-    <div className="search-result">
-      <h2>Articles</h2>
-      <div>
+    <div className="mb-20 search-result">
+      <h5 className="mb-6 text-[2.2rem]">Articles</h5>
+      <div className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-14">
         {articles?.nodes?.map((article) => {
           const articleUrl = urlWithTrackingParams({
             baseUrl: `/blogs/${article.handle}`,
@@ -52,7 +52,9 @@ function SearchResultsArticles({
           return (
             <div className="search-results-item" key={article.id}>
               <Link prefetch="intent" to={articleUrl}>
-                {article.title}
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{article.title}</p>
+                </div>             
               </Link>
             </div>
           );
@@ -69,9 +71,9 @@ function SearchResultsPages({term, pages}: PartialSearchResult<'pages'>) {
   }
 
   return (
-    <div className="search-result">
-      <h2>Pages</h2>
-      <div>
+    <div className="mb-20 search-result">
+      <h5 className="mb-6 text-[2.2rem]">Pages</h5>
+      <div className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-14">
         {pages?.nodes?.map((page) => {
           const pageUrl = urlWithTrackingParams({
             baseUrl: `/pages/${page.handle}`,
@@ -82,7 +84,9 @@ function SearchResultsPages({term, pages}: PartialSearchResult<'pages'>) {
           return (
             <div className="search-results-item" key={page.id}>
               <Link prefetch="intent" to={pageUrl}>
-                {page.title}
+                <div className="mt-4">
+                  <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{page.title}</p>
+                </div>
               </Link>
             </div>
           );
@@ -102,8 +106,8 @@ function SearchResultsProducts({
   }
 
   return (
-    <div className="search-result">
-      <h2>Products</h2>
+    <div className="mb-20 search-result">
+      <h5 className="mb-6 text-[2.2rem]">Products</h5>
       <Pagination connection={products}>
         {({nodes, isLoading, NextLink, PreviousLink}) => {
           const ItemsMarkup = nodes.map((product) => {
@@ -120,11 +124,14 @@ function SearchResultsProducts({
               <div className="search-results-item" key={product.id}>
                 <Link prefetch="intent" to={productUrl}>
                   {image && (
-                    <Image data={image} alt={product.title} width={50} />
+                    <Image data={image} alt={product.title} width={450} />
                   )}
-                  <div>
-                    <p>{product.title}</p>
-                    <small>{price && <Money data={price} />}</small>
+                  <div className="mt-4">
+                    <p className="p-0 !mt-0 !mb-0 font-roman sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] leading-normal">{product.title}</p>
+                    {price &&
+                      <small className="inline-block mt-0 font-medium text-[1.1rem] xl:text-[.8rem] lg:text-[1.1rem] leading-normal tracking-[.05em] lg:tracking-[.15em]"><Money data={price} /></small>
+                    }
+                    <div className="uppercase text-[#b5b9a0] font-medium text-[1.1rem] tracking-[.1em] mt-3 leading-normal">More Options</div>
                   </div>
                 </Link>
               </div>
@@ -138,7 +145,7 @@ function SearchResultsProducts({
                   {isLoading ? 'Loading...' : <span>↑ Load previous</span>}
                 </PreviousLink>
               </div>
-              <div>
+              <div className="grid grid-cols-2 gap-y-6 gap-x-10 sm:gap-x-13 sm:gap-y-13 sm:grid-cols-3 lg:grid-cols-4 lg:gap-x-12 lg:gap-y-14">
                 {ItemsMarkup}
                 <br />
               </div>
