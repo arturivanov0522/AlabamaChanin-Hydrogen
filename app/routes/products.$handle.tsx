@@ -240,6 +240,18 @@ export default function Product() {
             <div className="pt-1 pb-7">
               {sizeGuides && Boolean(sizeGuides.length) ? (
                 <>
+                 {product.title == 'Project Threadways 2025 Symposium | Virtual Download' ? (
+                  <>
+                    <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about this item?
+                      <Link to="/pages/contact" aria-label="Customer Care">
+                        <span className={`underline underline-offset-2 ml-2`}>
+                          Customer Care
+                        </span>
+                      </Link>
+                    </p>
+                  </>
+                 ) : (
+                  <>
                   <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about Fit?</p>
                   <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
                     <span>
@@ -262,6 +274,9 @@ export default function Product() {
                       </span>
                     </Link>
                   </p>
+                  </>
+                 )}
+
                 </>
               ) : (
                 <p className="txt-xs">

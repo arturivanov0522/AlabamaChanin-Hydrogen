@@ -66,12 +66,11 @@ export function Aside({
       <Aside.Provider>
         <aside
           className={classNames(
-            'lg:max-w-[var(--aside-width)]',
-            'lg:min-w-[var(--aside-width)]',            
-            'md:max-w-[680px]',
-            'md:min-w-[680px]',
-            'max-w-[100vw]',
-            'min-w-[100vw]',
+            'w-full',
+            //'lg:max-w-[var(--aside-width)]',
+            'md:max-w-[1024px]',
+            'lg:max-w-[680px]',
+            'xl:max-w-[970px]',
             type === 'mobile' ? 'from-left' : 'from-right',
             `${classes}`
           )}

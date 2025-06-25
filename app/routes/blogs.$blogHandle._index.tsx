@@ -191,7 +191,7 @@ function ArticleItem({
           </div>
         )}
         <h3 className="mt-6 mb-2 font-roman font-[1.6rem] leading-[2.6rem]">{article.title}</h3>
-        <small className="text-[1.1rem] tracking-[.04em] font-roman m-0">{publishedAt}</small>
+        <small className="text-[1.1rem] tracking-[.08em] font-medium m-0 uppercase">{publishedAt}</small>
       </Link>
     </div>
   );

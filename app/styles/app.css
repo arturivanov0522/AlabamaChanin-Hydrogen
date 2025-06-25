@@ -72,7 +72,7 @@ aside header h2 {
   margin-top: 0;
 }
 
-aside p {
+/* aside p {
   margin: 0 0 0.35rem;
 }
 
@@ -82,7 +82,7 @@ aside p:last-child {
 
 aside li {
   margin-bottom: 0.125rem;
-}
+} */
 
 .overlay {
   background: rgba(0, 0, 0, 0.4);
@@ -264,6 +264,7 @@ button.reset:hover:not(:has(> *)) {
 */
 .predictive-search {
   height: calc(100vh - var(--header-height) - 40px);
+  height: 100vh;
   overflow-y: auto;
 }
 
@@ -279,15 +280,15 @@ button.reset:hover:not(:has(> *)) {
   border: 0;
 }
 
-.predictive-search-result {
+/* .predictive-search-result {
   margin-bottom: 2rem;
 }
 
 .predictive-search-result h5 {
   text-transform: uppercase;
-}
+} */
 
-.predictive-search-result-item {
+/* .predictive-search-result-item {
   margin-bottom: 0.5rem;
 }
 
@@ -299,9 +300,9 @@ button.reset:hover:not(:has(> *)) {
 .predictive-search-result-item a img {
   margin-right: 0.75rem;
   height: 100%;
-}
+} */
 
-.search-result {
+/* .search-result {
   margin-bottom: 1.5rem;
 }
 
@@ -314,7 +315,7 @@ button.reset:hover:not(:has(> *)) {
   flex: row;
   align-items: center;
   gap: 1rem;
-}
+} */
 
 /*
 * --------------------------------------------------
