@@ -26,13 +26,14 @@ export interface BannerProps {
   text?: string;
   /** Optional flag to invert colors */
   invertColor?: boolean | string;
+  page?: string;
 }
 
 /**
  * Renders a banner with optional media, title, and rich text content.
  */
 export function Banner(props: BannerProps) {
-  const {media, title, text, invertColor} = props;
+  const {media, title, text, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
 
   let href: string | undefined;
@@ -48,7 +49,7 @@ export function Banner(props: BannerProps) {
   const Wrapper: React.ElementType = href ? 'a' : 'section';
   const wrapperProps = {
     ...(href ? {href} : {}),
-    className: classNames(styles.banner, 'block', 'relative', 'mb-8'),
+    className: classNames(styles.banner, 'block', 'relative', 'mb-8 md:mb-12', `${page == 'About Alabama Chanin' ? 'md:pb-0 md:!mb-0' : ''} ${title == 'TWO DECADES OF HAND-CRAFTED DESIGN' ? 'pb-[60px]' : ''}`),
   };
 
   return (
@@ -71,11 +72,12 @@ export function Banner(props: BannerProps) {
       )}
 
       {title && !text && (
-        <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
+        <div className={`${page == 'About Alabama Chanin' ? '!bottom-[-51px] !top-[initial] md:!bottom-[initial] md:!top-[50%]' : ''} absolute inset-0 flex items-center justify-center px-4 text-center`}>
           <h2
             className={classNames(
               'txt-banner-title',
               isInverted ? 'text-black' : 'text-white',
+              page === 'About Alabama Chanin' ? '!text-black md:!text-white text-[1.8rem] max-w-[230px] md:max-w-[auto] md:text-[2.2rem] md:min-w-[490px]' : '',
             )}
           >
             {title}
@@ -85,7 +87,7 @@ export function Banner(props: BannerProps) {
       {text && (
         <figcaption
           className={classNames(
-            'md:absolute md:bottom-0 md:left-0 p-8 w-full leading-none',
+            'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none lg:bottom-0',
             isInverted ? 'text-black' : 'md:text-white text-black',
           )}
         >
@@ -109,20 +111,19 @@ export function Banner(props: BannerProps) {
                 },
                 heading({node}) {
                   const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                  return <Tag className="txt-xl">{node.children}</Tag>;
+                  return <Tag className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem]' : 'txt-xl sm:text-[2.25rem]'} mb-2 tracking-[.02em]`}>{node.children}</Tag>;
                 },
                 link({node}) {
                   return (
-                    <a
-                      href={node.url}
-                      className="flex items-center gap-4 txt-md"
+                    <span
+                      className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]"
                     >
                       {node.children}
                       <IconArrow
                         color={isInverted ? 'dark' : 'light'}
                         aria-hidden="true"
                       />
-                    </a>
+                    </span>
                   );
                 },
               }}

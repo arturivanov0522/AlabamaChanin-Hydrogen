@@ -4,6 +4,7 @@ import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import {CartLineItem} from '~/components/CartLineItem';
 import {CartSummary} from './CartSummary';
+import {IconArrow} from '~/assets/icons';
 
 export type CartLayout = 'page' | 'aside';
 
@@ -25,14 +26,14 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main ${withDiscount ? 'with-discount' : ''} wrapper`;
+  const className = `cart-main md:pt-12 ${withDiscount ? 'with-discount' : ''}`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
 
   return (
     <div className={className}>
       <CartEmpty hidden={linesCount} layout={layout} />
       <div className="cart-details">
-        <div aria-labelledby="cart-lines">
+        <div aria-labelledby="cart-lines" className="px-[18px]">
           <ul>
             {(cart?.lines?.nodes ?? []).map((line) => (
               <CartLineItem key={line.id} line={line} layout={layout} />
@@ -53,15 +54,13 @@ function CartEmpty({
 }) {
   const {close} = useAside();
   return (
-    <div hidden={hidden}>
-      <br />
-      <p>
-        Looks like you haven&rsquo;t added anything yet, let&rsquo;s get you
-        started!
-      </p>
-      <br />
+    <div hidden={hidden} className="px-[18px] mt-12">
+      <p className="p-0 m-0 !mt-6 !mb-3 tracking-[.01em]">You have no items in your bag.</p>
       <Link to="/collections" onClick={close} prefetch="viewport">
-        Continue shopping →
+        <span className="flex items-center gap-6 md:gap-4 txt-md tracking-[.15em]">
+          Shop Collection
+          <IconArrow color='dark' />
+        </span>
       </Link>
     </div>
   );

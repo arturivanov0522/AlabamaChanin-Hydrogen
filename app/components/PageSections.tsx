@@ -28,7 +28,7 @@ function extractMedia(fields: any[]): any[] {
   return [];
 }
 
-export function PageSections({sections}: {sections: any[]}) {
+export function PageSections({sections, page}: {sections: any[], page: string}) {
   return (
     <>
       {sections.map((section, idx) => {
@@ -70,6 +70,7 @@ export function PageSections({sections}: {sections: any[]}) {
                 title={fieldMap.title}
                 text={fieldMap.text}
                 invertColor={fieldMap.invert_color}
+                page={page}
               />
             );
           }
@@ -79,6 +80,7 @@ export function PageSections({sections}: {sections: any[]}) {
             return (
               <TwoBlockContent
                 key={idx}
+                page={page}
                 block1={fieldMap.block_1}
                 block2={fieldMap.block_2}
                 {...(block1Images.length > 0 ? {block1Images} : {})}
