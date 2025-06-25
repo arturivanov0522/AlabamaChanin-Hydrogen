@@ -26,7 +26,7 @@ export function TwoBlockContent({
   
   switch (page) {
     case 'About Alabama Chanin':
-      pageSpecificHeadingClasses = 'md:text-[3rem] md:leading-[3.8rem]';
+      pageSpecificHeadingClasses = 'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
       break;
     case 'Supply Chain':
       pageSpecificContainerClasses = '';

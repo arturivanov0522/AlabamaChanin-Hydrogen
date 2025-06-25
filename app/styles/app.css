@@ -485,3 +485,14 @@ button.reset:hover:not(:has(> *)) {
   opacity: 1;
   pointer-events: auto;
 }
+
+.swiper-pagination-pdp {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 10px;
+}
+
+.swiper-pagination-pdp .swiper-pagination-bullet {
+  width: 5px !important;
+  height: 5px !important;
+}
