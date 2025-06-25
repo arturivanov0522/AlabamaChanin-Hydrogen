@@ -162,6 +162,7 @@ export function PageSections({sections, page}: {sections: any[], page: string}) 
                 key={idx}
                 title={fieldMap.title}
                 items={carouselItems}
+                useArrows={true}
               />
             );
           }

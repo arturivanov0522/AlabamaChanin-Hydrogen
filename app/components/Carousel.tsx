@@ -1,6 +1,6 @@
 import {RichText} from '@shopify/hydrogen';
 import Swiper from './Swiper';
-import {Wheel} from '~/assets/icons';
+import {Wheel, IconArrow} from '~/assets/icons';
 
 export interface CarouselItem {
   title: string;
@@ -17,16 +17,17 @@ export interface CarouselProps {
   title?: string;
   items: CarouselItem[];
   loop: boolean;
+  useArrows: boolean;
 }
 
-export function Carousel({title, items}: CarouselProps) {
+export function Carousel({title, items, useArrows}: CarouselProps) {
   return (
-    <section className="relative px-4 pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24">
+    <section className="relative px-[20px] xl:px-[30px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24">
       <Wheel className="absolute hidden w-48 h-48 left-24 -top-32 sm:block sm:w-24 sm:h-24 sm:-top-10 lg:w-48 lg:h-48 lg:-top-34" />
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">{title}</h2>
       )}
-      <div className="flex space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+      <div className="relative flex pb-10 space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
         <Swiper
           items={items}
           config={{
@@ -35,7 +36,13 @@ export function Carousel({title, items}: CarouselProps) {
             pagination: {
               el: '.swiper-pagination',
               clickable: true,
-            },            
+            },
+            ...(useArrows && {
+              navigation: {
+                nextEl: '.swiper-button-next-custom',
+                prevEl: '.swiper-button-prev-custom',
+              },
+            }),
             breakpoints: {
               0: {
                 spaceBetween: 16,
@@ -68,7 +75,7 @@ export function Carousel({title, items}: CarouselProps) {
               )}
               <div className={`slide-text-wrap opacity-0 pointer-events-none`}>
                 {item.title && (
-                  <h3 className="pt-8 mb-10 md:mb-2 sm:mb-2 text-[1.4rem] tracking-[.02em] md:text-xl border-t font-roman border-secondary">
+                  <h3 className="pt-8 mb-8 md:mb-2 sm:mb-2 text-[1.4rem] tracking-[.02em] md:text-xl border-t font-roman border-secondary">
                     {idx + 1}/{items.length} – {item.title}
                   </h3>
                 )}
@@ -88,7 +95,13 @@ export function Carousel({title, items}: CarouselProps) {
             </div>
           )}
         />
-        <div className="mt-4 swiper-pagination" />
+        <div className="bottom-[-23px] w-full mt-4 swiper-pagination lg:hidden top-initial !m-0 block" />
+        {useArrows &&
+          <>
+            <div role="button" tabIndex={0} aria-label="previous slide" className="hidden lg:block cursor-pointer left-[20%] xl:left-[29%] z-[99] swiper-button-prev-custom absolute top-[33%] translate-y-[-50%] rotate-180"><IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" /></div>
+            <div role="button" tabIndex={0} aria-label="previous slide" className="hidden lg:block cursor-pointer right-[20%] xl:right-[29%] z-[99] swiper-button-next-custom absolute top-[33%] translate-y-[-50%]"><IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" /></div>
+          </>
+        }
       </div>
     </section>
   );
