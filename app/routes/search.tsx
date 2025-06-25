@@ -54,6 +54,7 @@ export default function SearchPage() {
                     placeholder="Search…"
                     ref={inputRef}
                     type="search"
+                    className="text-[1.6rem] leading-normal px-4"
                   />
                   &nbsp;
                   <button type="submit">Search</button>

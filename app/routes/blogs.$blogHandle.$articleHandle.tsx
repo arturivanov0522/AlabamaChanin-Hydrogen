@@ -2,6 +2,7 @@ import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import { useLoaderData, type MetaFunction, Link } from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {Share} from '~/components/Share';
+import {IconArrow} from '~/assets/icons';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.article.title ?? ''} article`}];
@@ -71,35 +72,56 @@ export default function Article() {
 
   const blogHandle = article.blog?.handle ?? 'press';
 
-
   return (
-    <div className="mb-24 article wrapper-sm max-w-[1220px]">
-      <div className="my-4">
-        <Link to={`${theActualBlogHandle == 'press' ? '/blogs/press' : '/blogs/the-journal'}`} className="font-medium uppercase tracking-[.12em] text-[1.1rem]">
-          Back to {theActualBlogHandle == 'press' ? 'Press' : 'Journal'}
-        </Link>
-      </div>
+    <div className={`${theActualBlogHandle == 'press' ? 'sm:px-[13%] lg:max-w-[860px] lg:px-[20px]' : 'px-[30px]'} mb-24 article wrapper-sm max-w-[1220px]`}>
+      
+      {theActualBlogHandle == 'the-journal' ? <div className="my-4"><Link to={`'/blogs/the-journal'}`} className="font-medium uppercase tracking-[.12em] text-[1.1rem]">Back to Journal</Link></div> : <div className="my-12 text-center"><span className="font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-10 inline-block">Press</span><h1 className="mt-12 mb-20 font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-20">{article.title}</h1></div>}
 
-      {image && <Image data={image} sizes="90vw" loading="eager" />}
+      {image && 
+        <div className="relative">
+          {prevArticle && (
+            <Link
+              to={`/blogs/${blogHandle}/${prevArticle.handle}`}
+              aria-label="Previous article"
+              className={`${theActualBlogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] left-[-50px] rotate-180 xl:left-[-140px]`}
+            >
+              <IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" />
+            </Link>
+          )}
+          <Image data={image} sizes="90vw" loading="eager" />
+          {nextArticle && (
+            <Link
+              to={`/blogs/${blogHandle}/${nextArticle.handle}`}
+              aria-label="Next article"
+              className={`${theActualBlogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] right-[-50px] xl:right-[-140px]`}
+            >
+               <IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" />
+            </Link>
+          )}
+        </div>
+      }
 
-      <h1 className="text-left txt-title-caps font-book text-[1.9rem] tracking-normal mb-1">
-        <div className="text-[9px] tracking-normal font-light mb-3 antialiased">{publishedDate} &middot; {author?.name}</div>
-        {article.blog?.title &&
-          <span className="block mb-6">{article.blog?.title}</span>
-        }
-        <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
-      </h1>
+      {theActualBlogHandle == 'the-journal' &&
+        <h1 className="text-left txt-title-caps font-book text-[1.9rem] tracking-normal mb-1">
+          <div className="text-[9px] tracking-normal font-light mb-3 antialiased">{publishedDate} &middot; {author?.name}</div>
+          {article.blog?.title &&
+            <span className="block mb-6">{article.blog?.title}</span>
+          }
+          <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
+        </h1>
+      }
 
       <div
         dangerouslySetInnerHTML={{__html: contentHtml}}
-        className="article"
+        className={`${theActualBlogHandle == 'press' ? 'mt-8 pt-8 border-t-1 border-t-gray-300 press-article' : 'journal-article'} article`}
       />
       <Share />
-      <div className="article-navigation">
+      <div className="flex justify-between mt-12 article-navigation">
         {prevArticle && (
           <Link
             to={`/blogs/${blogHandle}/${prevArticle.handle}`}
             aria-label="Previous article"
+            className="text-[1.3rem] leading-normal"
           >
             ← {prevArticle.title}
           </Link>
@@ -108,6 +130,7 @@ export default function Article() {
           <Link
             to={`/blogs/${blogHandle}/${nextArticle.handle}`}
             aria-label="Next article"
+            className="text-[1.3rem] leading-normal"
           >
             {nextArticle.title} →
           </Link>

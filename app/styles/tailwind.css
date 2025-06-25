@@ -196,6 +196,34 @@
     @apply text-[1.6rem] leading-[2.4rem];
   }
 
+  .press-article h1 {
+    @apply mb-4 font-roman;
+  }
+
+  .press-article h2 {
+    @apply text-[1.4rem] font-roman mb-6 lg:text-[1.6rem] leading-normal;
+  }
+
+  .press-article h3 {
+    @apply mb-6 font-roman;
+  }
+  
+  .press-article h4 {
+    @apply mb-6 font-roman;
+  }
+  
+  .press-article h5 {
+    @apply mb-6 font-roman;
+  }
+  
+  .press-article h6 {
+    @apply mb-6 font-roman;
+  }  
+
+  .journal-article p {
+    @apply text-[1.6rem] leading-[2.4rem] tracking-normal;
+  }
+
   .header-submenu-item.active span {
     @apply underline underline-offset-[5px];
   }
