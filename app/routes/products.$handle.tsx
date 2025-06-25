@@ -26,8 +26,9 @@ import {ProductTabsFromDesc} from '~/components/ProductTabs';
 import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
 import {ProductExtras} from '~/components/ProductExtras';
-import {useEffect} from 'react';
 import {Carousel} from '~/components/Carousel';
+import {useEffect, useState} from 'react';
+import Swiper from '../components/Swiper';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -203,11 +204,39 @@ export default function Product() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   }, [product]);
 
+
   return (
     <>
       <div className="flex flex-col product wrapper lg:flex-row">
-        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row">
-          <div className="flex flex-col w-full pr-12 lg:w-1/3">
+        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
+          <div className="flex flex-col w-full lg:w-1/3 lg:pr-8 xl:pr-12">
+          
+          {/* TODO: Carousel on mobile */}
+            {/* {galleryImages?.length > 0 && (
+              <Swiper
+                items={galleryImages}
+                config={{
+                  slidesPerView: 2.2,
+                  centeredSlides: true,
+                  spaceBetween: 16,
+                  loop: true,
+                }}
+                renderSlide={(item, idx) => (
+                  <div key={idx}>
+                    {item.image?.url && (
+                      <img
+                        src={item.image.url}
+                        alt={item.image.altText || ''}
+                        width={item.image.width}
+                        height={item.image.height}
+                        className="object-cover w-full"
+                      />
+                    )}
+                  </div>
+                )}
+              />
+            )} */}
+
             {galleryImages.map((img) => (
               <Image
                 key={img.id}
@@ -221,13 +250,13 @@ export default function Product() {
               />
             ))}
           </div>
-          <div className="w-full pr-12 lg:w-2/3">
+          <div className="w-full lg:w-2/3 lg:pr-10 xl:pr-14">
             <ProductImage image={selectedVariant?.image} />
           </div>
         </div>
-        <div className="product-details w-full lg:w-[300px] flex-none">
-          <div className="py-5 border-t border-secondary">
-            <h1 className="mb-2 font-roman">{title}</h1>
+        <div className="flex-none w-full product-details lg:w-[27%] xl:w-[20%]">
+          <div className="py-5 pt-5 border-t lg:pt-0 border-secondary lg:border-none">
+            <h1 className="mb-1 font-roman text-[1.4rem]">{title}</h1>
             <ProductPrice
               price={selectedVariant?.price}
               compareAtPrice={selectedVariant?.compareAtPrice}
@@ -239,11 +268,23 @@ export default function Product() {
           />
 
           {!donateEmbed && (
-            <div className="py-5">
+            <div className="pt-1 pb-7">
               {sizeGuides && Boolean(sizeGuides.length) ? (
                 <>
-                  <p className="txt-xs">Questions about Fit?</p>
-                  <p className="txt-xs">
+                 {product.title == 'Project Threadways 2025 Symposium | Virtual Download' ? (
+                  <>
+                    <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about this item?
+                      <Link to="/pages/contact" aria-label="Customer Care">
+                        <span className={`underline underline-offset-2 ml-2`}>
+                          Customer Care
+                        </span>
+                      </Link>
+                    </p>
+                  </>
+                 ) : (
+                  <>
+                  <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about Fit?</p>
+                  <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
                     <span>
                       View our{' '}
                       <span
@@ -258,17 +299,20 @@ export default function Product() {
                       </span>
                       &nbsp;or&nbsp;
                     </span>
-                    <Link to="/contact" aria-label="Customer Care">
+                    <Link to="/pages/contact" aria-label="Customer Care">
                       <span className={`underline underline-offset-2`}>
                         Customer Care
                       </span>
                     </Link>
                   </p>
+                  </>
+                 )}
+
                 </>
               ) : (
                 <p className="txt-xs">
                   Questions about this item?{' '}
-                  <Link to="/contact" aria-label="Customer Care">
+                  <Link to="/pages/contact" aria-label="Customer Care">
                     <span className={`underline underline-offset-2`}>
                       Customer Care
                     </span>
@@ -283,19 +327,19 @@ export default function Product() {
           )}
 
           <RichText
-            className="border-t border-secondary"
+            className="pt-2 pb-2 border-t border-secondary"
             data={globalSettings.product_contact_info!}
             components={{
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return <Tag className="mt-4 mb-2">{node.children}</Tag>;
+                return <Tag className="mt-4 lg:mt-3 mb-2 text-[1.4rem] lg:text-[1.2rem]">{node.children}</Tag>;
               },
               paragraph({node}) {
-                return <p className="m-0 txt-sm">{node.children}</p>;
+                return <p className="pb-2 m-0 txt-sm lg:text-[1.2rem]">{node.children}</p>;
               },
               link({node}) {
                 return (
-                  <a href={node.url} className="flex items-center gap-2">
+                  <a href={node.url} className="flex items-center gap-2 tracking-[.15em] text-[1.15rem] underline uppercase lg:text-[1.1rem]">
                     {node.children}
                     <IconArrow color="dark" aria-hidden="true" />
                   </a>

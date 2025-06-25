@@ -43,7 +43,7 @@ export const Share: React.FC<Props> = (props) => {
 
   return (
     <>
-      <div className={classNames('py-4', props.containerClassName)}>
+      <div className={classNames('pt-0 pb-4', props.containerClassName)}>
         <span
           onClick={() => setMenuOpen(!menuOpen)}
           onKeyUp={(e: any) => {
@@ -56,7 +56,7 @@ export const Share: React.FC<Props> = (props) => {
           aria-label="Open social sharing menu"
           aria-controls="social-share"
           aria-expanded={menuOpen ? 'true' : 'false'}
-          className="txt-title-caps"
+          className="txt-title-caps lg:text-[1.1rem] cursor-pointer"
         >
           share <span>{menuOpen ? '–' : '+'}</span>
         </span>
@@ -64,10 +64,10 @@ export const Share: React.FC<Props> = (props) => {
         <ul
           aria-hidden={menuOpen ? 'false' : 'true'}
           id="social-share"
-          className={`mt-4 ${menuOpen ? '' : 'hidden'}`}
+          className={`mt-0 ${menuOpen ? '' : 'hidden'}`}
         >
           {Object.entries(urls).map(([k, v]) => (
-            <li key={k} className={classNames(`block`)}>
+            <li key={k} className={classNames(`block mb-0 leading-normal`)}>
               <span
                 className={classNames(`txt-title-caps`)}
                 key={k}

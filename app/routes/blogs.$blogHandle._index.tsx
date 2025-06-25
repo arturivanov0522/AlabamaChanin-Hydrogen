@@ -8,6 +8,9 @@ import {
 import {Image, getPaginationVariables, RichText} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
+import {
+  IconArrow
+} from '~/assets/icons'
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.blog.title ?? ''} blog`}];
@@ -92,43 +95,50 @@ export default function Blog() {
     : [];
 
   return (
-    <div className="blog wrapper">
+    <div className="blog wrapper sm:px-[20px]">
+
       <h1
-        className="text-center sr-only txt-title-caps"
+        className={`${blog.title == 'The Journal' ? 'hidden' : ''} text-center txt-title-caps lg:mb-12`}
         aria-label={`Alabama Chanin ${blog.title} blog`}
       >
         {blog.title}
       </h1>
+
+
       {menu ? (
-        <nav className="flex justify-center my-6 blog-menu">
-          {menu.items.map((item) => (
-            <Link key={item.id} to={item.url} className="mx-6 txt-title-caps">
-              {item.title}
-            </Link>
-            // {item.items?.length > 0 && (
-            //   <ul>
-            //     {item.items.map((sub) => (
-            //       <li key={sub.id}>
-            //         <Link to={sub.url}>{sub.title}</Link>
-            //       </li>
-            //     ))}
-            //   </ul>
-            // )}
-          ))}
-        </nav>
+        <div className="max-w-full overflow-y-auto">
+          <nav className="flex items-center justify-center my-30 blog-menu lg:mt-8 lg:mb-16">
+            {menu.items.map((item) => (
+              <Link key={item.id} to={item.url} className="mx-4 mb-4 leading-normal text-center txt-title-caps lg:mx-10">
+                {item.title}
+              </Link>
+              // {item.items?.length > 0 && (
+              //   <ul>
+              //     {item.items.map((sub) => (
+              //       <li key={sub.id}>
+              //         <Link to={sub.url}>{sub.title}</Link>
+              //       </li>
+              //     ))}
+              //   </ul>
+              // )}
+            ))}
+          </nav>
+        </div>
       ) : (
-        <nav className="flex justify-center my-6 blog-tags-menu">
-          {tags.length > 0 && <Link to=".">All</Link>}
-          {tags.map((tag) => (
-            <Link
-              key={tag}
-              to={`?tag=${encodeURIComponent(tag)}`}
-              className="mx-6 txt-title-caps"
-            >
-              {tag}
-            </Link>
-          ))}
-        </nav>
+        tags.length > 0 && (
+          <nav className="flex items-center justify-center my-12 blog-tags-menu">
+            {tags.length > 0 && <Link className="mx-6 txt-title-caps" to=".">All</Link>}
+            {tags.map((tag) => (
+              <Link
+                key={tag}
+                to={`?tag=${encodeURIComponent(tag)}`}
+                className="mx-6 txt-title-caps"
+              >
+                {tag}
+              </Link>
+            ))}
+          </nav>
+        )
       )}
       {blog.metafield?.value && (
         <div className="text-center blog-richtext wrapper-xs">
@@ -177,7 +187,7 @@ function ArticleItem({
     day: 'numeric',
   }).format(new Date(article.publishedAt!));
   return (
-    <div className="blog-article" key={article.id}>
+    <div className={`${article.blog.handle == 'the-journal' ? 'journal-article' : 'press-article'} w-full sm:mb-18 blog-article`} key={article.id}>
       <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
         {article.image && (
           <div className="blog-article-image">
@@ -190,8 +200,19 @@ function ArticleItem({
             />
           </div>
         )}
-        <h3>{article.title}</h3>
-        <small>{publishedAt}</small>
+        <small className={`${article.blog.handle == 'press' ? 'hidden' : 'inline-block'} text-[.8rem] tracking-[.02em] m-0 mt-8 uppercase`}>{publishedAt}</small>
+        <h3 className={`${article.blog.handle == 'press' ? 'font-roman mt-6' : 'uppercase'} mb-1 font-[1.6rem] leading-[2.6rem]`}>{article.title}</h3>
+        <small className={`${article.blog.handle == 'press' ? '' : 'hidden'} text-[1.1rem] tracking-[.08em] font-medium m-0 uppercase`}>{publishedAt}</small>
+        {article.blog.handle == 'the-journal' &&
+          <div
+            dangerouslySetInnerHTML={{
+              __html: article.contentHtml.slice(0, 250) + '...Read On',
+            }}
+          />
+        }
+        <div className="mt-3">
+          {article.blog.handle == 'press' ? <span className="font-medium uppercase text-[1.1rem] tracking-[.14em] flex items-center gap-4">Go to article<IconArrow color='dark' aria-hidden="true" /></span> : <span className="text-[1.6rem] leading-normal tracking-[.02em] inline-block mt-2">Read More</span>}
+        </div>
       </Link>
     </div>
   );

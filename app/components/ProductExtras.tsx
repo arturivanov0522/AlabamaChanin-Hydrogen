@@ -50,8 +50,8 @@ export function ProductExtras() {
         {imageData ? (
           <Image data={imageData} width={200} />
         ) : (
-          <div className="w-48 h-48 bg-gray-100 flex items-center justify-center">
-            <span className="txt-sm text-gray-500">No image available</span>
+          <div className="flex items-center justify-center w-48 h-48 bg-gray-100">
+            <span className="text-gray-500 txt-sm">No image available</span>
           </div>
         )}
         <h4 className="mt-2 font-roman text-pretty">{p.title}</h4>
@@ -60,12 +60,14 @@ export function ProductExtras() {
     );
   };
 
+  const buttonClasses = 'txt-title-caps tracking-[.12em] cursor-pointer';
+
   return (
-    <section className="wrapper my-32">
+    <section className="mt-16 mb-2 md:my-32 wrapper">
       <div className="flex items-center justify-center gap-8">
         {relatedProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'related' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'related' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('related')}
           >
             Related Products
@@ -73,7 +75,7 @@ export function ProductExtras() {
         )}
         {recentProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'recent' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'recent' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('recent')}
           >
             Recently Viewed
@@ -81,7 +83,7 @@ export function ProductExtras() {
         )}
         {materialProducts.length > 0 && (
           <button
-            className={`txt-title-caps cursor-pointer ${activeTab === 'material' ? 'font-bold underline' : ''}`}
+            className={`${buttonClasses} ${activeTab === 'material' ? 'font-medium underline' : 'font-roman'}`}
             onClick={() => setActiveTab('material')}
           >
             More in This Material
@@ -89,23 +91,23 @@ export function ProductExtras() {
         )}
       </div>
       <div className="my-8">
-        {activeTab === 'related' && relatedProducts.length && (
+        {activeTab === 'related' && relatedProducts.length > 0 && (
           <div className="flex justify-center">
-            {relatedProducts.map((p) => (
+            {relatedProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'recent' && recentProducts.length && (
+        {activeTab === 'recent' && recentProducts.length > 0 && (
           <div className="flex justify-center">
-            {recentProducts.map((p) => (
+            {recentProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
-        {activeTab === 'material' && materialProducts.length && (
+        {activeTab === 'material' && materialProducts.length > 0 && (
           <div className="flex justify-center">
-            {materialProducts.map((p) => (
+            {materialProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>

@@ -46,15 +46,15 @@ export default function Page() {
 
   return (
     <div className="page">
-      <div className="page wrapper-sm py-12">
+      <div className="pb-12 pt-7 sm:pt-14 page wrapper-sm">
         <header>
           <h1 className="sr-only" aria-label="Alabama Chanin Site Map">
             {page.title}
           </h1>
         </header>
-        <div className="grid md:grid-cols-2 gap-20">
-          <h2 className="txt-lg">Let us help you find your way:</h2>
-          <div dangerouslySetInnerHTML={{__html: page.body}}></div>
+        <div className="grid gap-20 md:grid-cols-2 sm:px-[10%] lg:px-0">
+          <h2 className="text-center txt-lg text-[1.8rem] xl:text-left xl:text-[3rem] xl:leading-[4rem]">Let us help you find your way:</h2>
+          <div className="site-map" dangerouslySetInnerHTML={{__html: page.body}}></div>
         </div>
       </div>
     </div>
