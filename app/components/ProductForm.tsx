@@ -1,4 +1,4 @@
-import { Link, useNavigate } from 'react-router';
+import {Link, useNavigate} from 'react-router';
 import {useState} from 'react';
 import {type MappedProductOptions} from '@shopify/hydrogen';
 import type {
@@ -20,7 +20,6 @@ export function ProductForm({
   const navigate = useNavigate();
   const {open} = useAside();
   const [quantity, setQuantity] = useState<number>(1);
-  const [openOption, setOpenOption] = useState<string | null>(null);
 
   return (
     <div className="product-form">
@@ -33,12 +32,8 @@ export function ProductForm({
             className="py-5 border-t product-options border-secondary"
             key={option.name}
           >
-            <button className={`${
-                openOption === option.name ? 'open' : ''
-              } txt-title-caps tracking-[.15em] my-2 cursor-pointer flex justify-between w-full items-center`}
-              onClick={() =>
-                setOpenOption((prev) => (prev === option.name ? null : option.name))
-              }
+            <button
+              className={`txt-title-caps tracking-[.15em] my-2 cursor-pointer flex justify-between w-full items-center`}
             >
               <div>
                 {option.name}
@@ -48,16 +43,9 @@ export function ProductForm({
                     : ''}
                 </span>
               </div>
-              <div className={openOption === option.name ? 'rotate-180 transition-all' : ''}>
-                <IconChevron />
-              </div>
             </button>
- 
-            <div
-              className={`overflow-hidden transition-all duration-300 ease-in-out product-options-grid ${
-                openOption === option.name ? 'max-h-[40px]' : 'max-h-0'
-              }`}
-            >              
+
+            <div>
               <div className="mt-4 mb-2">
                 {option.optionValues.map((value) => {
                   const {
@@ -83,11 +71,9 @@ export function ProductForm({
                         preventScrollReset
                         replace
                         to={`/products/${handle}?${variantUriQuery}`}
-                        className={`product-options-item border pr-3 mr-8 py-2 lg:mr-9 border-none ${
+                        className={`product-options-item border pr-3 mr-4 py-2 border-none ${
                           selected ? 'opacity-100' : 'opacity-60'
-                        } ${
-                          exists && !selected ? ' link' : ''
-                        }`}
+                        } ${exists && !selected ? ' link' : ''}`}
                       >
                         <ProductOptionSwatch swatch={swatch} name={name} />
                       </Link>
@@ -101,11 +87,9 @@ export function ProductForm({
                     return (
                       <button
                         type="button"
-                        className={`product-options-item border pr-3 mr-8 py-2 lg:mr-9 border-none ${
+                        className={`product-options-item border pr-3 mr-4 py-2 border-none ${
                           selected ? 'opacity-100' : 'opacity-60'
-                        } ${
-                          exists && !selected ? ' link' : ''
-                        }`}
+                        } ${exists && !selected ? ' link' : ''}`}
                         key={option.name + name}
                         disabled={!exists}
                         onClick={() => {
@@ -198,7 +182,12 @@ function ProductOptionSwatch({
   const image = swatch?.image?.previewImage?.url;
   const color = swatch?.color;
 
-  if (!image && !color) return <span className="text-[1.3rem] md:text-xs font-book lg:!text-[1.1rem]">{name}</span>;
+  if (!image && !color)
+    return (
+      <span className="text-[1.3rem] md:text-xs font-book lg:!text-[1.1rem]">
+        {name}
+      </span>
+    );
 
   return (
     <div
