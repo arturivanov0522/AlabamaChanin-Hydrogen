@@ -103,10 +103,12 @@ export default function Collection() {
 
   return (
     <div className="collection">
-      <CollectionFilters
-        availableFilters={availableFilters}
-        handle={currentCollectionHandle}
-      />
+      <div className="hidden lg:block">
+        <CollectionFilters
+          availableFilters={availableFilters}
+          handle={currentCollectionHandle}
+        />
+      </div>
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -115,39 +117,45 @@ export default function Collection() {
         />
       )}
 
-      <div className="grid grid-cols-2 my-24 wrapper">
-        <h1
-          className="sr-only"
-          aria-label={`Alabama Chanin ${collection.title} Page`}
-        >
-          {collection.title}
-        </h1>
+      <div className="my-11 sm:grid sm:grid-cols-2 md:my-24 lg:mt-[50px] lg:mb-22 wrapper mx-[7.5px] lg:mx-0 mb-[35px]">
+        
+        <div>
+          <h1
+            className="sr-only"
+            aria-label={`Alabama Chanin ${collection.title} Page`}
+          >
+            {collection.title}
+          </h1>
 
-        <h2 className="txt-xl">
-          {collection.altTitle?.value ? (
-            collection.altTitle.value.includes(':') ? (
-              <>
-                {collection.altTitle.value.split(':')[0]}:
-                <br />
-                {collection.altTitle.value.split(':').slice(1).join(':').trim()}
-              </>
+          <h2 className="mb-13 md:mb-3 text-[1.7rem] sm:text-[2.2rem] lg:text-[2.5rem] xl:text-[3.6rem] xl:leading-[4.1rem]">
+            {collection.altTitle?.value ? (
+              collection.altTitle.value.includes(':') ? (
+                <>
+                  {collection.altTitle.value.split(':')[0]}:
+                  <br />
+                  {collection.altTitle.value.split(':').slice(1).join(':').trim()}
+                </>
+              ) : (
+                collection.altTitle.value
+              )
             ) : (
-              collection.altTitle.value
-            )
-          ) : (
-            collection.title
-          )}
-        </h2>
+              collection.title
+            )}
+          </h2>
+        </div>
 
-        <div
-          className="prose collection-description max-w-none"
-          dangerouslySetInnerHTML={{__html: collection.descriptionHtml ?? ''}}
-        />
+        {/* <p className="text-[1.6rem] tracking-[.024rem] lg:pl-6 max-w-[480px]">{collection.description}</p> */}
+        {collection.descriptionHtml && (
+          <div
+            className="collection-description text-[1.6rem] sm:text-[1.2rem] sm:leading-[1.8rem] tracking-[.024rem] lg:pl-6 max-w-[480px] lg:max-w-[400px] xl:max-w-[500px] sm:pl-[7%]"
+            dangerouslySetInnerHTML={{__html: collection.descriptionHtml || ''}}
+          />
+        )}
       </div>
 
       <PaginatedResourceSection<ProductItemFragment>
         connection={collection.products}
-        resourcesClassName="wrapper products-grid grid gap-4 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12"
+        resourcesClassName="products-grid grid gap-x-8 gap-y-16 grid-cols-2 md:gap-8 md:grid-cols-3 lg:gap-12 px-[20px] pb-20 md:px-initial xl:px-[30px]"
       >
         {({node: product, index}) => {
           return (
@@ -259,12 +267,12 @@ function ProductItem({
           ) : null;
         })()}
       </div>
-      <div className="pt-5 font-secondary sm:h-30 md:h-35">
-        <h4 className="font-roman">{product.title}</h4>
-        <small>
+      <div className="pt-3 md:pt-5 font-secondary sm:h-30 md:h-35">
+        <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">{product.title}</h4>
+        <small className="inline-block mt-1">
           <Money
             data={product.priceRange.minVariantPrice}
-            className="txt-title-caps"
+            className="txt-title-caps lg:text-[1.1rem]"
           />
         </small>
       </div>
