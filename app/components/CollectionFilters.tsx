@@ -24,15 +24,15 @@ export default function CollectionFilters({
   const submit = useSubmit();
 
   return (
-    <div className="w-full max-w-full wrapper my-8">
+    <div className="w-full max-w-full my-8 wrapper lg:mt-0">
       <button
         type="button"
         onClick={toggleOpen}
-        className="flex w-full py-2 txt-title-caps items-center"
+        className="flex w-full py-2 txt-title-caps items-center tracking-[.2em] cursor-pointer"
       >
         Filters
         <span
-          className={`transform transition-transform duration-200 ml-2 ${
+          className={`transform transition-transform duration-200 ml-4 ${
             open ? 'rotate-180' : ''
           }`}
         >
@@ -51,15 +51,16 @@ export default function CollectionFilters({
             open ? 'max-h-[1000px]' : 'max-h-0'
           }`}
         >
-          <div className="flex flex-wrap w-full justify-evenly gap-48 my-16">
-            {availableFilters.map((filterGroup) => (
-              <div key={filterGroup.type} className="flex-1 p-2">
-                <h3 className="txt-title-caps mb-16">{filterGroup.label}</h3>
+          <div className={`${availableFilters.length > 3 ? 'gap-8' : 'gap-48'} flex flex-wrap w-full my-16 justify-evenly`}>
+            {availableFilters.map((filterGroup, index) => (
+              // eslint-disable-next-line react/no-array-index-key
+              <div key={`${filterGroup.type}-${index}`} className="flex-1 p-2">
+                <h3 className="mb-16 txt-title-caps">{filterGroup.label}</h3>
                 <div className="flex flex-wrap gap-2">
                   {filterGroup.values.map((value) => (
                     <label
                       key={value.input}
-                      className="flex w-full mb-1 leading-normal cursor-pointer"
+                      className="flex w-full mb-0 leading-normal cursor-pointer"
                     >
                       <input
                         type="checkbox"

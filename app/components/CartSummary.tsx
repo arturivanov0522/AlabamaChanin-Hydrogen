@@ -11,17 +11,15 @@ type CartSummaryProps = {
 
 export function CartSummary({cart, layout}: CartSummaryProps) {
   const className =
-    layout === 'page' ? 'cart-summary-page' : 'cart-summary-aside';
+    layout === 'page' ? 'cart-summary-page' : 'cart-summary-aside px-6';
 
   return (
     <div aria-labelledby="cart-summary" className={className}>
-      <p>
-        Please update bag here. Changes cannot be made during the checkout
-        process. Shipping reflects transit time only.
-      </p>
-      <dl className="flex justify-between cart-subtotal">
-        <dt>Subtotal</dt>
-        <dd>
+      <p className="font-book text-[.76em] tracking-[.02em] leading-normal">Please update bag here. Changes cannot be made during the checkout process.<br/>Shipping reflects transit time only.</p>
+      {/* <h4>Totals</h4> */}
+      <dl className="pb-5 mb-7 border-b-1 border-b-[#ebebeb] flex justify-between font-medium tracking-[.07em] uppercase cart-subtotal text-[.74em]">
+        <dt className="tracking-[.17em]">Subtotal:</dt>
+        <dd className="font-book">
           {cart.cost?.subtotalAmount?.amount ? (
             <Money data={cart.cost?.subtotalAmount} />
           ) : (
@@ -29,8 +27,8 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
           )}
         </dd>
       </dl>
-      <CartDiscounts discountCodes={cart.discountCodes} />
-      <CartGiftCard giftCardCodes={cart.appliedGiftCards} />
+      {/* <CartDiscounts discountCodes={cart.discountCodes} /> */}
+      {/* <CartGiftCard giftCardCodes={cart.appliedGiftCards} /> */}
       <CartCheckoutActions checkoutUrl={cart.checkoutUrl} />
     </div>
   );
@@ -40,13 +38,8 @@ function CartCheckoutActions({checkoutUrl}: {checkoutUrl?: string}) {
 
   return (
     <div>
-      <a
-        href={checkoutUrl}
-        target="_self"
-        className="mt-6 btn-primary txt-title-caps"
-      >
-        Checkout
-      </a>
+      <a href={checkoutUrl} target="_self" className="flex justify-center w-full py-5 tracking-widest text-white text-[.75em] uppercase bg-black">Checkout</a>
+      <br />
     </div>
   );
 }

@@ -52,24 +52,24 @@ export default function Page() {
 
   return (
     <div className="page">
-      <div className="page wrapper-sm py-12">
+      <div className="hidden py-12 page wrapper-sm">
         <header>
           <h1 className="sr-only" aria-label="Alabama Chanin Donate Page">
             {page.title}
           </h1>
         </header>
-        <div className="grid md:grid-cols-2 gap-20">
+        <div className="grid gap-20 md:grid-cols-2">
           {/* <main dangerouslySetInnerHTML={{__html: contentHtml}} /> */}
           {imageTag && (
             <div
-              className="page-image my-24"
+              className="my-24 page-image"
               dangerouslySetInnerHTML={{__html: imageTag}}
             />
           )}
         </div>
       </div>
       <div className="wrapper">
-        <PageSections sections={sections} />
+        <PageSections sections={sections} page={page.title} />
       </div>
     </div>
   );
