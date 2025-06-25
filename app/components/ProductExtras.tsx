@@ -46,24 +46,24 @@ export function ProductExtras() {
   const ProductCardSimple = ({p}: {p: any}) => {
     const imageData = p.featuredImage ?? p.images?.nodes?.[0];
     return (
-      <Link to={`/products/${p.handle}`} className="block p-4 max-w-[220px]">
+      <Link to={`/products/${p.handle}`} className="block max-w-[340px] w-full">
         {imageData ? (
-          <Image data={imageData} width={200} />
+          <Image data={imageData} width={400} className="w-full" />
         ) : (
           <div className="flex items-center justify-center w-48 h-48 bg-gray-100">
             <span className="text-gray-500 txt-sm">No image available</span>
           </div>
         )}
-        <h4 className="mt-2 font-roman text-pretty">{p.title}</h4>
-        <Money className="txt-title-caps" data={p.priceRange.minVariantPrice} />
+        <h4 className="mt-4 font-roman text-pretty text-[1.4rem] leading-[1.8rem] tracking-[.05em]">{p.title}</h4>
+        <Money className="mt-3 txt-title-caps" data={p.priceRange.minVariantPrice} />
       </Link>
     );
   };
 
-  const buttonClasses = 'txt-title-caps tracking-[.12em] cursor-pointer';
+  const buttonClasses = 'txt-title-caps tracking-[.16em] cursor-pointer';
 
   return (
-    <section className="mt-16 mb-2 md:my-32 wrapper">
+    <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
       <div className="flex items-center justify-center gap-8">
         {relatedProducts.length > 0 && (
           <button
@@ -92,21 +92,21 @@ export function ProductExtras() {
       </div>
       <div className="my-8">
         {activeTab === 'related' && relatedProducts.length > 0 && (
-          <div className="flex justify-center">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
             {relatedProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'recent' && recentProducts.length > 0 && (
-          <div className="flex justify-center">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-18 sm:grid-cols-3">
             {recentProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'material' && materialProducts.length > 0 && (
-          <div className="flex justify-center">
+          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
             {materialProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}

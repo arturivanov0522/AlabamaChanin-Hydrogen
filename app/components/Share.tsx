@@ -43,7 +43,7 @@ export const Share: React.FC<Props> = (props) => {
 
   return (
     <>
-      <div className={classNames('pt-0 pb-4', props.containerClassName)}>
+      <div className={classNames('pt-4 pb-4', props.containerClassName)}>
         <span
           onClick={() => setMenuOpen(!menuOpen)}
           onKeyUp={(e: any) => {

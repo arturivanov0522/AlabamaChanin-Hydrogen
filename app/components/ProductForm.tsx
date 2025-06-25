@@ -113,7 +113,7 @@ export function ProductForm({
       })}
       <div className="items-center py-4 border-t md:py-5 product-quantity border-secondary">
         <div className="flex items-center space-x-2">
-          <label htmlFor="quantity" className="mr-6 lg:mr-0 txt-title-caps">
+          <label htmlFor="quantity" className="mr-1 lg:mr-0 txt-title-caps">
             Qty:
           </label>
           <input

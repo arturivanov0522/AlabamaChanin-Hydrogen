@@ -206,7 +206,7 @@ export function HeaderMenu({
                   'relative',
                   'inline-block',
                   'align-middle',
-                  viewport === 'desktop' ? 'px-[12px] py-[15px]' : 'py-[9px] px-[15px]'
+                  viewport === 'desktop' ? 'px-[12px] py-[15px]' : 'py-[10px] px-[15px]'
                 )}
                 end
                 onClick={close}
@@ -260,7 +260,7 @@ export function HeaderMenu({
                       return isSpacer ? (
                         <div
                           key={subItem.id}
-                          className="relative left-[-15px] lg:left-0 mb-4 font-semibold mt-7 lg:mt-12 header-submenu-heading"
+                          className="relative left-[-15px] lg:left-0 mb-4 font-medium mt-7 lg:mt-12 header-submenu-heading"
                         >
                           {title}
                         </div>
@@ -294,15 +294,15 @@ export function HeaderMenu({
 
       {viewport === 'mobile' && (
         <div
-          className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-8 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
+          className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-10 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
         >
-          <p className={classNames(`uppercase tracking-xl text-[11px] p-0 m-0 leading-normal`)}>
+          <p className={classNames(`uppercase tracking-xl text-[11px] p-0 m-0 mb-1 leading-normal`)}>
             Speak with a stylist
           </p>
-          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
+          <p className={classNames(`lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`)}>
             Monday - Friday 8:00 am - 5:00 pm CT
           </p>
-          <p className={classNames(`lg:text-base font-book text-[12px] tracking-[.02em] p-0 m-0 leading-normal`)}>
+          <p className={classNames(`lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`)}>
             Email us anytime:{' '}
             <a href="mailto:office@alabamachanin.com">
               office@alabamachanin.com

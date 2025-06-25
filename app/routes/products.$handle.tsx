@@ -204,58 +204,73 @@ export default function Product() {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(updated));
   }, [product]);
 
-
   return (
     <>
-      <div className="flex flex-col product wrapper lg:flex-row">
-        <div className="relative flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
-          <div className="flex flex-col w-full lg:w-1/3 lg:pr-8 xl:pr-12">
-          
-          {/* TODO: Carousel on mobile */}
-            {/* {galleryImages?.length > 0 && (
-              <Swiper
-                items={galleryImages}
-                config={{
-                  slidesPerView: 2.2,
-                  centeredSlides: true,
-                  spaceBetween: 16,
-                  loop: true,
-                }}
-                renderSlide={(item, idx) => (
-                  <div key={idx}>
-                    {item.image?.url && (
-                      <img
-                        src={item.image.url}
-                        alt={item.image.altText || ''}
-                        width={item.image.width}
-                        height={item.image.height}
-                        className="object-cover w-full"
-                      />
-                    )}
-                  </div>
-                )}
-              />
-            )} */}
 
+      <div className="lg:hidden">
+        {galleryImages?.length > 0 && (
+          <Swiper
+            items={galleryImages}
+            extraImage={selectedVariant?.image}
+            config={{
+              centeredSlides: true,
+              loop: true,
+              pagination: {
+                el: '.swiper-pagination-pdp',
+                clickable: true,
+              },
+              breakpoints: {
+                  0: {
+                    spaceBetween: 20,
+                    slidesPerView: 1.5, // For mobile screens
+                  },
+                  768: {
+                    slidesPerView: 1.75, // For tablets and up
+                    spaceBetween: 120,
+                  }
+                }
+            }}
+            renderSlide={(item, idx) => (
+              <div key={idx}>
+                {item.url && (
+                  <img
+                    src={item.url}
+                    alt={item.altText || ''}
+                    width={item.width}
+                    height={item.height}
+                    className="object-cover w-full"
+                  />
+                )}
+              </div>
+            )}
+          />
+        )}
+        <div className="mt-4 swiper-pagination-pdp" />
+      </div>
+
+
+      <div className="flex flex-col product wrapper lg:flex-row px-[20px]">
+        <div className="hidden relative lg:flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
+          <div className="flex flex-col w-full lg:w-1/3 lg:pr-8 xl:pr-12">
             {galleryImages.map((img) => (
               <Image
                 key={img.id}
                 data={{
                   url: img.url,
                   width: img.width,
-
                   altText: img.altText,
                 }}
                 className="lg:pb-12"
               />
             ))}
           </div>
+
           <div className="w-full lg:w-2/3 lg:pr-10 xl:pr-14">
             <ProductImage image={selectedVariant?.image} />
           </div>
         </div>
         <div className="flex-none w-full product-details lg:w-[27%] xl:w-[20%]">
-          <div className="py-5 pt-5 border-t lg:pt-0 border-secondary lg:border-none">
+          <div className="py-6 pt-6 border-t lg:pt-0 border-secondary lg:border-none">
             <h1 className="mb-1 font-roman text-[1.4rem]">{title}</h1>
             <ProductPrice
               price={selectedVariant?.price}
@@ -339,7 +354,7 @@ export default function Product() {
               },
               link({node}) {
                 return (
-                  <a href={node.url} className="flex items-center gap-2 tracking-[.15em] text-[1.15rem] underline uppercase lg:text-[1.1rem]">
+                  <a href={node.url} className="flex items-center gap-2 tracking-[.15em] text-[1.1rem] underline uppercase lg:text-[1.1rem]">
                     {node.children}
                     <IconArrow color="dark" aria-hidden="true" />
                   </a>
