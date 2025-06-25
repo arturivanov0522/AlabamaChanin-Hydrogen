@@ -61,6 +61,7 @@ export function ProductExtras() {
   };
 
   const buttonClasses = 'txt-title-caps tracking-[.16em] cursor-pointer';
+  const tabClasses = 'grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-[88%] lg:max-w-[48%] mx-auto';
 
   return (
     <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
@@ -92,21 +93,21 @@ export function ProductExtras() {
       </div>
       <div className="my-8">
         {activeTab === 'related' && relatedProducts.length > 0 && (
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
+          <div className={tabClasses}>
             {relatedProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'recent' && recentProducts.length > 0 && (
-          <div className="grid grid-cols-2 gap-x-8 gap-y-18 sm:grid-cols-3">
+          <div className={tabClasses}>
             {recentProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'material' && materialProducts.length > 0 && (
-          <div className="grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3">
+          <div className={tabClasses}>
             {materialProducts.map((p:any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
