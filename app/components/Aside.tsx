@@ -67,11 +67,10 @@ export function Aside({
         <aside
           className={classNames(
             'w-full',
-            //'lg:max-w-[var(--aside-width)]',
-            'md:max-w-[1024px]',
+            type === 'search' ? 'max-w-full' : 'max-w-[420px]',
             'lg:max-w-[680px]',
             'xl:max-w-[970px]',
-            type === 'mobile' ? 'from-left' : 'from-right',
+            type === 'mobile' ? 'from-left md:max-w-[380px]' : 'from-right md:max-w-[1024px]',
             `${classes}`
           )}
         >
