@@ -35,6 +35,12 @@ export default {
 
       const response = await handleRequest(request);
 
+      // Extend Content Security Policy to allow video media from alabamachanin CDN
+      response.headers.set(
+        'Content-Security-Policy',
+        "default-src 'self' https://cdn.shopify.com https://shopify.com; media-src 'self' https://shop.alabamachanin.com; img-src 'self' https://cdn.shopify.com https://shop.alabamachanin.com;",
+      );
+
       if (appLoadContext.session.isPending) {
         response.headers.set(
           'Set-Cookie',
