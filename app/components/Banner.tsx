@@ -1,4 +1,4 @@
-import React from 'react';
+import React, {useRef, useEffect} from 'react';
 import classNames from 'classnames';
 import styles from '~/styles/banner.module.css';
 import {RichText, Image} from '@shopify/hydrogen';
@@ -34,6 +34,16 @@ export interface BannerProps {
  */
 export function Banner(props: BannerProps) {
   const {media, title, text, invertColor, page} = props;
+  const videoRef = useRef<HTMLVideoElement>(null);
+
+  useEffect(() => {
+    if (videoRef.current) {
+      videoRef.current.load();
+      videoRef.current.play().catch((error) => {
+        console.error('Failed to play video:', error);
+      });
+    }
+  }, [media.sources]);
   const isInverted = invertColor === true || invertColor === 'true';
 
   let href: string | undefined;
@@ -65,12 +75,15 @@ export function Banner(props: BannerProps) {
           <Image className="w-full" data={media.image!} sizes="100vw" />
         ) : (
           <video
+            ref={videoRef}
             className={classNames(styles.bannerImg, `w-full`)}
             muted
             playsInline
             autoPlay
             loop
             controls
+            preload="auto"
+            crossOrigin="anonymous"
           >
             {media.sources?.map((source, index) => (
               <source key={index} src={source.url} type={source.mimeType} />
