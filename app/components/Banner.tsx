@@ -1,7 +1,7 @@
 import React, {useRef, useEffect} from 'react';
 import classNames from 'classnames';
 import styles from '~/styles/banner.module.css';
-import {RichText, Image} from '@shopify/hydrogen';
+import {RichText, Image, Video} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
 import {findFirstLink} from '~/lib/utils';
 
@@ -74,22 +74,14 @@ export function Banner(props: BannerProps) {
         {media.__typename === 'MediaImage' ? (
           <Image className="w-full" data={media.image!} sizes="100vw" />
         ) : (
-          <video
-            ref={videoRef}
-            className={classNames(styles.bannerImg, `w-full`)}
-            muted
-            playsInline
-            autoPlay
-            loop
+          <Video
+            data={media}
+            className={classNames(styles.bannerImg, 'w-full')}
             controls
-            preload="auto"
-            crossOrigin="anonymous"
-          >
-            {media.sources?.map((source, index) => (
-              <source key={index} src={source.url} type={source.mimeType} />
-            ))}
-            Your browser does not support the video tag.
-          </video>
+            autoPlay
+            muted
+            loop
+          />
         )}
 
         {title && !text && (
