@@ -49,7 +49,13 @@ export function Banner(props: BannerProps) {
   const Wrapper: React.ElementType = href ? 'a' : 'section';
   const wrapperProps = {
     ...(href ? {href} : {}),
-    className: classNames(styles.banner, 'block', 'relative', 'mb-8 md:mb-12', `${page == 'About Alabama Chanin' ? 'md:pb-0 md:!mb-0' : ''} ${title == 'TWO DECADES OF HAND-CRAFTED DESIGN' ? 'pb-[60px] sm:pb-0 sm:mb-0' : ''}`),
+    className: classNames(
+      styles.banner,
+      'block',
+      'relative',
+      'mb-8 md:mb-12',
+      `${page == 'About Alabama Chanin' ? 'md:pb-0 md:!mb-0' : ''} ${title == 'TWO DECADES OF HAND-CRAFTED DESIGN' ? 'pb-[60px] sm:pb-0 sm:mb-0' : ''}`,
+    ),
   };
 
   return (
@@ -64,21 +70,26 @@ export function Banner(props: BannerProps) {
             playsInline
             autoPlay
             loop
+            controls
           >
-            <source
-              src={media.sources?.[0]?.url}
-              type={media.sources?.[0]?.mimeType}
-            />
+            {media.sources?.map((source, index) => (
+              <source key={index} src={source.url} type={source.mimeType} />
+            ))}
+            Your browser does not support the video tag.
           </video>
         )}
 
         {title && !text && (
-          <div className={`${page == 'About Alabama Chanin' ? 'relative sm:absolute !bottom-[-51px] !top-[initial] sm:!bottom-[initial] sm:!top-[50%]' : ''} absolute inset-0 flex items-center justify-center px-4 text-center`}>
+          <div
+            className={`${page == 'About Alabama Chanin' ? 'relative sm:absolute !bottom-[-51px] !top-[initial] sm:!bottom-[initial] sm:!top-[50%]' : ''} absolute inset-0 flex items-center justify-center px-4 text-center`}
+          >
             <h2
               className={classNames(
                 'txt-banner-title',
                 isInverted ? 'text-black' : 'text-white',
-                page === 'About Alabama Chanin' ? '!text-black sm:!text-white text-[1.8rem] max-w-[230px] md:max-w-[auto] md:text-[2.2rem] md:min-w-[490px]' : '',
+                page === 'About Alabama Chanin'
+                  ? '!text-black sm:!text-white text-[1.8rem] max-w-[230px] md:max-w-[auto] md:text-[2.2rem] md:min-w-[490px]'
+                  : '',
               )}
             >
               {title}
@@ -112,13 +123,17 @@ export function Banner(props: BannerProps) {
                   },
                   heading({node}) {
                     const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                    return <Tag className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem] xl:text-[2.2rem] xl:leading-[3rem]' : 'txt-xl sm:text-[2.25rem] xl:text-[3.6rem] xl:leading-[4.2rem]'} mb-2 tracking-[.02em]`}>{node.children}</Tag>;
+                    return (
+                      <Tag
+                        className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem] xl:text-[2.2rem] xl:leading-[3rem]' : 'txt-xl sm:text-[2.25rem] xl:text-[3.6rem] xl:leading-[4.2rem]'} mb-2 tracking-[.02em]`}
+                      >
+                        {node.children}
+                      </Tag>
+                    );
                   },
                   link({node}) {
                     return (
-                      <span
-                        className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]"
-                      >
+                      <span className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]">
                         {node.children}
                         <IconArrow
                           color={isInverted ? 'dark' : 'light'}
