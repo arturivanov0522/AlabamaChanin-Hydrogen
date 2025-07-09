@@ -379,21 +379,21 @@ async function upsertMetafields(ownerId, metafieldsArray) {
       // Capture raw carousel data
       if (mf.namespace === 'custom_fields') {
 
-        // CAROUSELS
-        if (mf.key === 'pdp_carousel_content') {
-          carouselContentVal = mf.value;
-          continue;
-        }
-        // Capture carousel images
-        if (mf.key === 'pdp_carousel_img') {
-          carouselImgVal = mf.value;
-          continue;
-        }
-        // Capture carousel title
-        if (mf.key === 'pdp_content_carousel_title') {
-          carouselTitleVal = mf.value;
-          continue;
-        }
+        // // CAROUSELS
+        // if (mf.key === 'pdp_carousel_content') {
+        //   carouselContentVal = mf.value;
+        //   continue;
+        // }
+        // // Capture carousel images
+        // if (mf.key === 'pdp_carousel_img') {
+        //   carouselImgVal = mf.value;
+        //   continue;
+        // }
+        // // Capture carousel title
+        // if (mf.key === 'pdp_content_carousel_title') {
+        //   carouselTitleVal = mf.value;
+        //   continue;
+        // }
 
         // // SWATCHES
         // // Capture swatch data
@@ -408,110 +408,116 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         // }
 
         // FEATURES
-        // // Handle feature_1_content
-        // if (mf.key === 'feature_1_content') {
-        //   // Convert HTML to RichText AST
-        //   const ast = htmlToRichTextAST(mf.value);
-
-        //   batchMetafields.push({
-        //     namespace: 'custom',
-        //     key: mf.key,
-        //     type: 'rich_text_field',
-        //     value: ast,
-        //   });
-        // }
-        // // Handle feature_2_content
-        // if (mf.key === 'feature_2_content') {
-        //   // Convert HTML to RichText AST
-        //   const ast = htmlToRichTextAST(mf.value);
-        //   batchMetafields.push({
-        //     namespace: 'custom',
-        //     key: mf.key,
-        //     type: 'rich_text_field',
-        //     value: ast,
-        //   });
-        // }
-        // // Handle any image metafield (e.g., feature_1_image, feature_2_image)
-        // if (mf.key.startsWith('feature_') && mf.key.endsWith('_image')) {
-        //   const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
-        //   if (match && match[1]) {
-        //     const imageUrl = match[1];
-        //     try {
-        //       const imageGID = await getImageGIDByUrl(handle, imageUrl);
-        //       batchMetafields.push({
-        //         namespace: 'custom',
-        //         key: mf.key,
-        //         type: 'file_reference',
-        //         value: imageGID,
-        //       });
-        //     } catch (err) {
-        //       console.warn(
-        //         `⚠️ No product image for ${mf.key}, attempting to create File resource:`,
-        //         err.message,
-        //       );
-        //       try {
-        //         const fileId = await createFileResource(imageUrl);
-        //         batchMetafields.push({
-        //           namespace: 'custom',
-        //           key: mf.key,
-        //           type: 'file_reference',
-        //           value: fileId,
-        //         });
-        //         console.log(
-        //           `✅ Created File resource and queued metafield ${mf.key} with ID ${fileId}`,
-        //         );
-        //       } catch (fileErr) {
-        //         console.error(
-        //           `❌ Failed to create File for ${mf.key}:`,
-        //           fileErr,
-        //         );
-        //       }
-        //     }
-        //   } else {
-        //     console.error(
-        //       `❌ Unable to parse image URL from ${mf.key} value:`,
-        //       mf.value,
-        //     );
-        //   }
-        // }
+        // Handle feature_1_content
+        if (mf.key === 'feature_1_content' || mf.key === 'feature_2_content') {
+          // Convert HTML to RichText AST
+          const ast = htmlToRichTextAST(mf.value);
+          batchMetafields.push({
+            namespace: 'custom',
+            key: mf.key,
+            type: 'rich_text_field',
+            value: ast,
+          });
+        }
+        
+        // Handle any image metafield (e.g., feature_1_image, feature_2_image)
+        if (mf.key.startsWith('feature_') && mf.key.endsWith('_image')) {
+          const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
+          if (match && match[1]) {
+            const imageUrl = match[1];
+            try {
+              const imageGID = await getImageGIDByUrl(handle, imageUrl);
+              batchMetafields.push({
+                namespace: 'custom',
+                key: mf.key,
+                type: 'file_reference',
+                value: imageGID,
+              });
+            } catch (err) {
+              console.warn(
+                `⚠️ No product image for ${mf.key}, attempting to create File resource:`,
+                err.message,
+              );
+              try {
+                const fileId = await createFileResource(imageUrl);
+                batchMetafields.push({
+                  namespace: 'custom',
+                  key: mf.key,
+                  type: 'file_reference',
+                  value: fileId,
+                });
+                console.log(
+                  `✅ Created File resource and queued metafield ${mf.key} with ID ${fileId}`,
+                );
+              } catch (fileErr) {
+                console.error(
+                  `❌ Failed to create File for ${mf.key}:`,
+                  fileErr,
+                );
+              }
+            }
+          } else {
+            console.error(
+              `❌ Unable to parse image URL from ${mf.key} value:`,
+              mf.value,
+            );
+          }
+        }
       }
     }
 
     // Build and attach carousel metaobject if data available
     if (carouselContentVal && carouselImgVal) {
-      // Fetch existing carousel metaobjects to avoid duplicates
-      const existingCarouselsResp = await axios.post(
-        `https://${SHOP}/admin/api/2024-04/graphql.json`,
-        {
-          query: `
-            query {
-              metaobjects(type: "carousel", first: 250) {
-                edges {
-                  node {
-                    id
-                    fields {
-                      key
-                      value
-                    }
+      // Fetch existing carousel metaobjects to avoid duplicates (paginated)
+      const existingCarousels = {};
+      let hasNextCarouselPage = true;
+      let carouselCursor = null;
+
+      while (hasNextCarouselPage) {
+        const carouselQuery = `
+          query GetCarousels($cursor: String) {
+            metaobjects(type: "carousel", first: 250, after: $cursor) {
+              pageInfo {
+                hasNextPage
+                endCursor
+              }
+              edges {
+                node {
+                  id
+                  fields {
+                    key
+                    value
                   }
                 }
               }
-            }`,
-        },
-        {
-          headers: {
-            'X-Shopify-Access-Token': TOKEN,
-            'Content-Type': 'application/json',
+            }
+          }`;
+
+        const carouselResp = await axios.post(
+          `https://${SHOP}/admin/api/2024-04/graphql.json`,
+          {
+            query: carouselQuery,
+            variables: { cursor: carouselCursor },
           },
-        },
-      );
-      const existingCarousels = {};
-      existingCarouselsResp.data.data.metaobjects.edges.forEach(({node}) => {
-        const titleField = node.fields.find((f) => f.key === 'title');
-        if (titleField && titleField.value) {
-          existingCarousels[titleField.value] = node.id;
+          {
+            headers: {
+              'X-Shopify-Access-Token': TOKEN,
+              'Content-Type': 'application/json',
+            },
+          },
+        );
+
+        const metaobjectsData = carouselResp.data.data.metaobjects;
+        for (const { node } of metaobjectsData.edges) {
+          const titleField = node.fields.find((f) => f.key === 'title');
+          if (titleField && titleField.value) {
+            existingCarousels[titleField.value] = node.id;
+          }
         }
-      });
+
+        hasNextCarouselPage = metaobjectsData.pageInfo.hasNextPage;
+        carouselCursor = metaobjectsData.pageInfo.endCursor;
+      }
       // Fetch existing carousel_item metaobjects to avoid duplicates
       const existingCarouselResp = await axios.post(
         `https://${SHOP}/admin/api/2024-04/graphql.json`,
@@ -582,6 +588,11 @@ async function upsertMetafields(ownerId, metafieldsArray) {
           const pMatch = /<p[^>]*>(.*?)<\/p>/i.exec(html);
           itemTitle = pMatch && pMatch[1] ? pMatch[1].trim() : '';
         }
+        // Fallback: ensure a title exists
+        if (!itemTitle) {
+          itemTitle = `Item ${i + 1}`;
+          console.warn(`⚠️ No valid title found for carousel item ${i + 1} on "${handle}", using fallback title "${itemTitle}"`);
+        }
         // Strip the title segment and underline tags from HTML before AST conversion
         const sanitizedHtml = html
           .replace(/<strong>.*?<\/strong>\s*/i, '')
@@ -615,9 +626,14 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         }
         carouselItemIds.push(itemId);
       }
+      // Determine visible title for the carousel
+      const visibleTitle = carouselTitleVal && carouselTitleVal.trim()
+        ? carouselTitleVal.trim()
+        : `${product.title} - Colorways`;
+
       // Create the carousel metaobject with items
       const carouselId = await createCarouselMetaobject(
-        carouselTitleVal || '',
+        visibleTitle,
         safeCarouselTitle,
         carouselItemIds,
       );

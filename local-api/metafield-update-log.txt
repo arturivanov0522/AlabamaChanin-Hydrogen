@@ -1,9 +1,223 @@
 
-[2025-07-09T15:39:44.507Z] Product: 100-days-of-sewing-diy-kit
+[2025-07-09T22:49:21.594Z] Product: 100-days-of-sewing-diy-kit
   ✅ Upserted 2 metafields
 
-[2025-07-09T16:21:12.883Z] Product: abstract-and-polka-dot-painted-fabric
+[2025-07-09T22:49:25.448Z] Product: albuquerque-los-poblanos-creative-retreat
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:27.612Z] Product: art-deco-inspired-aurora-stencil
   ✅ Upserted 1 metafields
 
-[2025-07-09T16:24:52.964Z] Product: abstract-and-polka-dot-painted-fabric
+[2025-07-09T22:49:28.893Z] Product: astrid-dress
   ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:29.573Z] Product: baby-hat-blanket-bib-bunny-pattern
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:30.147Z] Product: bead-mix
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:32.233Z] Product: bloomers-classic-jacket
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:35.137Z] Product: canopy-fractal-top-sample
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:35.769Z] Product: canopy-swing-skirt-sample
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:37.653Z] Product: classic-unisex-t-shirt-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:39.456Z] Product: copy-of-swing-skirt-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:40.639Z] Product: corset-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:41.578Z] Product: corset-pattern
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:49:43.928Z] Product: cyrano-dress
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:45.216Z] Product: dominique-dress
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:47.260Z] Product: elio-dress
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:49:49.351Z] Product: ezra-coat-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:50.037Z] Product: ezra-jacket-kit-blazer
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:51.196Z] Product: fern-panel-tunic-diy-sewing-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:53.407Z] Product: flowy-alabama-sweater-top-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:54.181Z] Product: fractal-panel-dress-top-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:54.935Z] Product: frances-dress-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:55.558Z] Product: full-wrap-skirt-variation-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:49:56.987Z] Product: gift-certificate
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:04.085Z] Product: in-stock-marie-painted-fabric
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:08.833Z] Product: inventory-sale-bloomers-babydoll-corset
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:14.904Z] Product: keyhole-dress-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:15.296Z] Product: kiko-dress
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:20.103Z] Product: magdalena-corset
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:20.994Z] Product: maggie-apron-dress-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:21.455Z] Product: maggies-dream-cropped-car-jacket
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:22.422Z] Product: marie-painted-fabric
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:23.501Z] Product: mid-length-skirt-sample
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:26.405Z] Product: ollie-top-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:28.466Z] Product: oversized-boxy-car-coat-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:29.661Z] Product: panel-tank-dress-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:31.448Z] Product: poncho-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:32.118Z] Product: project-threadways-2025-symposium
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:34.576Z] Product: rene-corset
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:50:35.887Z] Product: rose-keyhole-tunic-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:36.532Z] Product: rose-square-top-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:38.104Z] Product: rose-wrap-cardigan-kit
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:50:38.536Z] Product: rosen-dress
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:40.276Z] Product: sample-sale-annas-garden-poncho-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:40.857Z] Product: sample-sale-annas-garden-slim-scarf-kit
+  ✅ Upserted 3 metafields
+
+[2025-07-09T22:50:42.920Z] Product: sample-sale-climbing-daisy-factory-dress-sample
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:43.402Z] Product: sample-sale-custom-bloomers-placement-scarf-kit
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:43.730Z] Product: sample-sale-custom-kristinas-rose-cropped-car-jacket-kit
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:46.292Z] Product: sample-sale-indigo-ridley-jacket
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:50:46.869Z] Product: sample-sale-kristinas-rose-cropped-car-jacket-sample
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:49.311Z] Product: sample-sale-provence-tank
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:50:50.971Z] Product: sample-sale-rose-placement-swing-skirt-sample
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:51.966Z] Product: sample-sale-tartan-cropped-car-jacket-sample
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:50:54.299Z] Product: scarf-kit
+  ✅ Upserted 3 metafields
+
+[2025-07-09T22:50:56.418Z] Product: slim-scarf-kit
+  ✅ Upserted 3 metafields
+
+[2025-07-09T22:50:57.178Z] Product: snap-front-walking-cape-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:58.930Z] Product: square-top-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:50:59.547Z] Product: square-top-kit-sale
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:00.313Z] Product: starter-poncho-kit-2
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:01.872Z] Product: studio-bundle
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:05.279Z] Product: the-asymmetrical-trench-pattern
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:51:07.171Z] Product: the-geometry-of-hand-sewing-natalie-chanin
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:51:07.988Z] Product: the-jumpsuit-pattern-shirt-dress-pant
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:51:09.582Z] Product: the-pencil-skirt-pattern
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:51:10.203Z] Product: the-pocket-sweatshirt-1
+  ❌ Errors in batch upsert:
+    Value is not the correct format: #/children/3: failed schema #/properties/children/items: No subschema in "oneOf" matched.
+
+[2025-07-09T22:51:11.068Z] Product: the-pockets-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:11.812Z] Product: the-school-of-making-club-one-year-unlimited-membership
+  ✅ Upserted 1 metafields
+
+[2025-07-09T22:51:13.002Z] Product: the-shoals-private-workshops-the-factory
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:13.651Z] Product: the-shoals-project-threadways-symposium-2024
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:15.972Z] Product: three-day-sewing-workshop
+  ✅ Upserted 3 metafields
+
+[2025-07-09T22:51:17.063Z] Product: three-day-workshop-florence-alabama
+  ✅ Upserted 3 metafields
+
+[2025-07-09T22:51:17.995Z] Product: three-day-workshop-july
+  ✅ Upserted 4 metafields
+
+[2025-07-09T22:51:22.642Z] Product: womens-fitted-t-shirt-top-pattern
+  ✅ Upserted 2 metafields
+
+[2025-07-09T22:51:24.116Z] Product: wrap-top-dress-pattern
+  ✅ Upserted 2 metafields
