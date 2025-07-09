@@ -1,17 +1,7 @@
 /*
 TODO:
- - materials products
- - materials collection
- - related products
- - related collection
- - content carousel to simple grid (content carouse items and title)
- - feature images and content
 
-custom_fields.material_products -> custom.material_products
-custom_fields.material_products_collection -> custom.material_products_collection
 
-custom_fields.related_products -> custom.related_products
-custom_fields.related_products_collection -> custom.related_products_collection
 */
 
 require('dotenv').config();
@@ -21,7 +11,7 @@ const fs = require('fs');
 
 const SHOP = process.env.SHOPIFY_STORE;
 const TOKEN = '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';
-const ITEMS_FILE = process.argv[3] || './items-test.json';
+const ITEMS_FILE = process.argv[3] || './items.json';
 
 // Read Shopify product handles from the items file
 const productHandles = (() => {
