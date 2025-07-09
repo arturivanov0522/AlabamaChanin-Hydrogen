@@ -1,0 +1,9 @@
+
+[2025-07-09T15:39:44.507Z] Product: 100-days-of-sewing-diy-kit
+  ✅ Upserted 2 metafields
+
+[2025-07-09T16:21:12.883Z] Product: abstract-and-polka-dot-painted-fabric
+  ✅ Upserted 1 metafields
+
+[2025-07-09T16:24:52.964Z] Product: abstract-and-polka-dot-painted-fabric
+  ✅ Upserted 1 metafields

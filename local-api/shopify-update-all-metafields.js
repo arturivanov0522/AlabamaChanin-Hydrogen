@@ -378,96 +378,102 @@ async function upsertMetafields(ownerId, metafieldsArray) {
     for (const mf of metafields) {
       // Capture raw carousel data
       if (mf.namespace === 'custom_fields') {
+
+        // CAROUSELS
         if (mf.key === 'pdp_carousel_content') {
           carouselContentVal = mf.value;
           continue;
         }
         // Capture carousel images
-        else if (mf.key === 'pdp_carousel_img') {
+        if (mf.key === 'pdp_carousel_img') {
           carouselImgVal = mf.value;
           continue;
         }
         // Capture carousel title
-        else if (mf.key === 'pdp_content_carousel_title') {
+        if (mf.key === 'pdp_content_carousel_title') {
           carouselTitleVal = mf.value;
           continue;
         }
-        // Capture swatch data
-        else if (mf.key === 'swatch_name') {
-          swatchNameVal = mf.value;
-          continue;
-        }
-        // Handle swatch_image
-        else if (mf.key === 'swatch_image') {
-          swatchImageVal = mf.value;
-          continue;
-        }
-        // Handle feature_1_content
-        else if (mf.key === 'feature_1_content') {
-          // Convert HTML to RichText AST
-          const ast = htmlToRichTextAST(mf.value);
 
-          batchMetafields.push({
-            namespace: 'custom',
-            key: mf.key,
-            type: 'rich_text_field',
-            value: ast,
-          });
-        }
-        // Handle feature_2_content
-        else if (mf.key === 'feature_2_content') {
-          // Convert HTML to RichText AST
-          const ast = htmlToRichTextAST(mf.value);
-          batchMetafields.push({
-            namespace: 'custom',
-            key: mf.key,
-            type: 'rich_text_field',
-            value: ast,
-          });
-        }
-        // Handle any image metafield (e.g., feature_1_image, feature_2_image)
-        else if (mf.key.startsWith('feature_') && mf.key.endsWith('_image')) {
-          const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
-          if (match && match[1]) {
-            const imageUrl = match[1];
-            try {
-              const imageGID = await getImageGIDByUrl(handle, imageUrl);
-              batchMetafields.push({
-                namespace: 'custom',
-                key: mf.key,
-                type: 'file_reference',
-                value: imageGID,
-              });
-            } catch (err) {
-              console.warn(
-                `⚠️ No product image for ${mf.key}, attempting to create File resource:`,
-                err.message,
-              );
-              try {
-                const fileId = await createFileResource(imageUrl);
-                batchMetafields.push({
-                  namespace: 'custom',
-                  key: mf.key,
-                  type: 'file_reference',
-                  value: fileId,
-                });
-                console.log(
-                  `✅ Created File resource and queued metafield ${mf.key} with ID ${fileId}`,
-                );
-              } catch (fileErr) {
-                console.error(
-                  `❌ Failed to create File for ${mf.key}:`,
-                  fileErr,
-                );
-              }
-            }
-          } else {
-            console.error(
-              `❌ Unable to parse image URL from ${mf.key} value:`,
-              mf.value,
-            );
-          }
-        }
+        // // SWATCHES
+        // // Capture swatch data
+        // if (mf.key === 'swatch_name') {
+        //   swatchNameVal = mf.value;
+        //   continue;
+        // }
+        // // Handle swatch_image
+        // if (mf.key === 'swatch_image') {
+        //   swatchImageVal = mf.value;
+        //   continue;
+        // }
+
+        // FEATURES
+        // // Handle feature_1_content
+        // if (mf.key === 'feature_1_content') {
+        //   // Convert HTML to RichText AST
+        //   const ast = htmlToRichTextAST(mf.value);
+
+        //   batchMetafields.push({
+        //     namespace: 'custom',
+        //     key: mf.key,
+        //     type: 'rich_text_field',
+        //     value: ast,
+        //   });
+        // }
+        // // Handle feature_2_content
+        // if (mf.key === 'feature_2_content') {
+        //   // Convert HTML to RichText AST
+        //   const ast = htmlToRichTextAST(mf.value);
+        //   batchMetafields.push({
+        //     namespace: 'custom',
+        //     key: mf.key,
+        //     type: 'rich_text_field',
+        //     value: ast,
+        //   });
+        // }
+        // // Handle any image metafield (e.g., feature_1_image, feature_2_image)
+        // if (mf.key.startsWith('feature_') && mf.key.endsWith('_image')) {
+        //   const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
+        //   if (match && match[1]) {
+        //     const imageUrl = match[1];
+        //     try {
+        //       const imageGID = await getImageGIDByUrl(handle, imageUrl);
+        //       batchMetafields.push({
+        //         namespace: 'custom',
+        //         key: mf.key,
+        //         type: 'file_reference',
+        //         value: imageGID,
+        //       });
+        //     } catch (err) {
+        //       console.warn(
+        //         `⚠️ No product image for ${mf.key}, attempting to create File resource:`,
+        //         err.message,
+        //       );
+        //       try {
+        //         const fileId = await createFileResource(imageUrl);
+        //         batchMetafields.push({
+        //           namespace: 'custom',
+        //           key: mf.key,
+        //           type: 'file_reference',
+        //           value: fileId,
+        //         });
+        //         console.log(
+        //           `✅ Created File resource and queued metafield ${mf.key} with ID ${fileId}`,
+        //         );
+        //       } catch (fileErr) {
+        //         console.error(
+        //           `❌ Failed to create File for ${mf.key}:`,
+        //           fileErr,
+        //         );
+        //       }
+        //     }
+        //   } else {
+        //     console.error(
+        //       `❌ Unable to parse image URL from ${mf.key} value:`,
+        //       mf.value,
+        //     );
+        //   }
+        // }
       }
     }
 
@@ -539,11 +545,8 @@ async function upsertMetafields(ownerId, metafieldsArray) {
           existingCarouselItems[titleField.value] = node.id;
         }
       });
-      // Ensure we have a valid title: fallback to product title if carousel title is empty
-      const safeCarouselTitle =
-        carouselTitleVal && carouselTitleVal.trim()
-          ? carouselTitleVal
-          : product.title;
+      // Always use "[Product Title] - Colorways" for carousel title
+      const safeCarouselTitle = `${product.title} - Colorways`;
       // If a carousel with this title already exists, reuse it and skip items creation
       if (existingCarousels[safeCarouselTitle]) {
         const carouselId = existingCarousels[safeCarouselTitle];
@@ -614,8 +617,8 @@ async function upsertMetafields(ownerId, metafieldsArray) {
       }
       // Create the carousel metaobject with items
       const carouselId = await createCarouselMetaobject(
+        carouselTitleVal || '',
         safeCarouselTitle,
-        product.title,
         carouselItemIds,
       );
       console.log(
@@ -631,39 +634,56 @@ async function upsertMetafields(ownerId, metafieldsArray) {
 
     // Build Color metaobjects from swatches
     if (swatchNameVal && swatchImageVal) {
-      // Fetch existing color-pattern metaobjects to avoid duplicates
-      const existingColorsResp = await axios.post(
-        `https://${SHOP}/admin/api/2024-04/graphql.json`,
-        {
-          query: `
-            query {
-              metaobjects(type: "shopify--color-pattern", first: 250) {
-                edges {
-                  node {
-                    id
-                    fields {
-                      key
-                      value
-                    }
+      // Fetch existing color-pattern metaobjects to avoid duplicates (paginated)
+      const existingColors = {};
+      let hasNextPage = true;
+      let endCursor = null;
+
+      while (hasNextPage) {
+        const colorQuery = `
+          query GetColorPatterns($cursor: String) {
+            metaobjects(type: "shopify--color-pattern", first: 250, after: $cursor) {
+              pageInfo {
+                hasNextPage
+                endCursor
+              }
+              edges {
+                node {
+                  id
+                  fields {
+                    key
+                    value
                   }
                 }
               }
-            }`,
-        },
-        {
-          headers: {
-            'X-Shopify-Access-Token': TOKEN,
-            'Content-Type': 'application/json',
+            }
+          }`;
+
+        const resp = await axios.post(
+          `https://${SHOP}/admin/api/2024-04/graphql.json`,
+          {
+            query: colorQuery,
+            variables: { cursor: endCursor },
           },
-        },
-      );
-      const existingColors = {};
-      existingColorsResp.data.data.metaobjects.edges.forEach(({node}) => {
-        const labelField = node.fields.find((f) => f.key === 'label');
-        if (labelField && labelField.value) {
-          existingColors[labelField.value] = node.id;
+          {
+            headers: {
+              'X-Shopify-Access-Token': TOKEN,
+              'Content-Type': 'application/json',
+            },
+          },
+        );
+
+        const metaobjectsData = resp.data.data.metaobjects;
+        for (const { node } of metaobjectsData.edges) {
+          const labelField = node.fields.find((f) => f.key === 'label');
+          if (labelField && labelField.value) {
+            existingColors[labelField.value] = node.id;
+          }
         }
-      });
+
+        hasNextPage = metaobjectsData.pageInfo.hasNextPage;
+        endCursor = metaobjectsData.pageInfo.endCursor;
+      }
 
       const names = swatchNameVal
         .split('|###|')
@@ -761,71 +781,71 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         colorItemIds.push(newId);
       }
 
-      // Link product-level Category metafield to the matching Color variant
-      const labels = swatchNameVal.split('|###|').map((s) => s.trim());
-      // Fetch all variants for this product
-      const variantsResp = await axios.post(
-        `https://${SHOP}/admin/api/2024-04/graphql.json`,
-        {
-          query: `
-            query getVariants($handle: String!) {
-              productByHandle(handle: $handle) {
-                variants(first: 250) {
-                  edges {
-                    node { id selectedOptions { name value } }
-                  }
-                }
-              }
-            }`,
-          variables: {handle},
-        },
-        {
-          headers: {
-            'X-Shopify-Access-Token': TOKEN,
-            'Content-Type': 'application/json',
-          },
-        },
-      );
-      const variants =
-        variantsResp.data.data.productByHandle.variants.edges.map(
-          (e) => e.node,
-        );
+      // // Link product-level Category metafield to the matching Color variant
+      // const labels = swatchNameVal.split('|###|').map((s) => s.trim());
+      // // Fetch all variants for this product
+      // const variantsResp = await axios.post(
+      //   `https://${SHOP}/admin/api/2024-04/graphql.json`,
+      //   {
+      //     query: `
+      //       query getVariants($handle: String!) {
+      //         productByHandle(handle: $handle) {
+      //           variants(first: 250) {
+      //             edges {
+      //               node { id selectedOptions { name value } }
+      //             }
+      //           }
+      //         }
+      //       }`,
+      //     variables: {handle},
+      //   },
+      //   {
+      //     headers: {
+      //       'X-Shopify-Access-Token': TOKEN,
+      //       'Content-Type': 'application/json',
+      //     },
+      //   },
+      // );
+      // const variants =
+      //   variantsResp.data.data.productByHandle.variants.edges.map(
+      //     (e) => e.node,
+      //   );
 
-      // Find the variant whose Color option matches any label
-      let targetVariantId = null;
-      for (const variant of variants) {
-        const colorOpt = variant.selectedOptions.find(
-          (opt) => opt.name.toLowerCase() === 'color',
-        );
-        if (colorOpt && labels.includes(colorOpt.value)) {
-          targetVariantId = variant.id;
-          break;
-        }
-      }
-      if (targetVariantId) {
-        const mf = {
-          ownerId: product.id,
-          namespace: 'custom',
-          key: 'category', // your Category metafield key
-          type: 'product_variant_reference',
-          value: targetVariantId,
-        };
-        const upsertResult = await upsertMetafields(product.id, [mf]);
-        if (upsertResult.userErrors.length) {
-          console.error(
-            `❌ Product ${handle} category link error:`,
-            upsertResult.userErrors,
-          );
-        } else {
-          console.log(
-            `✅ Linked product ${handle} category metafield to variant ${targetVariantId}`,
-          );
-        }
-      } else {
-        console.warn(
-          `⚠️ No matching Color variant found for product ${handle}, skipping Category link`,
-        );
-      }
+      // // Find the variant whose Color option matches any label
+      // let targetVariantId = null;
+      // for (const variant of variants) {
+      //   const colorOpt = variant.selectedOptions.find(
+      //     (opt) => opt.name.toLowerCase() === 'color',
+      //   );
+      //   if (colorOpt && labels.includes(colorOpt.value)) {
+      //     targetVariantId = variant.id;
+      //     break;
+      //   }
+      // }
+      // if (targetVariantId) {
+      //   const mf = {
+      //     ownerId: product.id,
+      //     namespace: 'custom',
+      //     key: 'category', // your Category metafield key
+      //     type: 'product_variant_reference',
+      //     value: targetVariantId,
+      //   };
+      //   const upsertResult = await upsertMetafields(product.id, [mf]);
+      //   if (upsertResult.userErrors.length) {
+      //     console.error(
+      //       `❌ Product ${handle} category link error:`,
+      //       upsertResult.userErrors,
+      //     );
+      //   } else {
+      //     console.log(
+      //       `✅ Linked product ${handle} category metafield to variant ${targetVariantId}`,
+      //     );
+      //   }
+      // } else {
+      //   console.warn(
+      //     `⚠️ No matching Color variant found for product ${handle}, skipping Category link`,
+      //   );
+      // }
     }
 
     // Execute batch metafield updates if any
