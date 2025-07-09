@@ -8,6 +8,7 @@ require('dotenv').config();
 const axios = require('axios');
 const {parse} = require('node-html-parser');
 const fs = require('fs');
+const LOG_FILE = './metafield-update-log.txt';
 
 const SHOP = process.env.SHOPIFY_STORE;
 const TOKEN = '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';
@@ -227,7 +228,7 @@ async function getImageGIDByUrl(handle, imageUrl) {
  * Create a carousel_item metaobject with title, text, and image fields.
  */
 async function createCarouselItem({title, text, image}) {
-  console.log(`→ createCarouselItem: title="${title}", image="${image}"`);
+  // console.log(`→ createCarouselItem: title="${title}", image="${image}"`);
   const mutation = `
     mutation createCarouselItem($input: MetaobjectCreateInput!) {
       metaobjectCreate(metaobject: $input) {
@@ -256,7 +257,7 @@ async function createCarouselItem({title, text, image}) {
       },
     },
   );
-  console.log('← createCarouselItem response:', resp.data);
+  // console.log('← createCarouselItem response:', resp.data);
   const result = resp.data.data.metaobjectCreate;
   if (result.userErrors.length) {
     throw new Error(
@@ -351,73 +352,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
 
 // Fetch metaobjectDefinitions and extract the color-pattern definition
 (async () => {
-  const defResp = await axios.post(
-    `https://${SHOP}/admin/api/2024-04/graphql.json`,
-    {
-      query: `
-        query {
-          metaobjectDefinitions(first: 50) {
-            edges {
-              node {
-                type
-                fieldDefinitions {
-                  key
-                  allowedValues {
-                    id
-                    name
-                  }
-                }
-              }
-            }
-          }
-        }`,
-    },
-    {
-      headers: {
-        'X-Shopify-Access-Token': TOKEN,
-        'Content-Type': 'application/json',
-      },
-    },
-  );
-
-  console.log(`defResp >>> `, defResp);
-  // Map definitions to an array of nodes
-  const defs =
-    defResp.data.data?.metaobjectDefinitions?.edges.map((e) => e.node) || [];
-
-  console.log(`defs >>> `, defs);
-  // Find the shopify--color-pattern definition
-  const patternDef = defs.find((d) => d.type === 'shopify--color-pattern');
-  const fieldsDef = patternDef?.fieldDefinitions || [];
-  console.log(`fieldsDef >>> `, fieldsDef);
-  if (fieldsDef.length === 0) {
-    console.warn(
-      '⚠️ No fieldDefinitions found for "shopify--color-pattern". Check API permissions and type name.',
-    );
-  }
-  // Build lookup maps for allowed select values
-  const colorFieldDef = fieldsDef.find(
-    (f) => f.key === 'color_taxonomy_reference',
-  );
-  const patternFieldDef = fieldsDef.find(
-    (f) => f.key === 'pattern_taxonomy_reference',
-  );
-  const colorOptionsMap = (colorFieldDef?.allowedValues || []).reduce(
-    (m, v) => {
-      m[v.name] = v.id;
-      return m;
-    },
-    {},
-  );
-  console.log(`colorOptionsMap >>> `, colorOptionsMap);
-  const patternOptionsMap = (patternFieldDef?.allowedValues || []).reduce(
-    (m, v) => {
-      m[v.name] = v.id;
-      return m;
-    },
-    {},
-  );
-
   console.log(
     `Starting Shopify product metafield transform for handles: ${productHandles.join(', ')}`,
   );
@@ -447,17 +381,24 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         if (mf.key === 'pdp_carousel_content') {
           carouselContentVal = mf.value;
           continue;
-        } else if (mf.key === 'pdp_carousel_img') {
+        }
+        // Capture carousel images
+        else if (mf.key === 'pdp_carousel_img') {
           carouselImgVal = mf.value;
           continue;
-        } else if (mf.key === 'pdp_content_carousel_title') {
+        }
+        // Capture carousel title
+        else if (mf.key === 'pdp_content_carousel_title') {
           carouselTitleVal = mf.value;
           continue;
         }
-        if (mf.key === 'swatch_name') {
+        // Capture swatch data
+        else if (mf.key === 'swatch_name') {
           swatchNameVal = mf.value;
           continue;
-        } else if (mf.key === 'swatch_image') {
+        }
+        // Handle swatch_image
+        else if (mf.key === 'swatch_image') {
           swatchImageVal = mf.value;
           continue;
         }
@@ -465,7 +406,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         else if (mf.key === 'feature_1_content') {
           // Convert HTML to RichText AST
           const ast = htmlToRichTextAST(mf.value);
-          console.log(`ast >>> `, ast);
 
           batchMetafields.push({
             namespace: 'custom',
@@ -478,7 +418,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         else if (mf.key === 'feature_2_content') {
           // Convert HTML to RichText AST
           const ast = htmlToRichTextAST(mf.value);
-          console.log(`ast >>> `, ast);
           batchMetafields.push({
             namespace: 'custom',
             key: mf.key,
@@ -488,7 +427,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         }
         // Handle any image metafield (e.g., feature_1_image, feature_2_image)
         else if (mf.key.startsWith('feature_') && mf.key.endsWith('_image')) {
-          console.log(`image >>> `, mf.value);
           const match = /<img[^>]+src="([^"]+)"/.exec(mf.value);
           if (match && match[1]) {
             const imageUrl = match[1];
@@ -535,9 +473,92 @@ async function upsertMetafields(ownerId, metafieldsArray) {
 
     // Build and attach carousel metaobject if data available
     if (carouselContentVal && carouselImgVal) {
-      console.log('Building carousel for', handle, 'with content and images');
-      console.log('Raw content:', carouselContentVal);
-      console.log('Raw images:', carouselImgVal);
+      // Fetch existing carousel metaobjects to avoid duplicates
+      const existingCarouselsResp = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {
+          query: `
+            query {
+              metaobjects(type: "carousel", first: 250) {
+                edges {
+                  node {
+                    id
+                    fields {
+                      key
+                      value
+                    }
+                  }
+                }
+              }
+            }`,
+        },
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+      const existingCarousels = {};
+      existingCarouselsResp.data.data.metaobjects.edges.forEach(({node}) => {
+        const titleField = node.fields.find((f) => f.key === 'title');
+        if (titleField && titleField.value) {
+          existingCarousels[titleField.value] = node.id;
+        }
+      });
+      // Fetch existing carousel_item metaobjects to avoid duplicates
+      const existingCarouselResp = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {
+          query: `
+            query {
+              metaobjects(type: "carousel_item", first: 250) {
+                edges {
+                  node {
+                    id
+                    fields {
+                      key
+                      value
+                    }
+                  }
+                }
+              }
+            }`,
+        },
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+      const existingCarouselItems = {};
+      existingCarouselResp.data.data.metaobjects.edges.forEach(({node}) => {
+        const titleField = node.fields.find((f) => f.key === 'title');
+        if (titleField && titleField.value) {
+          existingCarouselItems[titleField.value] = node.id;
+        }
+      });
+      // Ensure we have a valid title: fallback to product title if carousel title is empty
+      const safeCarouselTitle =
+        carouselTitleVal && carouselTitleVal.trim()
+          ? carouselTitleVal
+          : product.title;
+      // If a carousel with this title already exists, reuse it and skip items creation
+      if (existingCarousels[safeCarouselTitle]) {
+        const carouselId = existingCarousels[safeCarouselTitle];
+        console.log(
+          `✔️ Reusing existing carousel id: ${carouselId} for title "${safeCarouselTitle}"`,
+        );
+        batchMetafields.push({
+          namespace: 'custom',
+          key: 'carousel',
+          type: 'metaobject_reference',
+          value: carouselId,
+        });
+        // Skip creating items and new carousel
+        continue;
+      }
       const contents = carouselContentVal
         .split('|###|')
         .map((s) => s.trim())
@@ -548,9 +569,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         .filter(Boolean);
       const carouselItemIds = [];
       for (let i = 0; i < contents.length; i++) {
-        console.log(`-- Processing carousel item ${i + 1}/${contents.length}`);
-        console.log('   HTML:', contents[i]);
-        console.log('   Image tag:', images[i]);
         const html = contents[i];
         let itemTitle = '';
         const titleMatch = /<strong>(.*?)<\/strong>/.exec(html);
@@ -579,17 +597,24 @@ async function upsertMetafields(ownerId, metafieldsArray) {
             imageGID = await createFileResource(imgMatch[1]);
           }
         }
-        const itemId = await createCarouselItem({
-          title: itemTitle,
-          text: itemText,
-          image: imageGID,
-        });
-        console.log(`   → Created carousel_item id: ${itemId}`);
+        let itemId;
+        if (existingCarouselItems[itemTitle]) {
+          itemId = existingCarouselItems[itemTitle];
+          console.log(
+            `   ✔️ Reusing existing carousel_item id: ${itemId} for title "${itemTitle}"`,
+          );
+        } else {
+          itemId = await createCarouselItem({
+            title: itemTitle,
+            text: itemText,
+            image: imageGID,
+          });
+        }
         carouselItemIds.push(itemId);
       }
       // Create the carousel metaobject with items
       const carouselId = await createCarouselMetaobject(
-        carouselTitleVal,
+        safeCarouselTitle,
         product.title,
         carouselItemIds,
       );
@@ -636,7 +661,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
       existingColorsResp.data.data.metaobjects.edges.forEach(({node}) => {
         const labelField = node.fields.find((f) => f.key === 'label');
         if (labelField && labelField.value) {
-          console.log(`>>> color exists: ${labelField.value}`);
           existingColors[labelField.value] = node.id;
         }
       });
@@ -692,7 +716,6 @@ async function upsertMetafields(ownerId, metafieldsArray) {
           ],
         };
 
-        console.log(`createInput >>> `, createInput);
         const resp = await axios.post(
           `https://${SHOP}/admin/api/2024-04/graphql.json`,
           {
@@ -737,18 +760,78 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         const newId = result.metaobject.id;
         colorItemIds.push(newId);
       }
-      // Optionally attach color references to product metafields
-      // batchMetafields.push({
-      //   namespace: 'custom',
-      //   key: 'color_patterns',
-      //   type: 'metaobject_reference',
-      //   value: JSON.stringify(colorItemIds),
-      // });
+
+      // Link product-level Category metafield to the matching Color variant
+      const labels = swatchNameVal.split('|###|').map((s) => s.trim());
+      // Fetch all variants for this product
+      const variantsResp = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {
+          query: `
+            query getVariants($handle: String!) {
+              productByHandle(handle: $handle) {
+                variants(first: 250) {
+                  edges {
+                    node { id selectedOptions { name value } }
+                  }
+                }
+              }
+            }`,
+          variables: {handle},
+        },
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+      const variants =
+        variantsResp.data.data.productByHandle.variants.edges.map(
+          (e) => e.node,
+        );
+
+      // Find the variant whose Color option matches any label
+      let targetVariantId = null;
+      for (const variant of variants) {
+        const colorOpt = variant.selectedOptions.find(
+          (opt) => opt.name.toLowerCase() === 'color',
+        );
+        if (colorOpt && labels.includes(colorOpt.value)) {
+          targetVariantId = variant.id;
+          break;
+        }
+      }
+      if (targetVariantId) {
+        const mf = {
+          ownerId: product.id,
+          namespace: 'custom',
+          key: 'category', // your Category metafield key
+          type: 'product_variant_reference',
+          value: targetVariantId,
+        };
+        const upsertResult = await upsertMetafields(product.id, [mf]);
+        if (upsertResult.userErrors.length) {
+          console.error(
+            `❌ Product ${handle} category link error:`,
+            upsertResult.userErrors,
+          );
+        } else {
+          console.log(
+            `✅ Linked product ${handle} category metafield to variant ${targetVariantId}`,
+          );
+        }
+      } else {
+        console.warn(
+          `⚠️ No matching Color variant found for product ${handle}, skipping Category link`,
+        );
+      }
     }
 
     // Execute batch metafield updates if any
     if (batchMetafields.length > 0) {
-      console.log(`batchMetafields >>> `, batchMetafields);
+      const timestamp = new Date().toISOString();
+      let logEntry = `\n[${timestamp}] Product: ${handle}\n`;
       try {
         const result = await upsertMetafields(product.id, batchMetafields);
         if (result.userErrors.length) {
@@ -756,13 +839,22 @@ async function upsertMetafields(ownerId, metafieldsArray) {
             '❌ Errors in batch metafield upsert:',
             result.userErrors,
           );
+          logEntry += `  ❌ Errors in batch upsert:\n    ${result.userErrors.map((e) => e.message).join('\n    ')}\n`;
         } else {
           console.log(
             `✅ Batch upserted ${batchMetafields.length} metafields for ${handle}`,
           );
+          logEntry += `  ✅ Upserted ${batchMetafields.length} metafields\n`;
         }
       } catch (err) {
         console.error('❌ Exception in batch upsert:', err);
+        logEntry += `  ❌ Exception in batch upsert: ${err.message}\n`;
+      }
+      // Append the log entry to the log file
+      try {
+        fs.appendFileSync(LOG_FILE, logEntry, 'utf-8');
+      } catch (fsErr) {
+        console.error('❌ Failed to write to log file:', fsErr);
       }
     }
   }
