@@ -770,6 +770,72 @@ async function upsertMetafields(ownerId, metafieldsArray) {
         const newId = result.metaobject.id;
         colorItemIds.push(newId);
       }
+
+      // Link product-level Category metafield to the matching Color variant
+      const labels = swatchNameVal.split('|###|').map((s) => s.trim());
+      // Fetch all variants for this product
+      const variantsResp = await axios.post(
+        `https://${SHOP}/admin/api/2024-04/graphql.json`,
+        {
+          query: `
+            query getVariants($handle: String!) {
+              productByHandle(handle: $handle) {
+                variants(first: 250) {
+                  edges {
+                    node { id selectedOptions { name value } }
+                  }
+                }
+              }
+            }`,
+          variables: {handle},
+        },
+        {
+          headers: {
+            'X-Shopify-Access-Token': TOKEN,
+            'Content-Type': 'application/json',
+          },
+        },
+      );
+      const variants =
+        variantsResp.data.data.productByHandle.variants.edges.map(
+          (e) => e.node,
+        );
+
+      // Find the variant whose Color option matches any label
+      let targetVariantId = null;
+      for (const variant of variants) {
+        const colorOpt = variant.selectedOptions.find(
+          (opt) => opt.name.toLowerCase() === 'color',
+        );
+        if (colorOpt && labels.includes(colorOpt.value)) {
+          targetVariantId = variant.id;
+          break;
+        }
+      }
+      if (targetVariantId) {
+        const mf = {
+          ownerId: product.id,
+          namespace: 'custom',
+          key: 'category', // your Category metafield key
+          type: 'product_variant_reference',
+          value: targetVariantId,
+        };
+        const upsertResult = await upsertMetafields(product.id, [mf]);
+        if (upsertResult.userErrors.length) {
+          console.error(
+            `❌ Product ${handle} category link error:`,
+            upsertResult.userErrors,
+          );
+        } else {
+          console.log(
+            `✅ Linked product ${handle} category metafield to variant ${targetVariantId}`,
+          );
+        }
+      } else {
+        console.warn(
+          `⚠️ No matching Color variant found for product ${handle}, skipping Category link`,
+        );
+      }
     }
 
     // Execute batch metafield updates if any
