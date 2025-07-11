@@ -1,5 +1,5 @@
 import type {EntryContext, AppLoadContext} from '@shopify/remix-oxygen';
-import { ServerRouter } from 'react-router';
+import {ServerRouter} from 'react-router';
 import {isbot} from 'isbot';
 import {renderToReadableStream} from 'react-dom/server';
 import {createContentSecurityPolicy} from '@shopify/hydrogen';
@@ -16,11 +16,23 @@ export default async function handleRequest(
       checkoutDomain: context.env.PUBLIC_CHECKOUT_DOMAIN,
       storeDomain: context.env.PUBLIC_STORE_DOMAIN,
     },
+    // Explicitly allow video/audio from your store + custom CDN
+    mediaSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`, // e.g. alabamachanin.myshopify.com
+      'https://shop.alabamachanin.com', // your custom video host
+    ],
   });
 
   const body = await renderToReadableStream(
     <NonceProvider>
-      <ServerRouter context={reactRouterContext} url={request.url} nonce={nonce} />
+      <ServerRouter
+        context={reactRouterContext}
+        url={request.url}
+        nonce={nonce}
+      />
     </NonceProvider>,
     {
       nonce,
