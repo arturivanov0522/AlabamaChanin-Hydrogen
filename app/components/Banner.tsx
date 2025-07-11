@@ -1,12 +1,11 @@
 import React from 'react';
 import classNames from 'classnames';
 import styles from '~/styles/banner.module.css';
-import {RichText, Image} from '@shopify/hydrogen';
+import {RichText, MediaFile} from '@shopify/hydrogen';
 import {IconArrow} from '~/assets/icons';
 import {findFirstLink} from '~/lib/utils';
 
 export interface BannerProps {
-  /** Media object for the banner */
   media: {
     __typename: 'MediaImage' | 'Video';
     image?: {
@@ -20,116 +19,139 @@ export interface BannerProps {
       url: string;
     }[];
   };
-  /** Title to display in the banner */
   title: string;
-  /** Rich text content as JSON string from Shopify */
   text?: string;
-  /** Optional flag to invert colors */
   invertColor?: boolean | string;
   page?: string;
 }
 
-/**
- * Renders a banner with optional media, title, and rich text content.
- */
 export function Banner(props: BannerProps) {
   const {media, title, text, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
 
-  let href: string | undefined;
-  if (text) {
+  const Wrapper: React.ElementType = (() => {
+    if (!text) return 'section';
     try {
       const json = JSON.parse(text);
       const firstLink = findFirstLink(json);
-      if (firstLink) href = firstLink;
-    } catch (error) {
-      console.error('Failed to parse text as JSON:', error);
+      return firstLink ? 'a' : 'section';
+    } catch {
+      return 'section';
     }
-  }
-  const Wrapper: React.ElementType = href ? 'a' : 'section';
+  })();
+
   const wrapperProps = {
-    ...(href ? {href} : {}),
-    className: classNames(styles.banner, 'block', 'relative', 'mb-8 md:mb-12', `${page == 'About Alabama Chanin' ? 'md:pb-0 md:!mb-0' : ''} ${title == 'TWO DECADES OF HAND-CRAFTED DESIGN' ? 'pb-[60px] sm:pb-0 sm:mb-0' : ''}`),
+    ...(Wrapper === 'a' ? {href: JSON.parse(text!).children[0].href} : {}),
+    className: classNames(
+      styles.banner,
+      'block relative mb-8 md:mb-12',
+      page === 'About Alabama Chanin' ? 'md:pb-0 md:!mb-0' : '',
+    ),
   };
+
+  // ==== NEW: coerce GenericFile → Video shape ====
+  let mediaData = media;
+  if (media.__typename === 'Video') {
+    // already correct
+    console.log(`media >>> `, media);
+  } else if (
+    // @ts-ignore
+    media.__typename === 'GenericFile' &&
+    // @ts-ignore
+    media.contentType?.startsWith('video')
+  ) {
+    // @ts-ignore
+    mediaData = {
+      __typename: 'Video',
+      sources: [
+        {
+          // @ts-ignore
+          mimeType: media.contentType,
+          // @ts-ignore
+          url: media.url,
+        },
+      ],
+    };
+  }
 
   return (
     <Wrapper {...wrapperProps}>
       <div className="relative">
-        {media.__typename === 'MediaImage' ? (
-          <Image className="w-full" data={media.image!} sizes="100vw" />
-        ) : (
-          <video
-            className={classNames(styles.bannerImg, `w-full`)}
-            muted
-            playsInline
-            autoPlay
-            loop
-          >
-            <source
-              src={media.sources?.[0]?.url}
-              type={media.sources?.[0]?.mimeType}
-            />
-          </video>
-        )}
+        <MediaFile
+          className={classNames(styles.bannerImg, 'w-full')}
+          data={mediaData}
+          /* only images need sizes */
+          sizes={mediaData.__typename === 'MediaImage' ? '100vw' : undefined}
+          /* video props — ignored for images */
+          controls
+          muted
+          playsInline
+          autoPlay
+          loop
+          crossOrigin="anonymous" // ← allow cross‐origin fetch
+          style={{height: 'auto', width: '100%'}}
+        />
 
+        {/* Title-only overlay */}
         {title && !text && (
-          <div className={`${page == 'About Alabama Chanin' ? 'relative sm:absolute !bottom-[-51px] !top-[initial] sm:!bottom-[initial] sm:!top-[50%]' : ''} absolute inset-0 flex items-center justify-center px-4 text-center`}>
+          <div className="absolute inset-0 flex items-center justify-center px-4 text-center">
             <h2
               className={classNames(
                 'txt-banner-title',
                 isInverted ? 'text-black' : 'text-white',
-                page === 'About Alabama Chanin' ? '!text-black sm:!text-white text-[1.8rem] max-w-[230px] md:max-w-[auto] md:text-[2.2rem] md:min-w-[490px]' : '',
               )}
             >
               {title}
             </h2>
           </div>
         )}
+
+        {/* Rich text caption */}
         {text && (
           <figcaption
             className={classNames(
-              'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none lg:bottom-0 xl:bottom-[-10px]',
+              'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none lg:bottom-0',
               isInverted ? 'text-black' : 'md:text-white text-black',
             )}
           >
-            {text && (
-              <RichText
-                data={text!}
-                components={{
-                  root({node}) {
-                    return (
-                      <div className={styles.bannerContentRoot}>
-                        {node.children}
-                      </div>
-                    );
-                  },
-                  paragraph({node}) {
-                    return (
-                      <p className="mt-0 mb-4 last:mb-0 last:pb-0">
-                        {node.children}
-                      </p>
-                    );
-                  },
-                  heading({node}) {
-                    const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                    return <Tag className={`${page == 'About Alabama Chanin' ? 'text-[2.3rem] leading-[2.8rem] md:txt-xl md:leading-[3rem] xl:text-[2.2rem] xl:leading-[3rem]' : 'txt-xl sm:text-[2.25rem] xl:text-[3.6rem] xl:leading-[4.2rem]'} mb-2 tracking-[.02em]`}>{node.children}</Tag>;
-                  },
-                  link({node}) {
-                    return (
-                      <span
-                        className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]"
-                      >
-                        {node.children}
-                        <IconArrow
-                          color={isInverted ? 'dark' : 'light'}
-                          aria-hidden="true"
-                        />
-                      </span>
-                    );
-                  },
-                }}
-              />
-            )}
+            <RichText
+              data={text}
+              components={{
+                root({node}) {
+                  return (
+                    <div className={styles.bannerContentRoot}>
+                      {node.children}
+                    </div>
+                  );
+                },
+                paragraph({node}) {
+                  return (
+                    <p className="mt-0 mb-4 last:mb-0 last:pb-0">
+                      {node.children}
+                    </p>
+                  );
+                },
+                heading({node}) {
+                  const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
+                  return (
+                    <Tag className="txt-xl mb-2 tracking-[.02em]">
+                      {node.children}
+                    </Tag>
+                  );
+                },
+                link({node}) {
+                  return (
+                    <span className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]">
+                      {node.children}
+                      <IconArrow
+                        color={isInverted ? 'dark' : 'light'}
+                        aria-hidden="true"
+                      />
+                    </span>
+                  );
+                },
+              }}
+            />
           </figcaption>
         )}
       </div>
