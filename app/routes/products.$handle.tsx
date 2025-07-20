@@ -206,7 +206,6 @@ export default function Product() {
 
   return (
     <>
-
       <div className="lg:hidden">
         {galleryImages?.length > 0 && (
           <Swiper
@@ -220,15 +219,15 @@ export default function Product() {
                 clickable: true,
               },
               breakpoints: {
-                  0: {
-                    spaceBetween: 20,
-                    slidesPerView: 1.5, // For mobile screens
-                  },
-                  768: {
-                    slidesPerView: 1.75, // For tablets and up
-                    spaceBetween: 120,
-                  }
-                }
+                0: {
+                  spaceBetween: 20,
+                  slidesPerView: 1.5, // For mobile screens
+                },
+                768: {
+                  slidesPerView: 1.75, // For tablets and up
+                  spaceBetween: 120,
+                },
+              },
             }}
             renderSlide={(item, idx) => (
               <div key={idx}>
@@ -247,7 +246,6 @@ export default function Product() {
         )}
         <div className="mt-4 swiper-pagination-pdp" />
       </div>
-
 
       <div className="flex flex-col product wrapper lg:flex-row px-[20px]">
         <div className="hidden relative lg:flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
@@ -286,43 +284,46 @@ export default function Product() {
             <div className="pt-1 pb-7">
               {sizeGuides && Boolean(sizeGuides.length) ? (
                 <>
-                 {product.title == 'Project Threadways 2025 Symposium | Virtual Download' ? (
-                  <>
-                    <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about this item?
-                      <Link to="/pages/contact" aria-label="Customer Care">
-                        <span className={`underline underline-offset-2 ml-2`}>
-                          Customer Care
+                  {product.title ==
+                  'Project Threadways 2025 Symposium | Virtual Download' ? (
+                    <>
+                      <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
+                        Questions about this item?
+                        <Link to="/pages/contact" aria-label="Customer Care">
+                          <span className={`underline underline-offset-2 ml-2`}>
+                            Customer Care
+                          </span>
+                        </Link>
+                      </p>
+                    </>
+                  ) : (
+                    <>
+                      <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
+                        Questions about Fit?
+                      </p>
+                      <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
+                        <span>
+                          View our{' '}
+                          <span
+                            className={`underline underline-offset-2 cursor-pointer`}
+                            // TODO: configure
+                            // onClick={() => setModalOpen(true)}
+                            role="button"
+                            tabIndex={0}
+                            aria-label={`Open size guide popup modal`}
+                          >
+                            Size Guide
+                          </span>
+                          &nbsp;or&nbsp;
                         </span>
-                      </Link>
-                    </p>
-                  </>
-                 ) : (
-                  <>
-                  <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">Questions about Fit?</p>
-                  <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
-                    <span>
-                      View our{' '}
-                      <span
-                        className={`underline underline-offset-2 cursor-pointer`}
-                        // TODO: configure
-                        // onClick={() => setModalOpen(true)}
-                        role="button"
-                        tabIndex={0}
-                        aria-label={`Open size guide popup modal`}
-                      >
-                        Size Guide
-                      </span>
-                      &nbsp;or&nbsp;
-                    </span>
-                    <Link to="/pages/contact" aria-label="Customer Care">
-                      <span className={`underline underline-offset-2`}>
-                        Customer Care
-                      </span>
-                    </Link>
-                  </p>
-                  </>
-                 )}
-
+                        <Link to="/pages/contact" aria-label="Customer Care">
+                          <span className={`underline underline-offset-2`}>
+                            Customer Care
+                          </span>
+                        </Link>
+                      </p>
+                    </>
+                  )}
                 </>
               ) : (
                 <p className="txt-xs">
@@ -347,14 +348,25 @@ export default function Product() {
             components={{
               heading({node}) {
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                return <Tag className="mt-4 lg:mt-3 mb-2 text-[1.4rem] lg:text-[1.2rem]">{node.children}</Tag>;
+                return (
+                  <Tag className="mt-4 lg:mt-3 mb-2 text-[1.4rem] lg:text-[1.2rem]">
+                    {node.children}
+                  </Tag>
+                );
               },
               paragraph({node}) {
-                return <p className="pb-2 m-0 txt-sm lg:text-[1.2rem]">{node.children}</p>;
+                return (
+                  <p className="pb-2 m-0 txt-sm lg:text-[1.2rem]">
+                    {node.children}
+                  </p>
+                );
               },
               link({node}) {
                 return (
-                  <a href={node.url} className="flex items-center gap-2 tracking-[.15em] text-[1.1rem] underline uppercase lg:text-[1.1rem]">
+                  <a
+                    href={node.url}
+                    className="flex items-center gap-2 tracking-[.15em] text-[1.1rem] underline uppercase lg:text-[1.1rem]"
+                  >
                     {node.children}
                     <IconArrow color="dark" aria-hidden="true" />
                   </a>
@@ -389,6 +401,7 @@ export default function Product() {
           title={carouselTitle}
           items={carouselDisplayItems}
           loop={true}
+          useArrows={true}
         />
       )}
 
