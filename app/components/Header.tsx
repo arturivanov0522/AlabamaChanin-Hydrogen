@@ -15,7 +15,7 @@ import {
   IconBag,
   IconSearch,
   IconCart,
-  IconArrow
+  IconArrow,
 } from '~/assets/icons';
 
 interface HeaderProps {
@@ -206,7 +206,9 @@ export function HeaderMenu({
                   'relative',
                   'inline-block',
                   'align-middle',
-                  viewport === 'desktop' ? 'px-[12px] py-[15px]' : 'py-[10px] px-[15px]'
+                  viewport === 'desktop'
+                    ? 'px-[12px] py-[15px]'
+                    : 'py-[10px] px-[15px]',
                 )}
                 end
                 onClick={close}
@@ -214,12 +216,16 @@ export function HeaderMenu({
                 style={activeLinkStyle}
                 to={url}
               >
-                <span className={classNames(
-                  'hover:underline',
-                  'hover:underline-offset-[5px]',
-                  'font-medium',
-                  hoveredId === item.id ? 'underline underline-offset-[5px]' : ''
-                )}>
+                <span
+                  className={classNames(
+                    'hover:underline',
+                    'hover:underline-offset-[5px]',
+                    'font-medium',
+                    hoveredId === item.id
+                      ? 'underline underline-offset-[5px]'
+                      : '',
+                  )}
+                >
                   {item.title}
                 </span>
               </NavLink>
@@ -233,19 +239,23 @@ export function HeaderMenu({
                     'transition-all',
                     'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
-                    hoveredId === item.id ? 'max-h-[auto] opacity-100 pointer-events-auto' : 'max-h-0 opacity-0 pointer-events-none'
+                    hoveredId === item.id
+                      ? 'max-h-[auto] opacity-100 pointer-events-auto'
+                      : 'max-h-0 opacity-0 pointer-events-none',
                   )}
                 >
-                  <div className={classNames(
-                    'lg:p-16',
-                    'lg:pt-8',
-                    'pl-18',
-                    'lg:pb-16',
-                    'pb-3',
-                    'z-50',
-                    'flex',
-                    'flex-col',                    
-                  )}>
+                  <div
+                    className={classNames(
+                      'lg:p-16',
+                      'lg:pt-8',
+                      'pl-18',
+                      'lg:pb-16',
+                      'pb-3',
+                      'z-50',
+                      'flex',
+                      'flex-col',
+                    )}
+                  >
                     {item.items.map((subItem) => {
                       const isSpacer = subItem.title.startsWith('(SPACER) ');
                       const title = isSpacer
@@ -277,7 +287,7 @@ export function HeaderMenu({
                           prefetch="intent"
                           style={activeLinkStyle}
                           to={subUrl || '/'}
-                        >  
+                        >
                           <span className="hover:underline hover:underline-offset-[5px] font-medium">
                             {title}
                           </span>
@@ -296,13 +306,25 @@ export function HeaderMenu({
         <div
           className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-10 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
         >
-          <p className={classNames(`uppercase tracking-xl text-[11px] p-0 m-0 mb-1 leading-normal`)}>
+          <p
+            className={classNames(
+              `uppercase tracking-xl text-[11px] p-0 m-0 mb-1 leading-normal`,
+            )}
+          >
             Speak with a stylist
           </p>
-          <p className={classNames(`lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`)}>
+          <p
+            className={classNames(
+              `lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`,
+            )}
+          >
             Monday - Friday 8:00 am - 5:00 pm CT
           </p>
-          <p className={classNames(`lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`)}>
+          <p
+            className={classNames(
+              `lg:text-base font-book text-[13px] tracking-[.02em] p-0 m-0 mb-1 leading-normal`,
+            )}
+          >
             Email us anytime:{' '}
             <a href="mailto:office@alabamachanin.com">
               office@alabamachanin.com
@@ -320,10 +342,7 @@ export function HeaderMenu({
             >
               Say hello
             </span>
-            <IconArrow
-              color='dark'
-              aria-hidden="true"
-            />
+            <IconArrow color="dark" aria-hidden="true" />
           </a>
         </div>
       )}
@@ -336,11 +355,14 @@ function HeaderCtas({
   cart,
 }: Pick<HeaderProps, 'isLoggedIn' | 'cart'>) {
   return (
-    <nav className="flex items-center justify-end w-full gap-x-3 lg:gap-x-4" role="navigation">
+    <nav
+      className="flex items-center justify-end w-full gap-x-3 lg:gap-x-4"
+      role="navigation"
+    >
       <NavLink
         className="items-center justify-end hidden lg:flex"
         prefetch="intent"
-        to="/account"
+        to="https://shop.alabamachanin.com/account"
         style={activeLinkStyle}
       >
         <Suspense fallback="Sign in">
@@ -502,6 +524,6 @@ function activeLinkStyle({
 }) {
   return {
     // fontWeight: isActive ? 'bold' : undefined,
-    color: isPending ? 'grey' : 'black'
+    color: isPending ? 'grey' : 'black',
   };
 }
