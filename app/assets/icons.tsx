@@ -123,40 +123,21 @@ export function IconArrow({
       height="8"
       viewBox="0 0 14 8"
       fill="none"
-      style={{fill: `var(--color-${color})`}}
+      style={{
+        fill: `var(--color-${color})`,
+        stroke: 'currentColor',
+      }}
     >
-      <line
-        x1="0"
-        y1="4"
-        x2="11"
-        y2="4"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-
-      <line
-        x1="11"
-        y1="4"
-        x2="8"
-        y2="1"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
-      <line
-        x1="11"
-        y1="4"
-        x2="8"
-        y2="7"
-        stroke="currentColor"
-        strokeWidth="1"
-      />
+      <line x1="0" y1="4" x2="11" y2="4" vectorEffect="non-scaling-stroke" />
+      <line x1="11" y1="4" x2="8" y2="1" vectorEffect="non-scaling-stroke" />
+      <line x1="11" y1="4" x2="8" y2="7" vectorEffect="non-scaling-stroke" />
     </svg>
   );
 }
 
 export const IconStar: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: string
+  size?: string;
 }> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
@@ -179,7 +160,7 @@ export const IconStar: React.FC<{
 
 export const IconUser: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: string
+  size?: string;
 }> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
@@ -202,7 +183,7 @@ export const IconUser: React.FC<{
 
 export const IconBag: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: string
+  size?: string;
 }> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
@@ -225,7 +206,7 @@ export const IconBag: React.FC<{
 
 export const IconCart: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: string
+  size?: string;
 }> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg
@@ -271,7 +252,7 @@ export const IconSearch: React.FC<{
 
 export const IconClose: React.FC<{
   color?: 'primary' | 'secondary' | 'tertiary' | 'text';
-  size?: string
+  size?: string;
 }> = ({color = 'text', size = 'h-[18px] w-[18px]'}) => {
   return (
     <svg

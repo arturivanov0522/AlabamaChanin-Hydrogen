@@ -108,26 +108,22 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="previous slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-10 h-full rotate-180 bg-white/25 swiper-button-prev-custom w-[25%]"
-
-              // absolute left-0 z-10 transform -translate-y-1/2
-              //top-1/2 lg:bg-white/5
-              // hidden lg:flex lg:items-center lg:justify-center lg:bg-white/5 cursor-pointer left-0 z-[99] swiper-button-prev-custom absolute top-0 translate-y-[-50%] rotate-180 lg:bottom-[65px] lg:w-[360px] lg:h-full lg:bg-[position:50%] lg:bg-no-repeat lg:bg-[length:35px_auto] lg:z-[101] lg:cursor-pointer
+              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-10 h-[65%] cursor-pointer rotate-180 bg-white/50 swiper-button-prev-custom w-[29%]"
             >
               <IconArrow
                 color="dark"
-                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
+                className="w-[24px] h-[16px] xl:w-[48px] xl:h-[28px]"
               />
             </div>
             <div
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-10 h-full bg-white/25 swiper-button-prev-custom w-[25%]"
+              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-10 h-[65%] cursor-pointer bg-white/50 swiper-button-prev-custom w-[29%]"
             >
               <IconArrow
                 color="dark"
-                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
+                className="w-[24px] h-[16px] xl:w-[48px] xl:h-[28px]"
               />
             </div>
           </>
