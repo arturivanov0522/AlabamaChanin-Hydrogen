@@ -2,7 +2,7 @@ import type {CartLineUpdateInput} from '@shopify/hydrogen/storefront-api-types';
 import type {CartLayout} from '~/components/CartMain';
 import {CartForm, Image, type OptimisticCartLine} from '@shopify/hydrogen';
 import {useVariantUrl} from '~/lib/variants';
-import { Link } from 'react-router';
+import {Link} from 'react-router';
 import {ProductPrice} from './ProductPrice';
 import {useAside} from './Aside';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
@@ -29,11 +29,7 @@ export function CartLineItem({
     <li key={id} className="flex py-10 cart-line">
       {image && (
         <div className="w-1/3 mr-6">
-        <Image
-          alt={title}
-          data={image}
-          loading="lazy"
-        />
+          <Image alt={title} data={image} loading="lazy" />
         </div>
       )}
 
@@ -78,7 +74,18 @@ function CartLineQuantity({line}: {line: CartLine}) {
 
   return (
     <div className="cart-line-quantity">
-      <small className="font-medium tracking-widest uppercase">Qty: {quantity} &nbsp;&nbsp;</small>
+      <small className="font-medium tracking-widest uppercase">
+        Qty: {quantity} &nbsp;&nbsp;
+      </small>
+      <ul>
+        {line.merchandise.selectedOptions.map((option) => (
+          <li key={option.name}>
+            <small className="font-medium tracking-widest uppercase">
+              {option.name}: {option.value}
+            </small>
+          </li>
+        ))}
+      </ul>
       <div className="mt-2">
         <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
       </div>
@@ -127,7 +134,11 @@ function CartLineRemoveButton({
       action={CartForm.ACTIONS.LinesRemove}
       inputs={{lineIds}}
     >
-      <button disabled={disabled} type="submit" className="font-medium tracking-widest text-[.7em] border-b-1 uppercase">
+      <button
+        disabled={disabled}
+        type="submit"
+        className="font-medium tracking-widest text-[.7em] border-b-1 uppercase"
+      >
         Remove
       </button>
     </CartForm>
