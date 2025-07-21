@@ -487,6 +487,33 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
   }
 ` as const;
 
+const PRODUCT_CARD_FRAGMENT = `#graphql
+  fragment MoneyProductItem on MoneyV2 {
+    amount
+    currencyCode
+  }
+  fragment ProductCard on Product {
+    id
+    handle
+    title
+    featuredImage {
+      id
+      altText
+      url
+      width
+      height
+    }
+    priceRange {
+      minVariantPrice {
+        ...MoneyProductItem
+      }
+      maxVariantPrice {
+        ...MoneyProductItem
+      }
+    }
+  }
+` as const;
+
 const PRODUCT_FRAGMENT = `#graphql
   fragment Product on Product {
     id
@@ -605,8 +632,33 @@ const PRODUCT_FRAGMENT = `#graphql
       }
     }
 
+    relatedProductsCollection: metafield(namespace: "custom_fields", key: "related_products_collection") {
+      reference {
+        ... on Collection {
+          products(first: 10) {
+            nodes {
+              ...ProductCard
+            }
+          }
+        }
+      }
+    }
+
+    materialProductsCollection: metafield(namespace: "custom_fields", key: "material_products_collection") {
+      reference {
+        ... on Collection {
+          products(first: 10) {
+            nodes {
+              ...ProductCard
+            }
+          }
+        }
+      }
+    }
+
   }
   ${PRODUCT_VARIANT_FRAGMENT}
+  ${PRODUCT_CARD_FRAGMENT}
 ` as const;
 
 const PRODUCT_QUERY = `#graphql
@@ -621,4 +673,5 @@ const PRODUCT_QUERY = `#graphql
     }
   }
   ${PRODUCT_FRAGMENT}
+  ${PRODUCT_CARD_FRAGMENT}
 ` as const;
