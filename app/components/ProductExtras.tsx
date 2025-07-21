@@ -1,4 +1,4 @@
-import { Link, useLoaderData } from 'react-router';
+import {Link, useLoaderData} from 'react-router';
 import {Image, Money} from '@shopify/hydrogen';
 import type {ProductFragment} from 'storefrontapi.generated';
 import {useEffect, useState} from 'react';
@@ -14,7 +14,7 @@ export function ProductExtras() {
   }
 
   const relatedProductsCollection = product?.metafields?.find(
-    (m) => m.namespace === 'custom_fields' && m.key === 'related_products_collection',
+    (m) => m.namespace === 'custom' && m.key === 'related_products_collection',
   )?.reference as any;
 
   const relatedProducts = relatedProductsCollection?.products?.nodes
@@ -22,7 +22,7 @@ export function ProductExtras() {
     : [];
 
   const materialProductsCollection = product?.metafields?.find(
-    (m) => m.namespace === 'custom_fields' && m.key === 'material_products_collection',
+    (m) => m.namespace === 'custom' && m.key === 'material_products_collection',
   )?.reference as any;
 
   const materialProducts = materialProductsCollection?.products?.nodes
@@ -63,14 +63,20 @@ export function ProductExtras() {
             <span className="text-gray-500 txt-sm">No image available</span>
           </div>
         )}
-        <h4 className="mt-4 font-roman text-pretty text-[1.4rem] leading-[1.8rem] tracking-[.05em]">{p.title}</h4>
-        <Money className="mt-3 txt-title-caps" data={p.priceRange.minVariantPrice} />
+        <h4 className="mt-4 font-roman text-pretty text-[1.4rem] leading-[1.8rem] tracking-[.05em]">
+          {p.title}
+        </h4>
+        <Money
+          className="mt-3 txt-title-caps"
+          data={p.priceRange.minVariantPrice}
+        />
       </Link>
     );
   };
 
   const buttonClasses = 'txt-title-caps tracking-[.16em] cursor-pointer';
-  const tabClasses = 'grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-[88%] lg:max-w-[48%] mx-auto';
+  const tabClasses =
+    'grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-[88%] lg:max-w-[48%] mx-auto';
 
   return (
     <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
@@ -103,21 +109,21 @@ export function ProductExtras() {
       <div className="my-8">
         {activeTab === 'related' && relatedProducts.length > 0 && (
           <div className={tabClasses}>
-            {relatedProducts.map((p:any) => (
+            {relatedProducts.map((p: any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'recent' && recentProducts.length > 0 && (
           <div className={tabClasses}>
-            {recentProducts.map((p:any) => (
+            {recentProducts.map((p: any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'material' && materialProducts.length > 0 && (
           <div className={tabClasses}>
-            {materialProducts.map((p:any) => (
+            {materialProducts.map((p: any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
