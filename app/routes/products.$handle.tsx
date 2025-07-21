@@ -27,6 +27,7 @@ import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
 import {ProductExtras} from '~/components/ProductExtras';
 import {Carousel} from '~/components/Carousel';
+import {TwoBlockContent} from '~/components/TwoBlockContent';
 import {useEffect, useState} from 'react';
 import Swiper from '../components/Swiper';
 
@@ -115,6 +116,11 @@ export default function Product() {
       }) || [];
   const carouselTitle =
     carouselObj?.fields.find((f: any) => f.key === 'title')?.value || '';
+
+  const feature1Content = product.feature1Content?.value;
+  const feature1Image = product.feature1Image?.reference;
+  const feature2Content = product.feature2Content?.value;
+  const feature2Image = product.feature2Image?.reference;
 
   // If there are fewer than 3 items, duplicate them for a continuous loop
   const carouselDisplayItems =
@@ -384,6 +390,24 @@ export default function Product() {
         </div>
       </div>
 
+      {feature1Content && feature1Image && (
+        <TwoBlockContent
+          page="Product"
+          block1={feature1Content}
+          block1Images={[feature1Image]}
+          block2=""
+        />
+      )}
+
+      {feature2Content && feature2Image && (
+        <TwoBlockContent
+          page="Product"
+          block1={feature2Content}
+          block1Images={[feature2Image]}
+          block2=""
+        />
+      )}
+
       {carouselDisplayItems.length > 0 && (
         <Carousel
           title={carouselTitle}
@@ -532,6 +556,37 @@ const PRODUCT_FRAGMENT = `#graphql
                 }
               }
             }
+          }
+        }
+      }
+    }
+
+    feature1Content: metafield(namespace: "custom", key: "feature_1_content") {
+      value
+    }
+    feature1Image: metafield(namespace: "custom", key: "feature_1_image") {
+      reference {
+        ... on MediaImage {
+          image {
+            url
+            altText
+            width
+            height
+          }
+        }
+      }
+    }
+    feature2Content: metafield(namespace: "custom", key: "feature_2_content") {
+      value
+    }
+    feature2Image: metafield(namespace: "custom", key: "feature_2_image") {
+      reference {
+        ... on MediaImage {
+          image {
+            url
+            altText
+            width
+            height
           }
         }
       }
