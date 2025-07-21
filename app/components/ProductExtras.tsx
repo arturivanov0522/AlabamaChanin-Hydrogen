@@ -6,19 +6,28 @@ import {useEffect, useState} from 'react';
 export function ProductExtras() {
   const {product} = useLoaderData<{product: ProductFragment}>();
 
-  const relatedProducts =
-    product?.metafields?.find(
-      (m) =>
-        m.namespace === 'shopify--discovery--product_recommendation' &&
-        m.key === 'related_products',
-    )?.references?.nodes || [];
+  function getRandomItems<T>(arr: T[], count: number): T[] {
+    return arr
+      .slice()
+      .sort(() => 0.5 - Math.random())
+      .slice(0, count);
+  }
 
-  const materialProducts =
-    product?.metafields?.find(
-      (m) =>
-        m.namespace === 'custom_fields' &&
-        m.key === 'material_products_collection',
-    )?.reference?.products?.nodes || [];
+  const relatedProductsCollection = product?.metafields?.find(
+    (m) => m.namespace === 'custom_fields' && m.key === 'related_products_collection',
+  )?.reference as any;
+
+  const relatedProducts = relatedProductsCollection?.products?.nodes
+    ? getRandomItems(relatedProductsCollection.products.nodes, 3)
+    : [];
+
+  const materialProductsCollection = product?.metafields?.find(
+    (m) => m.namespace === 'custom_fields' && m.key === 'material_products_collection',
+  )?.reference as any;
+
+  const materialProducts = materialProductsCollection?.products?.nodes
+    ? getRandomItems(materialProductsCollection.products.nodes, 3)
+    : [];
 
   const [recentProducts, setRecentProducts] = useState<ProductFragment[]>([]);
   const [activeTab, setActiveTab] = useState<'related' | 'recent' | 'material'>(
