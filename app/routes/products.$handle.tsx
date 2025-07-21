@@ -488,11 +488,11 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
 ` as const;
 
 const PRODUCT_CARD_FRAGMENT = `#graphql
-  fragment MoneyProductItem on MoneyV2 {
+  fragment MoneyCardItem on MoneyV2 {
     amount
     currencyCode
   }
-  fragment ProductCard on Product {
+  fragment ProductCardExtras on Product {
     id
     handle
     title
@@ -505,10 +505,10 @@ const PRODUCT_CARD_FRAGMENT = `#graphql
     }
     priceRange {
       minVariantPrice {
-        ...MoneyProductItem
+        ...MoneyCardItem
       }
       maxVariantPrice {
-        ...MoneyProductItem
+        ...MoneyCardItem
       }
     }
   }
@@ -637,7 +637,7 @@ const PRODUCT_FRAGMENT = `#graphql
         ... on Collection {
           products(first: 10) {
             nodes {
-              ...ProductCard
+              ...ProductCardExtras
             }
           }
         }
@@ -649,7 +649,7 @@ const PRODUCT_FRAGMENT = `#graphql
         ... on Collection {
           products(first: 10) {
             nodes {
-              ...ProductCard
+              ...ProductCardExtras
             }
           }
         }
