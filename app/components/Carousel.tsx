@@ -60,7 +60,7 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               },
               1500: {
                 slidesPerView: 2.5, // For tablets and up
-                spaceBetween: 50,
+                spaceBetween: 160,
               },
             },
           }}
@@ -108,7 +108,7 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="previous slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-10 h-[65%] cursor-pointer rotate-180 bg-white/50 swiper-button-prev-custom w-[29%]"
+              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-10 h-[65%] cursor-pointer rotate-180 bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]"
             >
               <IconArrow
                 color="dark"
@@ -119,7 +119,7 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-10 h-[65%] cursor-pointer bg-white/50 swiper-button-prev-custom w-[29%]"
+              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-10 h-[65%] cursor-pointer bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]"
             >
               <IconArrow
                 color="dark"
