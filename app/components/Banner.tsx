@@ -84,7 +84,6 @@ export function Banner(props: BannerProps) {
           sizes={mediaData.__typename === 'MediaImage' ? '100vw' : undefined}
           /* video props — ignored for images */
           controls
-          muted
           playsInline
           autoPlay
           loop

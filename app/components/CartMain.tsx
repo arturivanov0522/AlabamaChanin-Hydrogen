@@ -1,5 +1,5 @@
 import {useOptimisticCart} from '@shopify/hydrogen';
-import { Link } from 'react-router';
+import {Link} from 'react-router';
 import type {CartApiQueryFragment} from 'storefrontapi.generated';
 import {useAside} from '~/components/Aside';
 import {CartLineItem} from '~/components/CartLineItem';
@@ -26,7 +26,7 @@ export function CartMain({layout, cart: originalCart}: CartMainProps) {
   const withDiscount =
     cart &&
     Boolean(cart?.discountCodes?.filter((code) => code.applicable)?.length);
-  const className = `cart-main md:pt-12 ${withDiscount ? 'with-discount' : ''}`;
+  const className = `cart-main ${withDiscount ? 'with-discount' : ''}`;
   const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
 
   return (
@@ -55,11 +55,13 @@ function CartEmpty({
   const {close} = useAside();
   return (
     <div hidden={hidden} className="px-[18px] mt-12">
-      <p className="p-0 m-0 !mt-6 !mb-3 tracking-[.01em]">You have no items in your bag.</p>
+      <p className="p-0 m-0 !mt-6 !mb-3 tracking-[.01em]">
+        You have no items in your bag.
+      </p>
       <Link to="/collections" onClick={close} prefetch="viewport">
         <span className="flex items-center gap-6 md:gap-4 txt-md tracking-[.15em]">
           Shop Collection
-          <IconArrow color='dark' />
+          <IconArrow color="dark" />
         </span>
       </Link>
     </div>

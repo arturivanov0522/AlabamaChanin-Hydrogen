@@ -425,6 +425,7 @@ export default function Product() {
           title={carouselTitle}
           items={carouselDisplayItems}
           loop={true}
+          useArrows={true}
         />
       )}
 
