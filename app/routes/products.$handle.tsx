@@ -27,6 +27,7 @@ import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
 import {ProductExtras} from '~/components/ProductExtras';
 import {Carousel} from '~/components/Carousel';
+import {TabbedCarousel} from '~/components/TabbedCarousel';
 import {TwoBlockContent} from '~/components/TwoBlockContent';
 import {useEffect, useState} from 'react';
 import Swiper from '../components/Swiper';
@@ -127,6 +128,48 @@ export default function Product() {
     carouselItems.length > 0 && carouselItems.length < 3
       ? [...carouselItems, ...carouselItems]
       : carouselItems;
+
+  const productToCarouselItem = (p: any) => {
+    const img = p.featuredImage || p.images?.nodes?.[0];
+    return {
+      title: p.title,
+      image: {
+        url: img?.url || '',
+        altText: img?.altText || '',
+        width: img?.width || 800,
+        height: img?.height || 800,
+      },
+      text: '',
+    };
+  };
+
+  const relatedCollection = product.relatedProductsCollection?.reference;
+  const relatedItems =
+    relatedCollection?.products?.nodes.map(productToCarouselItem) || [];
+  const relatedTitle = relatedCollection?.title || 'Related Products';
+
+  const materialCollection = product.materialProductsCollection?.reference;
+  const materialItems =
+    materialCollection?.products?.nodes.map(productToCarouselItem) || [];
+  const materialTitle = materialCollection?.title || 'More in this Material';
+
+  const carouselSections = [
+    relatedItems.length && {
+      key: 'related',
+      title: relatedTitle,
+      items: relatedItems,
+    },
+    carouselDisplayItems.length && {
+      key: 'carousel',
+      title: carouselTitle,
+      items: carouselDisplayItems,
+    },
+    materialItems.length && {
+      key: 'material',
+      title: materialTitle,
+      items: materialItems,
+    },
+  ].filter(Boolean) as Array<{key: string; title: string; items: any[]}>;
 
   // Access global settings loaded at the root
   const {globalSettings} = useRouteLoaderData<RootLoader>('root');
@@ -408,12 +451,8 @@ export default function Product() {
         />
       )}
 
-      {carouselDisplayItems.length > 0 && (
-        <Carousel
-          title={carouselTitle}
-          items={carouselDisplayItems}
-          loop={true}
-        />
+      {carouselSections.length > 0 && (
+        <TabbedCarousel sections={carouselSections} />
       )}
 
       <ProductExtras />
@@ -470,6 +509,28 @@ const PRODUCT_VARIANT_FRAGMENT = `#graphql
     unitPrice {
       amount
       currencyCode
+    }
+  }
+` as const;
+
+const SIMPLE_PRODUCT_FRAGMENT = `#graphql
+  fragment SimpleProduct on Product {
+    id
+    handle
+    title
+    featuredImage {
+      url
+      altText
+      width
+      height
+    }
+    images(first: 1) {
+      nodes {
+        url
+        altText
+        width
+        height
+      }
     }
   }
 ` as const;
@@ -592,8 +653,34 @@ const PRODUCT_FRAGMENT = `#graphql
       }
     }
 
+    relatedProductsCollection: metafield(namespace: "custom", key: "related_products_collection") {
+      reference {
+        ... on Collection {
+          title
+          products(first: 10) {
+            nodes {
+              ...SimpleProduct
+            }
+          }
+        }
+      }
+    }
+    materialProductsCollection: metafield(namespace: "custom", key: "material_products_collection") {
+      reference {
+        ... on Collection {
+          title
+          products(first: 10) {
+            nodes {
+              ...SimpleProduct
+            }
+          }
+        }
+      }
+    }
+
   }
   ${PRODUCT_VARIANT_FRAGMENT}
+  ${SIMPLE_PRODUCT_FRAGMENT}
 ` as const;
 
 const PRODUCT_QUERY = `#graphql
