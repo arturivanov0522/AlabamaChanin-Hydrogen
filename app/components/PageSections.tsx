@@ -28,7 +28,13 @@ function extractMedia(fields: any[]): any[] {
   return [];
 }
 
-export function PageSections({sections, page}: {sections: any[], page: string}) {
+export function PageSections({
+  sections,
+  page,
+}: {
+  sections: any[];
+  page: string;
+}) {
   return (
     <>
       {sections.map((section, idx) => {
