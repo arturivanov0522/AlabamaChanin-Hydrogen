@@ -633,7 +633,7 @@ const PRODUCT_FRAGMENT = `#graphql
       }
     }
 
-    relatedProductsCollection: metafield(namespace: "custom_fields", key: "related_products_collection") {
+    relatedProductsCollection: metafield(namespace: "custom", key: "related_products_collection") {
       reference {
         ... on Collection {
           products(first: 10) {
@@ -645,7 +645,7 @@ const PRODUCT_FRAGMENT = `#graphql
       }
     }
 
-    materialProductsCollection: metafield(namespace: "custom_fields", key: "material_products_collection") {
+    materialProductsCollection: metafield(namespace: "custom", key: "material_products_collection") {
       reference {
         ... on Collection {
           products(first: 10) {
