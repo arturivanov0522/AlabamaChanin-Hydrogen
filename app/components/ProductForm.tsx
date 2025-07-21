@@ -33,16 +33,14 @@ export function ProductForm({
             key={option.name}
           >
             <button
-              className={`txt-title-caps tracking-[.15em] my-2 cursor-pointer flex justify-between w-full items-center`}
+              className={`txt-title-caps tracking-[.15em] my-2 cursor-pointer flex w-full text-left`}
             >
-              <div>
-                {option.name}
-                <span className="ml-2 text-tertiary">
-                  {option.optionValues.find((v) => v.selected)?.name
-                    ? ` ${option.optionValues.find((v) => v.selected)?.name}`
-                    : ''}
-                </span>
-              </div>
+              <div>{option.name}</div>
+              <span className="ml-4 text-tertiary">
+                {option.optionValues.find((v) => v.selected)?.name
+                  ? ` ${option.optionValues.find((v) => v.selected)?.name}`
+                  : ''}
+              </span>
             </button>
 
             <div>
