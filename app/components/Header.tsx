@@ -240,8 +240,8 @@ export function HeaderMenu({
                     'duration-[750ms]',
                     viewport === 'desktop' && 'absolute -left-8',
                     hoveredId === item.id
-                      ? 'max-h-[auto] opacity-100 pointer-events-auto'
-                      : 'max-h-0 opacity-0 pointer-events-none',
+                      ? 'opacity-100 pointer-events-auto'
+                      : 'opacity-0 pointer-events-none',
                   )}
                 >
                   <div
