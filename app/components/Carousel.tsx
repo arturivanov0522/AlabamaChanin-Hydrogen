@@ -11,6 +11,7 @@ export interface CarouselItem {
     height: number;
   };
   text: string;
+  pdp: boolean;
 }
 
 export interface CarouselProps {
@@ -18,11 +19,12 @@ export interface CarouselProps {
   items: CarouselItem[];
   loop: boolean;
   useArrows: boolean;
+  pdp?: boolean;
 }
 
-export function Carousel({title, items, useArrows}: CarouselProps) {
+export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
   return (
-    <section className="relative px-[20px] xl:px-[30px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24">
+    <section className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}>
       <Wheel className="absolute hidden w-48 h-48 left-24 -top-32 sm:block sm:w-24 sm:h-24 sm:-top-10 lg:w-48 lg:h-48 lg:-top-34" />
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">
@@ -52,20 +54,20 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               },
               1024: {
                 slidesPerView: 1.6, // For tablets and up
-                spaceBetween: 160,
+                spaceBetween: 140,
               },
               1250: {
-                slidesPerView: 1.9, // For tablets and up
-                spaceBetween: 160,
+                slidesPerView: 2.28, // For tablets and up
+                spaceBetween: 150,
               },
               1500: {
-                slidesPerView: 2.5, // For tablets and up
-                spaceBetween: 160,
+                slidesPerView: 2.28, // For tablets and up
+                spaceBetween: 150,
               },
             },
           }}
           renderSlide={(item, idx) => (
-            <div key={idx} className="m-auto max-w-[550px]">
+            <div key={idx} className="m-auto">
               {item.image?.url && (
                 <img
                   src={item.image.url}
@@ -108,22 +110,22 @@ export function Carousel({title, items, useArrows}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="previous slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-10 h-[65%] cursor-pointer rotate-180 bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]"
+              className={`${pdp ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-1 h-[64%] cursor-pointer rotate-180 bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
             >
               <IconArrow
                 color="dark"
-                className="w-[24px] h-[16px] xl:w-[48px] xl:h-[28px]"
+                className={`${pdp ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'} xl:w-[48px] xl:h-[28px]`}
               />
             </div>
             <div
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className="hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-10 h-[65%] cursor-pointer bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]"
+              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
             >
               <IconArrow
                 color="dark"
-                className="w-[24px] h-[16px] xl:w-[48px] xl:h-[28px]"
+                className={`${pdp ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'}  xl:w-[48px] xl:h-[28px]`}
               />
             </div>
           </>
