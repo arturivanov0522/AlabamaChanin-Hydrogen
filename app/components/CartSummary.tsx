@@ -15,10 +15,10 @@ export function CartSummary({cart, layout}: CartSummaryProps) {
 
   return (
     <div aria-labelledby="cart-summary" className={className}>
-      <p className="font-book text-[.76em] tracking-[.02em] leading-normal">Please update bag here. Changes cannot be made during the checkout process.<br/>Shipping reflects transit time only.</p>
+      <p className="font-book text-[.75em] tracking-[.02em] leading-normal mt-0 xl:text-[1.3rem]">Please update bag here. Changes cannot be made during the checkout process.<br/>Shipping reflects transit time only.</p>
       {/* <h4>Totals</h4> */}
       <dl className="pb-5 mb-7 border-b-1 border-b-[#ebebeb] flex justify-between font-medium tracking-[.07em] uppercase cart-subtotal text-[.74em]">
-        <dt className="tracking-[.17em]">Subtotal:</dt>
+        <dt className="tracking-[.2em] text-[1.1rem]">Subtotal:</dt>
         <dd className="font-book">
           {cart.cost?.subtotalAmount?.amount ? (
             <Money data={cart.cost?.subtotalAmount} />
