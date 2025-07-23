@@ -496,3 +496,11 @@ button.reset:hover:not(:has(> *)) {
   width: 5px !important;
   height: 5px !important;
 }
+
+.pdp-carousel .swiper-slide {
+  opacity: .3;
+}
+
+.pdp-carousel .swiper-slide.swiper-slide-active {
+  opacity: 1;
+}
