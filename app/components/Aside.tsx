@@ -84,7 +84,7 @@ export function Aside({
               </button>
           ) : (
             <header className={`relative wrapper flex items-center justify-between ${type == 'cart' ? 'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]' : ''}`}>
-              {type == 'cart' && <h3 className="text-[1.8rem] md:text-[2.5rem] lg:text-[3.6rem] md:leading-normal relative top-[4px]">{heading}</h3>}
+              {type == 'cart' && <h3 className="leading-normal text-[1.7rem] md:text-[2.5rem] tracking-[.02em] lg:text-[3.6rem] md:leading-normal relative top-[4px]">{heading}</h3>}
               {type == 'cart' ? <button className={`cursor-pointer close reset absolute right-[18px] md:right-[18px] lg:right-[35px] top-[50%] translate-y-[-50%]`} onClick={close} aria-label="Close"><IconClose color="text" size="w-[12px] h-[12px] md:w-[25px] md:h-[25px]"/></button> : <button className={`close reset absolute ${type == 'mobile' ? 'left-[21px] bottom-[2px]' : 'right-[18px] top-[15px]'}`} onClick={close} aria-label="Close"><IconClose color="text" size="w-[12px] h-[12px] md:w-[18px] md:h-[18px]"/></button>}
             </header>
           )}

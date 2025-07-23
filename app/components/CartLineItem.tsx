@@ -43,7 +43,7 @@ export function CartLineItem({
             }
           }}
         >
-          <span className="inline-block mb-2 font-book">{product.title}</span>
+          <span className="text-[1.3rem] tracking-[.04em] inline-block mb-3 font-book">{product.title}</span>
         </Link>
         {/* <ProductPrice price={line?.cost?.totalAmount} /> */}
         {/* <ul>
@@ -74,13 +74,13 @@ function CartLineQuantity({line}: {line: CartLine}) {
 
   return (
     <div className="cart-line-quantity">
-      <small className="font-medium tracking-widest uppercase">
+      <small className="font-medium tracking-widest uppercase text-[1.1rem]">
         Qty: {quantity} &nbsp;&nbsp;
       </small>
       <ul>
         {line.merchandise.selectedOptions.map((option) => (
-          <li key={option.name}>
-            <small className="font-medium tracking-widest uppercase">
+          <li key={option.name} className="mb-0">
+            <small className="font-medium tracking-widest uppercase text-[1.1rem]">
               {option.name}: {option.value}
             </small>
           </li>
@@ -89,7 +89,7 @@ function CartLineQuantity({line}: {line: CartLine}) {
       <div className="mt-2">
         <CartLineRemoveButton lineIds={[lineId]} disabled={!!isOptimistic} />
       </div>
-      <div className="flex gap-3 mt-4">
+      <div className="flex gap-3 mt-4 text-[1.1rem]">
         <CartLineUpdateButton lines={[{id: lineId, quantity: prevQuantity}]}>
           <button
             aria-label="Decrease quantity"
@@ -137,7 +137,7 @@ function CartLineRemoveButton({
       <button
         disabled={disabled}
         type="submit"
-        className="font-medium tracking-widest text-[.7em] border-b-1 uppercase"
+        className="font-medium text-[1.1rem] tracking-[.18em] mt-3 border-b-1 uppercase antialiased"
       >
         Remove
       </button>
