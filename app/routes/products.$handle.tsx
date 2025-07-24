@@ -576,10 +576,11 @@ const PRODUCT_FRAGMENT = `#graphql
     }
 
     relatedProductsCurated: metafield(namespace: "custom", key: "related_products_curated") {
-      references(first: 10) {
+      references(first: 3) {
         nodes {
           ... on Product {
             id
+            availableForSale
             handle
             title
             featuredImage {
@@ -600,10 +601,11 @@ const PRODUCT_FRAGMENT = `#graphql
     }
 
     materialProductsCurated: metafield(namespace: "custom", key: "material_products_curated") {
-      references(first: 10) {
+      references(first: 3) {
         nodes {
           ... on Product {
             id
+            availableForSale
             handle
             title
             featuredImage {
@@ -629,6 +631,7 @@ const PRODUCT_FRAGMENT = `#graphql
           products(first: 10) {
             nodes {
               id
+              availableForSale
               handle
               title
               featuredImage {
@@ -655,6 +658,7 @@ const PRODUCT_FRAGMENT = `#graphql
           products(first: 10) {
             nodes {
               id
+              availableForSale
               handle
               title
               featuredImage {

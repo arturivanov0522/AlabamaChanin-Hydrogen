@@ -9,14 +9,18 @@ export function ProductExtras() {
   const relatedCollection =
     (product as any).relatedProductsCollection?.reference?.products?.nodes || [];
   const relatedCurated =
-    (product as any).relatedProductsCurated?.references?.nodes || [];
-  const relatedProducts = [...relatedCurated, ...relatedCollection].slice(0, 3);
+    ((product as any).relatedProductsCurated?.references?.nodes || [])
+      .filter((p: any) => p.availableForSale)
+      .slice(0, 3);
 
   const materialCollection =
     (product as any).materialProductsCollection?.reference?.products?.nodes || [];
   const materialCurated =
-    (product as any).materialProductsCurated?.references?.nodes || [];
-  const materialProducts = [...materialCurated, ...materialCollection].slice(0, 3);
+    ((product as any).materialProductsCurated?.references?.nodes || [])
+      .filter((p: any) => p.availableForSale)
+      .slice(0, 3);
+  const [relatedProducts, setRelatedProducts] = useState<ProductFragment[]>([]);
+  const [materialProducts, setMaterialProducts] = useState<ProductFragment[]>([]);
 
   const [recentProducts, setRecentProducts] = useState<ProductFragment[]>([]);
   const [activeTab, setActiveTab] = useState<'related' | 'recent' | 'material'>(
@@ -61,13 +65,49 @@ export function ProductExtras() {
   const buttonClasses = 'txt-title-caps tracking-[.16em] cursor-pointer';
   const tabClasses = 'grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-[88%] lg:max-w-[48%] mx-auto';
 
+  const buildList = (
+    collection: ProductFragment[],
+    curated: ProductFragment[],
+  ) => {
+    const curatedList = curated;
+    const needed = 3 - curatedList.length;
+    const pool = collection.filter(
+      (p) => p.availableForSale && !curatedList.some((c) => c.id === p.id),
+    );
+    const result = [...curatedList];
+    for (let i = 0; i < needed && pool.length; i++) {
+      const idx = Math.floor(Math.random() * pool.length);
+      result.push(pool.splice(idx, 1)[0]);
+    }
+    return result;
+  };
+
+  useEffect(() => {
+    if (activeTab === 'related' && relatedProducts.length === 0) {
+      setRelatedProducts(buildList(relatedCollection, relatedCurated));
+    }
+    if (activeTab === 'material' && materialProducts.length === 0) {
+      setMaterialProducts(buildList(materialCollection, materialCurated));
+    }
+  }, [activeTab, relatedCollection, relatedCurated, materialCollection, materialCurated]);
+
+  const handleRelatedClick = () => {
+    setRelatedProducts(buildList(relatedCollection, relatedCurated));
+    setActiveTab('related');
+  };
+
+  const handleMaterialClick = () => {
+    setMaterialProducts(buildList(materialCollection, materialCurated));
+    setActiveTab('material');
+  };
+
   return (
     <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
       <div className="flex items-center justify-center gap-8">
-        {relatedProducts.length > 0 && (
+        {relatedCollection.length > 0 && (
           <button
             className={`${buttonClasses} ${activeTab === 'related' ? 'font-medium underline' : 'font-roman'}`}
-            onClick={() => setActiveTab('related')}
+            onClick={handleRelatedClick}
           >
             Related Products
           </button>
@@ -80,10 +120,10 @@ export function ProductExtras() {
             Recently Viewed
           </button>
         )}
-        {materialProducts.length > 0 && (
+        {materialCollection.length > 0 && (
           <button
             className={`${buttonClasses} ${activeTab === 'material' ? 'font-medium underline' : 'font-roman'}`}
-            onClick={() => setActiveTab('material')}
+            onClick={handleMaterialClick}
           >
             More in This Material
           </button>
