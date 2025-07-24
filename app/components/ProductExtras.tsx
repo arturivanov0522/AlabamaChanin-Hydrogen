@@ -96,7 +96,7 @@ export function ProductExtras() {
 
   return (
     <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
-      <div className="flex items-center justify-center gap-8">
+      <div className="flex items-center justify-center gap-16">
         {relatedProducts.length > 0 && (
           <button
             className={`${buttonClasses} ${activeTab === 'related' ? 'font-medium underline' : 'font-roman'}`}
