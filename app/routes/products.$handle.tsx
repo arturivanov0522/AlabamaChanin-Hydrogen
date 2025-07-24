@@ -674,5 +674,4 @@ const PRODUCT_QUERY = `#graphql
     }
   }
   ${PRODUCT_FRAGMENT}
-  ${PRODUCT_CARD_FRAGMENT}
 ` as const;
