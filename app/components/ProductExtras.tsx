@@ -13,21 +13,37 @@ export function ProductExtras() {
       .slice(0, count);
   }
 
-  const relatedProductsCollection = product?.metafields?.find(
-    (m) => m.namespace === 'custom' && m.key === 'related_products_collection',
-  )?.reference as any;
-
-  const relatedProducts = relatedProductsCollection?.products?.nodes
-    ? getRandomItems(relatedProductsCollection.products.nodes, 3)
+  const relatedProducts = product.relatedProductsCollection?.reference?.products
+    ?.nodes
+    ? getRandomItems(
+        product.relatedProductsCollection.reference.products.nodes,
+        3,
+      )
     : [];
 
-  const materialProductsCollection = product?.metafields?.find(
-    (m) => m.namespace === 'custom' && m.key === 'material_products_collection',
-  )?.reference as any;
-
-  const materialProducts = materialProductsCollection?.products?.nodes
-    ? getRandomItems(materialProductsCollection.products.nodes, 3)
+  const materialProducts = product.materialProductsCollection?.reference
+    ?.products?.nodes
+    ? getRandomItems(
+        product.materialProductsCollection.reference.products.nodes,
+        3,
+      )
     : [];
+
+  // const relatedProductsCollection = product?.metafields?.find(
+  //   (m) => m.namespace === 'custom' && m.key === 'related_products_collection',
+  // )?.reference as any;
+
+  // const relatedProducts = relatedProductsCollection?.products?.nodes
+  //   ? getRandomItems(relatedProductsCollection.products.nodes, 3)
+  //   : [];
+
+  // const materialProductsCollection = product?.metafields?.find(
+  //   (m) => m.namespace === 'custom' && m.key === 'material_products_collection',
+  // )?.reference as any;
+
+  // const materialProducts = materialProductsCollection?.products?.nodes
+  //   ? getRandomItems(materialProductsCollection.products.nodes, 3)
+  //   : [];
 
   const [recentProducts, setRecentProducts] = useState<ProductFragment[]>([]);
   const [activeTab, setActiveTab] = useState<'related' | 'recent' | 'material'>(
