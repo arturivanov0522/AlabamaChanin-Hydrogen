@@ -575,6 +575,106 @@ const PRODUCT_FRAGMENT = `#graphql
       }
     }
 
+    relatedProductsCurated: metafield(namespace: "custom", key: "related_products_curated") {
+      references(first: 10) {
+        nodes {
+          ... on Product {
+            id
+            handle
+            title
+            featuredImage {
+              url
+              altText
+              width
+              height
+            }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+    }
+
+    materialProductsCurated: metafield(namespace: "custom", key: "material_products_curated") {
+      references(first: 10) {
+        nodes {
+          ... on Product {
+            id
+            handle
+            title
+            featuredImage {
+              url
+              altText
+              width
+              height
+            }
+            priceRange {
+              minVariantPrice {
+                amount
+                currencyCode
+              }
+            }
+          }
+        }
+      }
+    }
+
+    relatedProductsCollection: metafield(namespace: "custom", key: "related_products_collection") {
+      reference {
+        ... on Collection {
+          products(first: 10) {
+            nodes {
+              id
+              handle
+              title
+              featuredImage {
+                url
+                altText
+                width
+                height
+              }
+              priceRange {
+                minVariantPrice {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
+    materialProductsCollection: metafield(namespace: "custom", key: "material_products_collection") {
+      reference {
+        ... on Collection {
+          products(first: 10) {
+            nodes {
+              id
+              handle
+              title
+              featuredImage {
+                url
+                altText
+                width
+                height
+              }
+              priceRange {
+                minVariantPrice {
+                  amount
+                  currencyCode
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+
     feature1Content: metafield(namespace: "custom", key: "feature_1_content") {
       value
     }

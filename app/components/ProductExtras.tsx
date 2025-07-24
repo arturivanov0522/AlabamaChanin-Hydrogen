@@ -6,19 +6,17 @@ import {useEffect, useState} from 'react';
 export function ProductExtras() {
   const {product} = useLoaderData<{product: ProductFragment}>();
 
-  const relatedProducts =
-    product?.metafields?.find(
-      (m) =>
-        m.namespace === 'shopify--discovery--product_recommendation' &&
-        m.key === 'related_products',
-    )?.references?.nodes || [];
+  const relatedCollection =
+    (product as any).relatedProductsCollection?.reference?.products?.nodes || [];
+  const relatedCurated =
+    (product as any).relatedProductsCurated?.references?.nodes || [];
+  const relatedProducts = [...relatedCurated, ...relatedCollection].slice(0, 3);
 
-  const materialProducts =
-    product?.metafields?.find(
-      (m) =>
-        m.namespace === 'custom_fields' &&
-        m.key === 'material_products_collection',
-    )?.reference?.products?.nodes || [];
+  const materialCollection =
+    (product as any).materialProductsCollection?.reference?.products?.nodes || [];
+  const materialCurated =
+    (product as any).materialProductsCurated?.references?.nodes || [];
+  const materialProducts = [...materialCurated, ...materialCollection].slice(0, 3);
 
   const [recentProducts, setRecentProducts] = useState<ProductFragment[]>([]);
   const [activeTab, setActiveTab] = useState<'related' | 'recent' | 'material'>(
