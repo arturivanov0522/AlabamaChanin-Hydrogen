@@ -11,28 +11,35 @@ export function TwoBlockContent({
   block1,
   block1Images,
   block2,
-  page
+  page,
 }: TwoBlockContentProps) {
   let pageSpecificContainerClasses = '';
   let pageSpecificLeftColumnClasses = '';
   let pageSpecificLeftTextColumnClasses = '';
   let pageSpecificRightColumnClasses = '';
   let pageSpecificHeadingClasses = '';
-  const containerClasses = 'two-block-content lg:flex px-8 xl:px-0 md:mt-20 md:mb-44 md:px-28';
-  const containerLeftColumnClasses = 'text-center mb-15 mt-12 sm:mt-20 sm:mb-32 lg:w-[42%] lg:pr-[5%] lg:text-left lg:mb-0 lg:mt-0 xl:pr-0';
+  const containerClasses =
+    'two-block-content lg:flex px-8 xl:px-0 md:mt-20 md:mb-44 md:px-28';
+  const containerLeftColumnClasses =
+    'text-center mb-15 mt-12 sm:mt-20 sm:mb-32 lg:w-[42%] lg:pr-[5%] lg:text-left lg:mb-0 lg:mt-0 xl:pr-0';
   const containerLeftColumnTextClasses = 'sm:px-[15%] lg:px-[0]';
-  const containerRightColumnClasses = 'pb-3 sm:max-w-[475px] sm:mx-auto lg:pb-0 lg:w-[58%] lg:pr-[5%] lg:pl-[5%] xl:pl-[7.5%] xl:pr-[3%] xl:max-w-full';
-  const headingClasses = 'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem] font-medium'
-  
+  const containerRightColumnClasses =
+    'pb-3 sm:max-w-[475px] sm:mx-auto lg:pb-0 lg:w-[58%] lg:pr-[5%] lg:pl-[5%] xl:pl-[7.5%] xl:pr-[3%] xl:max-w-full';
+  const headingClasses =
+    'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem] font-medium';
+
   switch (page) {
     case 'About Alabama Chanin':
-      pageSpecificHeadingClasses = 'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
+      pageSpecificHeadingClasses =
+        'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
       break;
     case 'Supply Chain':
       pageSpecificContainerClasses = '';
-      pageSpecificLeftColumnClasses = 'sm:!mb-[120px] lg:!mb-0 xl:pl-[4%] xl:pr-[0%]';
+      pageSpecificLeftColumnClasses =
+        'sm:!mb-[120px] lg:!mb-0 xl:pl-[4%] xl:pr-[0%]';
       pageSpecificRightColumnClasses = '';
-      pageSpecificHeadingClasses = 'sm:text-[1.2rem] sm:leading-[3rem] sm:tracking-[.04em] xl:text-[3rem] xl:leading-[4rem] xl:tracking-[.012em]';
+      pageSpecificHeadingClasses =
+        'sm:text-[1.2rem] sm:leading-[3rem] sm:tracking-[.04em] xl:text-[3rem] xl:leading-[4rem] xl:tracking-[.012em]';
       break;
     case 'The School Of Making':
       pageSpecificLeftColumnClasses = '!mb-6 sm:!mb-12';
@@ -45,11 +52,12 @@ export function TwoBlockContent({
     case 'Project Threadways':
       pageSpecificLeftTextColumnClasses = '!px-[5%]';
       pageSpecificHeadingClasses = '';
-      break;  
+      break;
     case 'Contact':
       pageSpecificContainerClasses = 'contact !px-[7.5px]';
       pageSpecificLeftTextColumnClasses = 'text-left px-0 sm:px-[10%]';
-      pageSpecificHeadingClasses = 'uppercase text-[1.1rem] font-medium !tracking-[.14em] sm:text-left sm:mb-12 lg:mt-[10px] xl:!text-[1.1rem] xl:!leading-[1.6rem]';
+      pageSpecificHeadingClasses =
+        'uppercase text-[1.1rem] font-medium !tracking-[.14em] sm:text-left sm:mb-12 lg:mt-[10px] xl:!text-[1.1rem] xl:!leading-[1.6rem]';
       break;
     case 'Legal':
       pageSpecificContainerClasses = 'legal mt-0 md:!mt-0 !mb-0 pb-12 lg:pb-20';
@@ -64,13 +72,16 @@ export function TwoBlockContent({
     default:
   }
 
-
   return (
     <div className="max-w-[1045px] mx-auto xl:max-w-[1120px]">
       <div className={`${containerClasses} ${pageSpecificContainerClasses}`}>
-        <div className={`${containerLeftColumnClasses} ${pageSpecificLeftColumnClasses}`}>
+        <div
+          className={`${containerLeftColumnClasses} ${pageSpecificLeftColumnClasses}`}
+        >
           {block1 && (
-            <div className={`${containerLeftColumnTextClasses} ${pageSpecificLeftTextColumnClasses}`}>
+            <div
+              className={`${containerLeftColumnTextClasses} ${pageSpecificLeftTextColumnClasses}`}
+            >
               <RichText
                 data={block1!}
                 components={{
@@ -82,14 +93,22 @@ export function TwoBlockContent({
                   },
                   heading({node}) {
                     const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                    return <Tag className={`${headingClasses} ${pageSpecificHeadingClasses}`}>{node.children}</Tag>;
+                    return (
+                      <Tag
+                        className={`${headingClasses} ${pageSpecificHeadingClasses}`}
+                      >
+                        {node.children}
+                      </Tag>
+                    );
                   },
                 }}
               />
             </div>
           )}
-          {block1Images &&
-            <div className={`${page == 'Project Threadways' ? 'hidden sm:block' : ''} sm:max-w-[475px] sm:mx-auto`}>
+          {block1Images && (
+            <div
+              className={`${page == 'Project Threadways' ? 'hidden sm:block' : ''} sm:max-w-[475px] sm:mx-auto`}
+            >
               {block1Images?.map((media, idx) => {
                 const img = media.image;
                 return (
@@ -105,9 +124,11 @@ export function TwoBlockContent({
                 );
               })}
             </div>
-          }
+          )}
         </div>
-        <div className={`two-block-content-right-column ${containerRightColumnClasses} ${pageSpecificRightColumnClasses}`}>
+        <div
+          className={`two-block-content-right-column ${containerRightColumnClasses} ${pageSpecificRightColumnClasses}`}
+        >
           {block2 && (
             <RichText
               data={block2!}
@@ -124,10 +145,17 @@ export function TwoBlockContent({
                   return (
                     <a
                       href={node.url}
-                      className={`${page == 'Supply Chain' ? 'underline font-light tracking-[.03rem] text-[1.4rem] sm:text-[1.2rem] xl:text-[1.6rem]' : 'flex items-center gap-2 txt-title-caps tracking-[.17rem] md:tracking-[.19rem]'}`}
+                      className={`
+                        ${
+                          page == 'Supply Chain'
+                            ? 'underline normal-case text-[1.6rem] tracking-[.03em] font-primary' //underline font-light tracking-[.03rem] text-[1.4rem] sm:text-[1.2rem] xl:text-[1.6rem]
+                            : 'flex items-center gap-2 txt-title-caps tracking-[.17rem] md:tracking-[.19rem]'
+                        }`}
                     >
                       {node.children}
-                      {page == 'Supply Chain' ? '' : <IconArrow color="dark" aria-hidden="true" /> }
+                      {page == 'Supply Chain' || (
+                        <IconArrow color="dark" aria-hidden="true" />
+                      )}
                     </a>
                   );
                 },
