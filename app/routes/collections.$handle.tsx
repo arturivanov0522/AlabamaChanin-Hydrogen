@@ -118,7 +118,6 @@ export default function Collection() {
       )}
 
       <div className="my-11 sm:grid sm:grid-cols-2 md:my-24 lg:mt-[50px] lg:mb-22 wrapper mx-[7.5px] lg:mx-0 mb-[60px] sm:mb-[52px]">
-        
         <div>
           <h1
             className="sr-only"
@@ -133,7 +132,11 @@ export default function Collection() {
                 <>
                   {collection.altTitle.value.split(':')[0]}:
                   <br />
-                  {collection.altTitle.value.split(':').slice(1).join(':').trim()}
+                  {collection.altTitle.value
+                    .split(':')
+                    .slice(1)
+                    .join(':')
+                    .trim()}
                 </>
               ) : (
                 collection.altTitle.value
@@ -268,7 +271,9 @@ function ProductItem({
         })()}
       </div>
       <div className="pt-3 md:pt-5 font-secondary sm:h-30 md:h-35 lg:pt-3">
-        <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">{product.title}</h4>
+        <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">
+          {product.title}
+        </h4>
         <small className="inline-block mt-1 sm:mt-0">
           <Money
             data={product.priceRange.minVariantPrice}
@@ -313,7 +318,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     featuredImage {
       id
       altText
-      url
+      url(transform: {maxWidth: 1200})
       width
       height
     }
@@ -321,7 +326,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       nodes {
         id
         altText
-        url
+        url(transform: {maxWidth: 1200})
         width
         height
       }
