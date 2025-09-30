@@ -55,6 +55,7 @@ export function PageSections({
                 key={idx}
                 title={fieldMap.title}
                 text={fieldMap.text}
+                small={fieldMap.size}
               />
             );
           case 'banner': {
