@@ -141,9 +141,11 @@ export default function Article() {
 
       <div
         dangerouslySetInnerHTML={{__html: contentHtml}}
-        className={`${blogHandle == 'press' ? 'mt-8 pt-8 border-t-1 border-t-gray-300 press-article' : 'journal-article'} article`}
+        className={`${blogHandle == 'press' ? 'mt-8 pt-8 border-t-1 border-t-gray-300 press-article' : 'journal-article'} article [&_a]:underline`}
       />
+
       <Share />
+
       <div className="flex justify-between mt-12 article-navigation">
         {prevArticle && (
           <Link
