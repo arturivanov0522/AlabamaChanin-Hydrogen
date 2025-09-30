@@ -1,5 +1,5 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { useLoaderData, type MetaFunction, Link } from 'react-router';
+import {useLoaderData, type MetaFunction, Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
@@ -48,7 +48,7 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
   const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
   const theActualBlogHandle = blogHandle;
 
-  return {article, prevArticle, nextArticle, theActualBlogHandle};
+  return {article, prevArticle, nextArticle, blogHandle};
 }
 
 /**
@@ -61,7 +61,8 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Article() {
-  const {article, prevArticle, nextArticle, theActualBlogHandle} = useLoaderData<typeof loader>();
+  const {article, prevArticle, nextArticle, blogHandle} =
+    useLoaderData<typeof loader>();
   const {title, image, contentHtml, author} = article;
 
   const publishedDate = new Intl.DateTimeFormat('en-US', {
@@ -70,22 +71,44 @@ export default function Article() {
     day: 'numeric',
   }).format(new Date(article.publishedAt));
 
-  const blogHandle = article.blog?.handle ?? 'press';
+  // const blogHandle = article.blog?.handle ?? 'press';
 
   return (
-    <div className={`${theActualBlogHandle == 'press' ? 'sm:px-[13%] lg:max-w-[860px] lg:px-[20px]' : 'px-[30px]'} mb-24 article wrapper-sm max-w-[1220px]`}>
-      
-      {theActualBlogHandle == 'the-journal' ? <div className="my-4"><Link to={`'/blogs/the-journal'}`} className="font-medium uppercase tracking-[.12em] text-[1.1rem]">Back to Journal</Link></div> : <div className="my-12 text-center"><span className="font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-10 inline-block">Press</span><h1 className="mt-12 mb-20 font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-20">{article.title}</h1></div>}
+    <div
+      className={`${blogHandle == 'press' ? 'sm:px-[13%] lg:max-w-[860px] lg:px-[20px]' : 'px-[30px]'} mb-24 article wrapper-sm max-w-[1220px]`}
+    >
+      {blogHandle == 'the-journal' ? (
+        <div className="my-4">
+          <Link
+            to={`'/blogs/the-journal'}`}
+            className="font-medium uppercase tracking-[.12em] text-[1.1rem]"
+          >
+            Back to Journal
+          </Link>
+        </div>
+      ) : (
+        <div className="my-12 text-center">
+          <span className="font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-10 inline-block">
+            Press
+          </span>
+          <h1 className="mt-12 mb-20 font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-20">
+            {article.title}
+          </h1>
+        </div>
+      )}
 
-      {image && 
+      {image && (
         <div className="relative">
           {prevArticle && (
             <Link
               to={`/blogs/${blogHandle}/${prevArticle.handle}`}
               aria-label="Previous article"
-              className={`${theActualBlogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] left-[-50px] rotate-180 xl:left-[-140px]`}
+              className={`${blogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] left-[-50px] rotate-180 xl:left-[-140px]`}
             >
-              <IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" />
+              <IconArrow
+                color="dark"
+                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
+              />
             </Link>
           )}
           <Image data={image} sizes="90vw" loading="eager" />
@@ -93,27 +116,34 @@ export default function Article() {
             <Link
               to={`/blogs/${blogHandle}/${nextArticle.handle}`}
               aria-label="Next article"
-              className={`${theActualBlogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] right-[-50px] xl:right-[-140px]`}
+              className={`${blogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] right-[-50px] xl:right-[-140px]`}
             >
-               <IconArrow color='dark' className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]" />
+              <IconArrow
+                color="dark"
+                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
+              />
             </Link>
           )}
         </div>
-      }
+      )}
 
-      {theActualBlogHandle == 'the-journal' &&
+      {blogHandle == 'the-journal' && (
         <h1 className="text-left txt-title-caps font-book text-[1.9rem] tracking-normal mb-1">
-          <div className="text-[9px] tracking-normal font-light mb-3 antialiased">{publishedDate} &middot; {author?.name}</div>
-          {article.blog?.title &&
+          <div className="text-[9px] tracking-normal font-light mb-3 antialiased">
+            {publishedDate} &middot; {author?.name}
+          </div>
+          {article.blog?.title && (
             <span className="block mb-6">{article.blog?.title}</span>
-          }
-          <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">{title}</span>
+          )}
+          <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">
+            {title}
+          </span>
         </h1>
-      }
+      )}
 
       <div
         dangerouslySetInnerHTML={{__html: contentHtml}}
-        className={`${theActualBlogHandle == 'press' ? 'mt-8 pt-8 border-t-1 border-t-gray-300 press-article' : 'journal-article'} article`}
+        className={`${blogHandle == 'press' ? 'mt-8 pt-8 border-t-1 border-t-gray-300 press-article' : 'journal-article'} article`}
       />
       <Share />
       <div className="flex justify-between mt-12 article-navigation">
