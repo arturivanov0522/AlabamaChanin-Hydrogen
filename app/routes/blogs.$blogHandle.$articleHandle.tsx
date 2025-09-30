@@ -40,15 +40,15 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
     throw new Response(null, {status: 404});
   }
 
-  const article = blog.articleByHandle;
+  // get the blog title and pass it to the component
 
+  const article = blog.articleByHandle;
   const articles = blog.articles.nodes;
   const index = articles.findIndex((a) => a.handle === articleHandle);
   const prevArticle = index > 0 ? articles[index - 1] : null;
   const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
-  const theActualBlogHandle = blogHandle;
 
-  return {article, prevArticle, nextArticle, blogHandle};
+  return {article, prevArticle, nextArticle, blogHandle, blogTitle: blog.title};
 }
 
 /**
@@ -61,7 +61,7 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Article() {
-  const {article, prevArticle, nextArticle, blogHandle} =
+  const {article, prevArticle, nextArticle, blogHandle, blogTitle} =
     useLoaderData<typeof loader>();
   const {title, image, contentHtml, author} = article;
 
@@ -89,7 +89,7 @@ export default function Article() {
       ) : (
         <div className="my-12 text-center">
           <span className="font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-10 inline-block">
-            Press
+            {blogTitle}
           </span>
           <h1 className="mt-12 mb-20 font-medium uppercase tracking-[.17em] text-[1.1rem] leading-normal xl:mb-20">
             {article.title}
@@ -132,9 +132,7 @@ export default function Article() {
           <div className="text-[9px] tracking-normal font-light mb-3 antialiased">
             {publishedDate} &middot; {author?.name}
           </div>
-          {article.blog?.title && (
-            <span className="block mb-6">{article.blog?.title}</span>
-          )}
+          {blogTitle && <span className="block mb-6">{blogTitle}</span>}
           <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">
             {title}
           </span>
@@ -179,6 +177,7 @@ const ARTICLE_QUERY = `#graphql
     $language: LanguageCode
   ) @inContext(language: $language, country: $country) {
     blog(handle: $blogHandle) {
+      title
       articleByHandle(handle: $articleHandle) {
         title
         contentHtml
