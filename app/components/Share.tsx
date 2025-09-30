@@ -69,7 +69,7 @@ export const Share: React.FC<Props> = (props) => {
           {Object.entries(urls).map(([k, v]) => (
             <li key={k} className={classNames(`block mb-0 leading-normal`)}>
               <span
-                className={classNames(`txt-title-caps`)}
+                className={classNames(`txt-title-caps cursor-pointer`)}
                 key={k}
                 onClick={() => shareUrl(v as string[])}
                 onKeyUp={(e: React.KeyboardEvent) => {
