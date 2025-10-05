@@ -29,19 +29,23 @@ export function Banner(props: BannerProps) {
   const {media, title, text, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
 
-  const Wrapper: React.ElementType = (() => {
-    if (!text) return 'section';
+  let richTextJson: unknown = null;
+  let wrapperHref: string | null = null;
+
+  if (text) {
     try {
-      const json = JSON.parse(text);
-      const firstLink = findFirstLink(json);
-      return firstLink ? 'a' : 'section';
+      richTextJson = JSON.parse(text);
+      wrapperHref = findFirstLink(richTextJson);
     } catch {
-      return 'section';
+      richTextJson = null;
+      wrapperHref = null;
     }
-  })();
+  }
+
+  const Wrapper: React.ElementType = wrapperHref ? 'a' : 'section';
 
   const wrapperProps = {
-    ...(Wrapper === 'a' ? {href: JSON.parse(text!).children[0].href} : {}),
+    ...(wrapperHref ? {href: wrapperHref} : {}),
     className: classNames(
       styles.banner,
       'block relative mb-8 md:mb-12',
@@ -140,13 +144,18 @@ export function Banner(props: BannerProps) {
                 },
                 link({node}) {
                   return (
-                    <span className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]">
+                    <a
+                      href={node.url}
+                      target={node.target ?? undefined}
+                      rel={node.target === '_blank' ? 'noopener noreferrer' : undefined}
+                      className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]"
+                    >
                       {node.children}
                       <IconArrow
                         color={isInverted ? 'dark' : 'light'}
                         aria-hidden="true"
                       />
-                    </span>
+                    </a>
                   );
                 },
               }}
