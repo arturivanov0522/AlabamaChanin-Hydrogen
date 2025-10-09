@@ -19,14 +19,14 @@ export function TwoBlockContent({
   let pageSpecificRightColumnClasses = '';
   let pageSpecificHeadingClasses = '';
   const containerClasses =
-    'two-block-content lg:flex px-8 xl:px-0 md:mt-20 md:mb-44 md:px-28';
+    'two-block-content lg:flex px-8 xl:px-0 md:mt-16 md:mb-44 md:px-28';
   const containerLeftColumnClasses =
     'text-center mb-15 mt-12 sm:mt-20 sm:mb-32 lg:w-[42%] lg:pr-[5%] lg:text-left lg:mb-0 lg:mt-0 xl:pr-0';
   const containerLeftColumnTextClasses = 'sm:px-[15%] lg:px-[0]';
   const containerRightColumnClasses =
     'pb-3 sm:max-w-[475px] sm:mx-auto lg:pb-0 lg:w-[58%] lg:pr-[5%] lg:pl-[5%] xl:pl-[7.5%] xl:pr-[3%] xl:max-w-full';
   const headingClasses =
-    'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem] font-medium';
+    'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem]';
 
   switch (page) {
     case 'About Alabama Chanin':
@@ -46,8 +46,8 @@ export function TwoBlockContent({
       pageSpecificHeadingClasses = 'sm:text-[2.2rem] sm:leading-[3rem]';
       break;
     case 'Mission':
-      pageSpecificLeftTextColumnClasses = 'sm:px-[10%]';
-      pageSpecificHeadingClasses = 'sm:text-[3rem] sm:leading-[4rem] text-left';
+      pageSpecificLeftTextColumnClasses = 'px-[10%]';
+      pageSpecificHeadingClasses = 'sm:text-[3rem] sm:leading-[4rem] text-center sm:text-left font-light antialiased !tracking-normal';
       break;
     case 'Project Threadways':
       pageSpecificLeftTextColumnClasses = '!px-[5%]';
@@ -73,7 +73,7 @@ export function TwoBlockContent({
   }
 
   return (
-    <div className="max-w-[1045px] mx-auto xl:max-w-[1120px]">
+    <div className="max-w-[1045px] mx-auto xl:max-w-[1045px]">
       <div className={`${containerClasses} ${pageSpecificContainerClasses}`}>
         <div
           className={`${containerLeftColumnClasses} ${pageSpecificLeftColumnClasses}`}
@@ -127,7 +127,7 @@ export function TwoBlockContent({
           )}
         </div>
         <div
-          className={`two-block-content-right-column ${containerRightColumnClasses} ${pageSpecificRightColumnClasses}`}
+          className={`lg:mt-8 two-block-content-right-column ${containerRightColumnClasses} ${pageSpecificRightColumnClasses}`}
         >
           {block2 && (
             <RichText
