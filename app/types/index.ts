@@ -56,7 +56,7 @@ export interface BannerProps {
  */
 export interface BlockquoteProps {
   title: string;
-  text: RichText;
+  richtext: RichText;
   small: boolean;
 }
 
