@@ -24,7 +24,9 @@ export interface CarouselProps {
 
 export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
   return (
-    <section className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}>
+    <section
+      className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}
+    >
       <Wheel className="absolute hidden w-48 h-48 left-24 -top-32 sm:block sm:w-24 sm:h-24 sm:-top-10 lg:w-48 lg:h-48 lg:-top-34" />
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">
@@ -121,7 +123,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
+              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer bg-lightgrey/50 swiper-button-next-custom xl:w-[360px] lg:w-[220px]`}
             >
               <IconArrow
                 color="dark"

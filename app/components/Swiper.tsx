@@ -21,9 +21,9 @@ export default function DynamicSwiper<T>({
 }: DynamicSwiperProps<T>) {
   return (
     <Swiper modules={[Navigation, Pagination, Scrollbar, A11y]} {...config}>
-      {extraImage &&
+      {extraImage && (
         <SwiperSlide key={99}>{renderSlide(extraImage, 99)}</SwiperSlide>
-      }
+      )}
       {items.map((item, index) => (
         <SwiperSlide key={index}>{renderSlide(item, index)}</SwiperSlide>
       ))}
