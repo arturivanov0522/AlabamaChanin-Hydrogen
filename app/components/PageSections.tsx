@@ -54,7 +54,7 @@ export function PageSections({
               <Blockquote
                 key={idx}
                 title={fieldMap.title}
-                text={fieldMap.text}
+                richtext={fieldMap.richtext}
                 small={fieldMap.size}
               />
             );
