@@ -275,11 +275,24 @@ function ProductItem({
           {product.title}
         </h4>
         <small className="inline-block mt-1 sm:mt-0">
-          <Money
-            data={product.priceRange.minVariantPrice}
-            className="txt-title-caps lg:text-[1.1rem]"
-          />
+          <div className="txt-title-caps lg:text-[1.1rem] flex">
+            <Money data={product.priceRange.minVariantPrice} />
+            {product.priceRange.minVariantPrice.amount !==
+            product.priceRange.maxVariantPrice.amount ? (
+              <>
+                <span className="mx-2">&ndash;</span>{' '}
+                <Money data={product.priceRange.maxVariantPrice} />
+              </>
+            ) : null}
+          </div>
         </small>
+
+        {product.options?.some(
+          (opt) =>
+            opt.name.toLowerCase() === 'color' && opt.optionValues.length > 1,
+        ) && (
+          <p className="mt-2 txt-title-caps lg:text-[1.1rem]">More colors</p>
+        )}
       </div>
     </>
   );
