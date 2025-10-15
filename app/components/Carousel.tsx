@@ -27,7 +27,6 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
     <section
       className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}
     >
-      <Wheel className="absolute hidden w-48 h-48 left-24 -top-32 sm:block sm:w-24 sm:h-24 sm:-top-10 lg:w-48 lg:h-48 lg:-top-34" />
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">
           {title}
