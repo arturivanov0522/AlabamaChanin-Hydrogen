@@ -47,7 +47,8 @@ export function TwoBlockContent({
       break;
     case 'Mission':
       pageSpecificLeftTextColumnClasses = 'px-[10%]';
-      pageSpecificHeadingClasses = 'sm:text-[3rem] sm:leading-[4rem] text-center sm:text-left font-light antialiased !tracking-normal';
+      pageSpecificHeadingClasses =
+        'sm:text-[3rem] sm:leading-[4rem] text-center sm:text-left font-light antialiased !tracking-normal';
       break;
     case 'Project Threadways':
       pageSpecificLeftTextColumnClasses = '!px-[5%]';
@@ -112,15 +113,16 @@ export function TwoBlockContent({
               {block1Images?.map((media, idx) => {
                 const img = media.image;
                 return (
-                  <Image
-                    key={idx}
-                    data={img}
-                    alt={img.altText ?? ''}
-                    width={img.width}
-                    height={img.height}
-                    loading="lazy"
-                    className={`${idx == 1 ? 'hidden sm:block' : ''} w-full h-auto py-8`}
-                  />
+                  <div className="w-full h-auto py-8" key={idx}>
+                    <Image
+                      data={img}
+                      alt={img.altText ?? ''}
+                      width={img.width}
+                      height={img.height}
+                      loading="lazy"
+                      className={`${idx == 1 ? 'hidden sm:block' : ''} `}
+                    />
+                  </div>
                 );
               })}
             </div>
