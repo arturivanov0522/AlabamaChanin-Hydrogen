@@ -16,15 +16,22 @@ export function GridSimple({
     3: 'grid-cols-2 sm:grid-cols-3',
     4: 'grid-cols-2 sm:grid-cols-2 lg:grid-cols-4',
   };
-  const colsClass = colsClassMap[cols] || 'grid-cols-3';
+
+  // Use actual item count if less than 4, otherwise use the cols prop
+  const actualCols = items.length < 4 ? items.length : cols;
+  const colsClass = colsClassMap[actualCols] || 'grid-cols-3';
 
   return (
     <div className="my-12 max-w-[1330px] mx-auto lg:my-36">
       {title != 'Donate Products' && (
-        <h4 className="my-12 mb-8 font-bold text-center txt-title-caps">{title}</h4>
+        <h4 className="my-12 mb-8 font-bold text-center txt-title-caps">
+          {title}
+        </h4>
       )}
-      
-      <div className={`grid-simple grid ${colsClass} gap-y-14 gap-x-5 lg:gap-12 py-4 lg:p-4 mb-16`}>
+
+      <div
+        className={`grid-simple grid ${colsClass} gap-y-14 gap-x-5 lg:gap-12 py-4 lg:p-4 mb-16 ${items.length < 4 ? 'justify-items-center' : ''}`}
+      >
         {items.map((item, index) => (
           <a key={index} href={item.url} className="grid-item">
             {item.image && (
