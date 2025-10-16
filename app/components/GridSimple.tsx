@@ -22,7 +22,7 @@ export function GridSimple({
   const colsClass = colsClassMap[actualCols] || 'grid-cols-3';
 
   return (
-    <div className="my-12 max-w-[1330px] mx-auto lg:my-36">
+    <div className="my-12 max-w-[1045px] mx-auto lg:my-36">
       {title != 'Donate Products' && (
         <h4 className="my-12 mb-8 font-bold text-center txt-title-caps">
           {title}
@@ -30,7 +30,7 @@ export function GridSimple({
       )}
 
       <div
-        className={`grid-simple grid ${colsClass} gap-y-14 gap-x-5 lg:gap-12 py-4 lg:p-4 mb-16 ${items.length < 4 ? 'justify-items-center' : ''}`}
+        className={`grid-simple grid ${colsClass} gap-y-14 gap-x-5 lg:gap-12 lg:gap-y-32 py-4 lg:p-4 ${items.length < 4 ? 'justify-items-center' : ''}`}
       >
         {items.map((item, index) => (
           <a key={index} href={item.url} className="grid-item">
