@@ -18,6 +18,9 @@ export function TwoBlockContent({
   let pageSpecificLeftTextColumnClasses = '';
   let pageSpecificRightColumnClasses = '';
   let pageSpecificHeadingClasses = '';
+
+  let mainContainerClasses = 'max-w-[1045px] mx-auto xl:max-w-[1045px]';
+
   const containerClasses =
     'two-block-content lg:flex px-8 xl:px-0 md:mt-16 md:mb-44 md:px-28';
   const containerLeftColumnClasses =
@@ -30,51 +33,54 @@ export function TwoBlockContent({
 
   switch (page) {
     case 'About Alabama Chanin':
-      pageSpecificHeadingClasses =
-        'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
+      // pageSpecificHeadingClasses =
+      //   'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
       break;
     case 'Supply Chain':
-      pageSpecificContainerClasses = '';
-      pageSpecificLeftColumnClasses =
-        'sm:!mb-[120px] lg:!mb-0 xl:pl-[4%] xl:pr-[0%]';
-      pageSpecificRightColumnClasses = '';
-      pageSpecificHeadingClasses =
-        'sm:text-[1.2rem] sm:leading-[3rem] sm:tracking-[.04em] xl:text-[3rem] xl:leading-[4rem] xl:tracking-[.012em]';
+      // pageSpecificContainerClasses = '';
+      // pageSpecificLeftColumnClasses =
+      //   'sm:!mb-[120px] lg:!mb-0 xl:pl-[4%] xl:pr-[0%]';
+      // pageSpecificRightColumnClasses = '';
+      // pageSpecificHeadingClasses =
+      //   'sm:text-[1.2rem] sm:leading-[3rem] sm:tracking-[.04em] xl:text-[3rem] xl:leading-[4rem] xl:tracking-[.012em]';
       break;
     case 'The School Of Making':
-      pageSpecificLeftColumnClasses = '!mb-6 sm:!mb-12';
-      pageSpecificHeadingClasses = 'sm:text-[2.2rem] sm:leading-[3rem]';
+      // pageSpecificLeftColumnClasses = '!mb-6 sm:!mb-12';
+      // pageSpecificHeadingClasses = 'sm:text-[2.2rem] sm:leading-[3rem]';
       break;
     case 'Mission':
-      pageSpecificLeftTextColumnClasses = 'px-[10%]';
-      pageSpecificHeadingClasses =
-        'sm:text-[3rem] sm:leading-[4rem] text-center sm:text-left font-light antialiased !tracking-normal';
+      // pageSpecificLeftTextColumnClasses = 'px-[10%]';
+      // pageSpecificHeadingClasses =
+      //   'sm:text-[3rem] sm:leading-[4rem] text-center sm:text-left font-light antialiased !tracking-normal';
       break;
     case 'Project Threadways':
-      pageSpecificLeftTextColumnClasses = '!px-[5%]';
-      pageSpecificHeadingClasses = '';
+      // pageSpecificLeftTextColumnClasses = '!px-[5%]';
+      // pageSpecificHeadingClasses = '';
       break;
     case 'Contact':
-      pageSpecificContainerClasses = 'contact !px-[7.5px]';
-      pageSpecificLeftTextColumnClasses = 'text-left px-0 sm:px-[10%]';
-      pageSpecificHeadingClasses =
-        'uppercase text-[1.1rem] font-medium !tracking-[.14em] sm:text-left sm:mb-12 lg:mt-[10px] xl:!text-[1.1rem] xl:!leading-[1.6rem]';
+      // pageSpecificContainerClasses = 'contact !px-[7.5px]';
+      // pageSpecificLeftTextColumnClasses = 'text-left px-0 sm:px-[10%]';
+      // pageSpecificHeadingClasses =
+      //   'uppercase text-[1.1rem] font-medium !tracking-[.14em] sm:text-left sm:mb-12 lg:mt-[10px] xl:!text-[1.1rem] xl:!leading-[1.6rem]';
       break;
     case 'Legal':
-      pageSpecificContainerClasses = 'legal mt-0 md:!mt-0 !mb-0 pb-12 lg:pb-20';
-      pageSpecificLeftColumnClasses = '!mt-0 pt-12 sm:pt-20';
-      pageSpecificLeftTextColumnClasses = 'text-left !mt-0';
-      pageSpecificRightColumnClasses = 'lg:pt-18';
-      pageSpecificHeadingClasses = 'text-left !text-[1.1rem] !tracking-[.14em]';
+      // pageSpecificContainerClasses = 'legal mt-0 md:!mt-0 !mb-0 pb-12 lg:pb-20';
+      // pageSpecificLeftColumnClasses = '!mt-0 pt-12 sm:pt-20';
+      // pageSpecificLeftTextColumnClasses = 'text-left !mt-0';
+      // pageSpecificRightColumnClasses = 'lg:pt-18';
+      // pageSpecificHeadingClasses = 'text-left !text-[1.1rem] !tracking-[.14em]';
       break;
     case 'The Factory':
-      pageSpecificHeadingClasses = 'font-roman text-[2.2rem]';
+      // pageSpecificHeadingClasses = 'font-roman text-[2.2rem]';
+      mainContainerClasses = 'max-w-none bg-lightgrey';
+      pageSpecificLeftColumnClasses = 'lg:w-[85%]';
+      // pageSpecificRightColumnClasses = 'flex-grow-2 flex-shrink-1 flex-basis-auto;';
       break;
     default:
   }
 
   return (
-    <div className="max-w-[1045px] mx-auto xl:max-w-[1045px]">
+    <div className={mainContainerClasses}>
       <div className={`${containerClasses} ${pageSpecificContainerClasses}`}>
         <div
           className={`${containerLeftColumnClasses} ${pageSpecificLeftColumnClasses}`}
@@ -108,7 +114,10 @@ export function TwoBlockContent({
           )}
           {block1Images && (
             <div
-              className={`${page == 'Project Threadways' ? 'hidden sm:block' : ''} sm:max-w-[475px] sm:mx-auto`}
+              className={`
+                ${page == 'Project Threadways' ? 'hidden sm:block' : ''}  
+                ${page == 'The Factory' ? 'sm:max-w-none' : ''}   
+                sm:max-w-[475px] sm:mx-auto`}
             >
               {block1Images?.map((media, idx) => {
                 const img = media.image;
