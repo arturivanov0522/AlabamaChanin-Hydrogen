@@ -68,6 +68,7 @@ export interface TwoBlockContentProps {
   block1Images?: Image[] | undefined;
   block2: RichText;
   page: string;
+  handle: string;
 }
 
 export interface GridSimpleItem {

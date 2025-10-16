@@ -88,6 +88,7 @@ export function PageSections({
               <TwoBlockContent
                 key={idx}
                 page={page}
+                handle={section.handle}
                 block1={fieldMap.block_1}
                 block2={fieldMap.block_2}
                 {...(block1Images.length > 0 ? {block1Images} : {})}
