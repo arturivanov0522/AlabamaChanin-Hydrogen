@@ -20,6 +20,18 @@
   cursor: pointer;
 }
 
+h6 a {
+  text-decoration: none !important;
+}
+
+h6 a::after {
+  content: '→';
+  display: inline-block;
+  margin-left: 0.4em;
+  vertical-align: middle;
+  font-size: 14px;
+}
+
 /*
 * --------------------------------------------------
 * components/Aside
@@ -31,7 +43,7 @@ aside {
   height: 100vh;
   position: fixed;
   top: 0;
-  transition: transform .4s cubic-bezier(.77,0,.175,1);
+  transition: transform 0.4s cubic-bezier(0.77, 0, 0.175, 1);
 }
 
 aside.from-left {
@@ -93,7 +105,7 @@ aside li {
   position: fixed;
   right: 0;
   top: 0;
-  transition: all .4s cubic-bezier(.77,0,.175,1);
+  transition: all 0.4s cubic-bezier(0.77, 0, 0.175, 1);
   visibility: hidden;
   z-index: 10;
 }
@@ -240,7 +252,7 @@ button.reset:hover:not(:has(> *)) {
 
 .cart-summary-aside {
   background: white;
-  border-top: 1px solid var(--color-secondary); 
+  border-top: 1px solid var(--color-secondary);
   padding-top: 1rem;
   width: calc(var(--aside-width) - 40px);
   width: calc(100% - 30px);
@@ -498,7 +510,7 @@ button.reset:hover:not(:has(> *)) {
 }
 
 .pdp-carousel .swiper-slide {
-  opacity: .3;
+  opacity: 0.3;
 }
 
 .pdp-carousel .swiper-slide.swiper-slide-active {

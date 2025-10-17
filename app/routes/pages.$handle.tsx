@@ -1,5 +1,5 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { useLoaderData, type MetaFunction } from 'react-router';
+import {useLoaderData, type MetaFunction} from 'react-router';
 import {PAGE_WITH_SECTIONS_QUERY} from '~/graphql/PageQueries';
 import {PageSections} from '~/components/PageSections';
 import type {MetaobjectNode} from '~/types/index';
@@ -45,7 +45,6 @@ export async function loader({
 export default function Page() {
   const {page} = useLoaderData<PageLoaderData>();
   const sections = page.metafield?.references.nodes ?? [];
-  console.log(`sections >>> `, sections);
   return (
     <div className="page">
       <PageSections sections={sections} page={page.title} />

@@ -57,7 +57,6 @@ export function Banner(props: BannerProps) {
   let mediaData = media;
   if (media.__typename === 'Video') {
     // already correct
-    console.log(`media >>> `, media);
   } else if (
     // @ts-ignore
     media.__typename === 'GenericFile' &&
@@ -147,7 +146,11 @@ export function Banner(props: BannerProps) {
                     <a
                       href={node.url}
                       target={node.target ?? undefined}
-                      rel={node.target === '_blank' ? 'noopener noreferrer' : undefined}
+                      rel={
+                        node.target === '_blank'
+                          ? 'noopener noreferrer'
+                          : undefined
+                      }
                       className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem]"
                     >
                       {node.children}
