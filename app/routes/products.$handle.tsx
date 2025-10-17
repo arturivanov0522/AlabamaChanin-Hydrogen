@@ -30,6 +30,10 @@ import {Carousel} from '~/components/Carousel';
 import {TwoBlockContent} from '~/components/TwoBlockContent';
 import {useEffect, useState} from 'react';
 import Swiper from '../components/Swiper';
+import zoomInCursor from '~/assets/zoom-in.png';
+import zoomInCursor2x from '~/assets/zoom-in@2x.png';
+import zoomOutCursor from '~/assets/zoom-out.png';
+import zoomOutCursor2x from '~/assets/zoom-out@2x.png';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -163,6 +167,21 @@ export default function Product() {
 
   // const [recentProducts, setRecentProducts] = useState<(typeof product)[]>([]);
 
+  // Zoom functionality state
+  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
+
+  // Handle image click for zoom
+  const handleImageClick = (imageUrl: string) => {
+    // Get the original size image URL by removing any size parameters
+    const originalImageUrl = imageUrl.split('?')[0];
+    setZoomedImage(originalImageUrl);
+  };
+
+  // Handle zoom close
+  const handleZoomClose = () => {
+    setZoomedImage(null);
+  };
+
   // On mount, update localStorage and pull recently viewed
   useEffect(() => {
     if (!product?.handle) return;
@@ -238,13 +257,19 @@ export default function Product() {
             renderSlide={(item, idx) => (
               <div key={idx}>
                 {item.url && (
-                  <img
-                    src={item.url}
-                    alt={item.altText || ''}
-                    width={item.width}
-                    height={item.height}
-                    className="object-cover w-full"
-                  />
+                  <button
+                    className="w-full p-0 bg-transparent border-none zoom-cursor"
+                    onClick={() => handleImageClick(item.url)}
+                    type="button"
+                  >
+                    <img
+                      src={item.url}
+                      alt={item.altText || ''}
+                      width={item.width}
+                      height={item.height}
+                      className="object-cover w-full"
+                    />
+                  </button>
                 )}
               </div>
             )}
@@ -264,13 +289,23 @@ export default function Product() {
                   width: img.width,
                   altText: img.altText,
                 }}
-                className="lg:pb-12"
+                className="lg:pb-12 zoom-cursor"
+                onClick={() => handleImageClick(img.url)}
               />
             ))}
           </div>
 
           <div className="w-full lg:w-2/3 lg:pr-10 xl:pr-14">
-            <ProductImage image={selectedVariant?.image} />
+            <button
+              className="p-0 bg-transparent border-none zoom-cursor"
+              onClick={() =>
+                selectedVariant?.image?.url &&
+                handleImageClick(selectedVariant.image.url)
+              }
+              type="button"
+            >
+              <ProductImage image={selectedVariant?.image} />
+            </button>
 
             <div className="flex flex-row flex-wrap w-full max-w-full gap-4 overflow-x-auto">
               {galleryImages.slice(2).map((img) => (
@@ -281,12 +316,29 @@ export default function Product() {
                     width: img.width,
                     altText: img.altText,
                   }}
-                  className="object-cover max-w-[50%] h-auto lg:pt-8 lg:not-first:pl-8"
+                  className="object-cover max-w-[50%] h-auto lg:pt-8 lg:not-first:pl-8 zoom-cursor"
                   style={{flex: '1 1 48%', minWidth: 0}}
+                  onClick={() => handleImageClick(img.url)}
                 />
               ))}
             </div>
           </div>
+
+          {/* Zoom Container - positioned over product-media */}
+          {zoomedImage && (
+            <button
+              className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+              onClick={handleZoomClose}
+              type="button"
+              aria-label="Close zoom view"
+            >
+              <img
+                src={zoomedImage}
+                alt="Product detail view"
+                className="zoom-image"
+              />
+            </button>
+          )}
         </div>
         <div className="flex-none w-full product-details lg:w-[27%] xl:w-[20%] md:max-w-[500px] md:mx-auto">
           <div className="py-6 pt-6 border-t lg:pt-0 border-secondary lg:border-none">

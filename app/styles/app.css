@@ -34,6 +34,65 @@ h6 a::after {
 
 /*
 * --------------------------------------------------
+* Image Zoom Functionality - Large screens only
+* --------------------------------------------------
+*/
+.zoom-cursor {
+  cursor: default;
+}
+
+.zoom-out-cursor {
+  cursor: default;
+}
+
+.zoom-container {
+  display: none;
+}
+
+/* Large screens and up (1024px+) */
+@media (min-width: 1024px) {
+  .zoom-cursor {
+    cursor:
+      url('/app/assets/zoom-in.png') 16 16,
+      url('/app/assets/zoom-in@2x.png') 32 32,
+      zoom-in;
+  }
+
+  .zoom-out-cursor {
+    cursor:
+      url('/app/assets/zoom-out.png') 16 16,
+      url('/app/assets/zoom-out@2x.png') 32 32,
+      zoom-out;
+  }
+
+  .zoom-container {
+    display: block;
+    position: absolute;
+    top: 0;
+    left: 10px;
+    right: 10px;
+    width: calc(100% - 20px);
+    height: 100%;
+    z-index: 1000;
+    background: rgba(255, 255, 255, 0.95);
+  }
+
+  .zoom-image {
+    width: 100%;
+    height: auto;
+    max-width: none;
+    object-fit: cover;
+    display: block;
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 0;
+    left: 0;
+  }
+}
+
+/*
+* --------------------------------------------------
 * components/Aside
 * --------------------------------------------------
 */

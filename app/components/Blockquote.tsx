@@ -8,9 +8,9 @@ import {RichText} from '@shopify/hydrogen';
 export function Blockquote({richtext, small}: BlockquoteProps) {
   return (
     <blockquote
-      className={`px-8 my-12 mx-auto text-2xl md:my-24 leading-12 ${
-        small ? 'md:text-2xl md:leading-12' : 'md:text-5xl md:leading-18'
-      } text-center whitespace-pre-line max-w-[900px]`}
+      className={`px-8 my-12 mx-auto text-2xl md:my-24 leading-12 
+        ${small ? 'md:text-2xl md:leading-12' : 'md:text-5xl md:leading-18'} 
+        text-center whitespace-pre-line max-w-[900px]`}
     >
       <RichText
         data={richtext}
@@ -27,11 +27,7 @@ export function Blockquote({richtext, small}: BlockquoteProps) {
           },
           heading({node}) {
             const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-            return (
-              <Tag className="txt-xl mb-2 tracking-[.02em]">
-                {node.children}
-              </Tag>
-            );
+            return <Tag className="mb-2 tracking-[.02em]">{node.children}</Tag>;
           },
           link({node}) {
             return (
