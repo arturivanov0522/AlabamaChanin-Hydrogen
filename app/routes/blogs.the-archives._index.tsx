@@ -5,10 +5,9 @@ import {
   useSearchParams,
   type MetaFunction,
 } from 'react-router';
-import {Image, getPaginationVariables, RichText} from '@shopify/hydrogen';
+import {Image, RichText} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
-import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
-import {IconArrow} from '~/assets/icons';
+import Masonry, {ResponsiveMasonry} from 'react-responsive-masonry';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.blog.title ?? ''} blog`}];
@@ -21,31 +20,93 @@ export async function loader(args: LoaderFunctionArgs) {
 }
 
 /**
+ * Recursively fetch all articles from the blog
+ */
+async function fetchAllArticles(
+  context: any,
+): Promise<{articles: any[]; blogData: any}> {
+  const allArticles: any[] = [];
+  let hasNextPage = true;
+  let endCursor: string | null = null;
+  let blogData: any = null;
+
+  while (hasNextPage) {
+    const variables: any = {
+      blogHandle: 'the-archives',
+      first: 250, // Fetch 250 articles at a time
+      after: endCursor,
+    };
+
+    const {blog}: any = await context.storefront.query(BLOGS_QUERY, {
+      variables,
+    });
+
+    if (blog?.articles?.nodes) {
+      allArticles.push(...blog.articles.nodes);
+      hasNextPage = blog.articles.pageInfo.hasNextPage;
+      endCursor = blog.articles.pageInfo.endCursor;
+
+      // Store blog metadata from first request
+      if (!blogData) {
+        blogData = {
+          title: blog.title,
+          metafield: blog.metafield,
+          seo: blog.seo,
+        };
+      }
+    } else {
+      hasNextPage = false;
+    }
+  }
+
+  return {articles: allArticles, blogData};
+}
+
+/**
  * Load data necessary for rendering content above the fold. This is the critical data
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
 async function loadCriticalData({context, request}: LoaderFunctionArgs) {
-  const paginationVariables = getPaginationVariables(request, {
-    pageBy: 48,
-  });
+  // Fetch all articles by paginating through the entire list
+  const {articles: allArticles, blogData} = await fetchAllArticles(context);
 
-  // Build variables for the blog query
-  const variables = {
-    blogHandle: 'the-archives',
-    ...paginationVariables,
+  // Create a blog object with all articles
+  const blog = {
+    title: blogData?.title || 'The Archives',
+    metafield: blogData?.metafield,
+    seo: blogData?.seo,
+    articles: {
+      nodes: allArticles,
+      pageInfo: {
+        hasNextPage: false,
+        hasPreviousPage: false,
+        startCursor: null,
+        endCursor: null,
+      },
+    },
   };
-  const [{blog}] = await Promise.all([
-    context.storefront.query(BLOGS_QUERY, {variables}),
-  ]);
 
   if (!blog?.articles) {
     throw new Response('Not found', {status: 404});
   }
 
-  // Extract all unique tags from the returned articles for fallback menu
-  const tags = Array.from(
-    new Set(blog.articles.nodes.flatMap((node) => node.tags || [])),
-  );
+  // Extract all unique years from article tags for fallback menu
+  const years = Array.from(
+    new Set(
+      allArticles
+        .flatMap((node: any) => node.tags || [])
+        .filter((tag: string) => {
+          // Only include tags that are valid 4-digit years
+          const yearNum = parseInt(tag);
+          return (
+            tag &&
+            /^\d{4}$/.test(tag) &&
+            yearNum >= 1900 &&
+            yearNum <= new Date().getFullYear() + 10
+          );
+        }),
+    ),
+  ).sort((a: string, b: string) => parseInt(a) - parseInt(b)); // Sort years ascending
 
   // Attempt to load a Shopify menu matching this blog handle
   // Ensure we supply the required language variable for the menu query
@@ -63,7 +124,7 @@ async function loadCriticalData({context, request}: LoaderFunctionArgs) {
     menu = null;
   }
 
-  return {blog, menu, tags};
+  return {blog, menu, years};
 }
 
 /**
@@ -76,18 +137,46 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function Blog() {
-  const {blog, menu, tags} = useLoaderData<typeof loader>();
+  const {blog, menu, years} = useLoaderData<typeof loader>();
   const {articles} = blog;
-  const [searchParams] = useSearchParams();
-  const tag = searchParams.get('tag');
-  const filteredArticles = tag
-    ? articles.nodes.filter((article) => article.tags?.includes(tag))
-    : [];
+
+  // Sort articles by year (oldest first)
+  const sortedArticles = [...articles.nodes].sort((a: any, b: any) => {
+    // Find year tags from article tags
+    const getYearFromTags = (tags: string[] = []) => {
+      const yearTag = tags.find((tag) => /^\d{4}$/.test(tag));
+      return yearTag ? parseInt(yearTag) : 9999; // Use 9999 for missing years to put them last
+    };
+
+    const yearA = getYearFromTags(a.tags);
+    const yearB = getYearFromTags(b.tags);
+
+    // If both have the same year, sort by published date (oldest first)
+    if (yearA === yearB) {
+      const dateA = new Date(a.publishedAt).getTime();
+      const dateB = new Date(b.publishedAt).getTime();
+      return dateA - dateB;
+    }
+
+    return yearA - yearB; // Ascending order (oldest first)
+  });
+
+  // Determine which articles are the first of their year
+  const seenYears = new Set<string>();
+  const articlesWithFirstOfYear = sortedArticles.map((article: any) => {
+    // Find year tag from article tags
+    const yearTag = article.tags?.find((tag: string) => /^\d{4}$/.test(tag));
+    const isFirstOfYear = yearTag && !seenYears.has(yearTag);
+    if (yearTag) {
+      seenYears.add(yearTag);
+    }
+    return {...article, isFirstOfYear, yearTag};
+  });
 
   return (
     <div className="blog wrapper sm:px-[20px]">
       <h1
-        className={`${blog.title == 'The Journal' ? 'hidden' : ''} text-center txt-title-caps lg:mb-12`}
+        className={`text-center txt-title-caps lg:mb-12`}
         aria-label={`Alabama Chanin ${blog.title} blog`}
       >
         {blog.title}
@@ -99,7 +188,7 @@ export default function Blog() {
             {menu.items.map((item) => (
               <Link
                 key={item.id}
-                to={item.url}
+                to={item.url || '#'}
                 className="mx-4 mb-4 leading-normal text-center txt-title-caps lg:mx-10"
               >
                 {item.title}
@@ -108,21 +197,30 @@ export default function Blog() {
           </nav>
         </div>
       ) : (
-        tags.length > 0 && (
+        years.length > 0 && (
           <nav className="flex items-center justify-center my-12 blog-tags-menu">
-            {tags.length > 0 && (
-              <Link className="mx-6 txt-title-caps" to=".">
-                All
-              </Link>
-            )}
-            {tags.map((tag) => (
-              <Link
-                key={tag}
-                to={`?tag=${encodeURIComponent(tag)}`}
+            {years.map((year: string) => (
+              <a
+                key={year}
+                href={`#year-${year}`}
                 className="mx-6 txt-title-caps"
+                onClick={(e) => {
+                  e.preventDefault();
+                  const element = document.getElementById(`year-${year}`);
+                  if (element) {
+                    const elementPosition = element.getBoundingClientRect().top;
+                    const offsetPosition =
+                      elementPosition + window.pageYOffset - 130;
+
+                    window.scrollTo({
+                      top: offsetPosition,
+                      behavior: 'smooth',
+                    });
+                  }
+                }}
               >
-                {tag}
-              </Link>
+                {year}
+              </a>
             ))}
           </nav>
         )
@@ -134,28 +232,21 @@ export default function Blog() {
       )}
 
       <div className="blog-grid">
-        {tag ? (
-          filteredArticles.length > 0 ? (
-            filteredArticles.map((article) => (
-              <ArticleItem article={article} key={article.id} loading="lazy" />
-            ))
-          ) : (
-            <p className="mt-16 text-center">No articles with tag {tag}</p>
-          )
-        ) : (
-          <PaginatedResourceSection
-            connection={articles}
-            resourcesClassName="masonry"
-          >
-            {({node: article, index}) => (
+        <ResponsiveMasonry
+          columnsCountBreakPoints={{350: 1, 750: 2, 900: 3, 1200: 4}}
+        >
+          <Masonry gutter="50px">
+            {articlesWithFirstOfYear.map((article: any, index: number) => (
               <ArticleItem
                 article={article}
                 key={article.id}
                 loading={index < 2 ? 'eager' : 'lazy'}
+                isFirstOfYear={article.isFirstOfYear}
+                yearTag={article.yearTag}
               />
-            )}
-          </PaginatedResourceSection>
-        )}
+            ))}
+          </Masonry>
+        </ResponsiveMasonry>
       </div>
     </div>
   );
@@ -164,60 +255,39 @@ export default function Blog() {
 function ArticleItem({
   article,
   loading,
+  isFirstOfYear,
+  yearTag,
 }: {
   article: ArticleItemFragment;
   loading?: HTMLImageElement['loading'];
+  isFirstOfYear?: boolean;
+  yearTag?: string;
 }) {
-  const publishedAt = new Intl.DateTimeFormat('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
-  }).format(new Date(article.publishedAt!));
+  const titleParts = article.title.split(',').map((part) => part.trim());
+
   return (
     <div
-      className={`archive-article w-full sm:mb-18 blog-article`}
+      className={`w-full sm:mb-18 blog-article`}
       key={article.id}
+      id={isFirstOfYear && yearTag ? `year-${yearTag}` : undefined}
     >
       <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
         {article.image && (
           <div className="blog-article-image">
             <Image
               alt={article.image.altText || article.title}
-              // aspectRatio="3/2"
               data={article.image}
               loading={loading}
               sizes="(min-width: 768px) 50vw, 100vw"
             />
           </div>
         )}
-        <small
-          className={`${article.blog.handle == 'press' ? 'hidden' : 'inline-block'} text-[.8rem] tracking-[.02em] m-0 mt-8 uppercase`}
-        >
-          {publishedAt}
-        </small>
         <h3
-          className={`${article.blog.handle == 'press' ? 'font-roman mt-6' : 'uppercase'} mb-1 font-[1.6rem] leading-[2.6rem]`}
+          className={`mt-4 mb-0 font-book font-[1.6rem] leading-[2.6rem] tracking-wide`}
         >
-          {article.title}
+          {titleParts[0]}
         </h3>
-        <small
-          className={`${article.blog.handle == 'press' ? '' : 'hidden'} text-[1.1rem] tracking-[.08em] font-medium m-0 uppercase`}
-        >
-          {publishedAt}
-        </small>
-        {article.blog.handle == 'the-journal' && (
-          <div
-            dangerouslySetInnerHTML={{
-              __html: article.contentHtml.slice(0, 250) + '...Read On',
-            }}
-          />
-        )}
-        <div className="mt-3">
-          <span className="font-medium uppercase text-[1.1rem] tracking-[.14em] flex items-center gap-4">
-            Read more
-            <IconArrow color="dark" aria-hidden="true" />
-          </span>
-        </div>
+        <p className="mt-1 font-book text-title-sm">{titleParts[1]}</p>
       </Link>
     </div>
   );
@@ -229,9 +299,7 @@ const BLOGS_QUERY = `#graphql
     $language: LanguageCode
     $blogHandle: String!
     $first: Int
-    $last: Int
-    $startCursor: String
-    $endCursor: String
+    $after: String
   ) @inContext(language: $language) {
     blog(handle: $blogHandle) {
       title
@@ -253,9 +321,7 @@ const BLOGS_QUERY = `#graphql
       }
       articles(
         first: $first,
-        last: $last,
-        before: $startCursor,
-        after: $endCursor,
+        after: $after,
         sortKey: PUBLISHED_AT,
         reverse: true
       ) {
@@ -263,13 +329,11 @@ const BLOGS_QUERY = `#graphql
           ...ArticleItem
         }
         pageInfo {
-          hasPreviousPage
           hasNextPage
           hasNextPage
           endCursor
           startCursor
         }
-
       }
     }
   }

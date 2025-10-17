@@ -1,8 +1,10 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
+
 import {useLoaderData, type MetaFunction, Link} from 'react-router';
 import {Image} from '@shopify/hydrogen';
 import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
+import {Carousel} from '~/components/Carousel';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.article.title ?? ''} article`}];
@@ -44,7 +46,7 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
 
   const article = blog.articleByHandle;
   const articles = blog.articles.nodes;
-  const index = articles.findIndex((a) => a.handle === articleHandle);
+  const index = articles.findIndex((a: any) => a.handle === articleHandle);
   const prevArticle = index > 0 ? articles[index - 1] : null;
   const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
 
@@ -71,12 +73,42 @@ export default function Article() {
     day: 'numeric',
   }).format(new Date(article.publishedAt));
 
+  // Process carousel data
+  const carouselData = article?.carousel?.reference;
+  let carouselItems: any[] = [];
+  let carouselTitle = '';
+
+  if (carouselData && carouselData.fields) {
+    // Find the title field
+    const titleField = carouselData.fields.find(
+      (field: any) => field.key === 'title',
+    );
+    carouselTitle = titleField?.value || '';
+
+    // Find the items field and extract carousel items
+    const itemsField = carouselData.fields.find(
+      (field: any) => field.key === 'items',
+    );
+    if (itemsField && itemsField.references?.nodes) {
+      carouselItems = itemsField.references.nodes.map((item: any) => {
+        const fields = item.fields || [];
+        const imageField = fields.find((field: any) => field.key === 'image');
+        const textField = fields.find((field: any) => field.key === 'text');
+        const titleField = fields.find((field: any) => field.key === 'title');
+
+        return {
+          image: imageField?.reference?.image || null,
+          text: textField?.value || '',
+          title: titleField?.value || '',
+        };
+      });
+    }
+  }
+
   // const blogHandle = article.blog?.handle ?? 'press';
 
   return (
-    <div
-      className={`${blogHandle == 'press' ? 'sm:px-[13%] lg:max-w-[860px] lg:px-[20px]' : 'px-[30px]'} mb-24 article wrapper-sm max-w-[1220px]`}
-    >
+    <div className={`px-[30px] mb-24 article wrapper-sm max-w-[980px]`}>
       {blogHandle == 'the-journal' ? (
         <div className="my-4">
           <Link
@@ -124,6 +156,19 @@ export default function Article() {
               />
             </Link>
           )}
+        </div>
+      )}
+
+      {carouselItems.length > 0 && (
+        <div>
+          <Carousel
+            title={''}
+            items={carouselItems}
+            useArrows={true}
+            loop={true}
+            bg={false}
+            singleSlide={true}
+          />
         </div>
       )}
 
@@ -198,6 +243,39 @@ const ARTICLE_QUERY = `#graphql
           description
           title
         }
+        carousel: metafield(namespace: "custom", key: "carousel") {
+          reference {
+            ... on Metaobject {
+              id
+              fields {
+                key
+                type
+                value
+                reference {
+                  __typename
+                  ... on MediaImage { image { url width height altText } }
+                }
+                references(first: 10) {
+                  nodes {
+                    ... on Metaobject {
+                      id
+                      fields {
+                        key
+                        type
+                        value
+                        reference {
+                          __typename
+                          ... on MediaImage { image { url width height altText } }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+        
       }
       articles(first: 100) {
         nodes {
