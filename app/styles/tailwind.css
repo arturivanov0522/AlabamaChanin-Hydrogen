@@ -87,6 +87,10 @@
     @apply block w-full px-12 py-5 text-center text-white bg-black border border-black;
   }
 
+  .underline {
+    text-underline-offset: 2px;
+  }
+
   @media (max-width: 1024px) {
     .wrapper {
       @apply px-5;
@@ -146,10 +150,12 @@
     @apply my-[1rem] text-[1.4rem] xl:text-[1.6rem] pb-[10px] leading-[2.4rem] tracking-[.03em];
   }
 
+  /*   
   .collection-description,
   .collection-description p {
     @apply mt-0 leading-[2.8rem] sm:text-[1.2rem] sm:leading-[1.8rem] mb-3 pb-3 lg:mb-5 lg:pb-4 xl:text-[1.6rem] xl:leading-[2.6rem];
   }
+
 
   .collection-description a {
     @apply font-medium uppercase tracking-[.18em] text-[1.1rem] underline;
@@ -163,14 +169,6 @@
     @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
   }
 
-  .two-block-content-right-column a {
-    @apply xl:text-[1.6rem];
-  }
-
-  .two-block-content a {
-    @apply uppercase text-[1.1rem] font-medium tracking-[.14em];
-  }
-
   .two-block-content p {
     @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
   }
@@ -182,8 +180,8 @@
   .two-block-content.legal h2 {
     @apply !mt-0 !text-center !text-[1.8rem] !leading-[2.8rem] sm:!text-[1.2rem] sm:!leading-[3rem] !tracking-[.02em] !font-book px-[8%] sm:px-[0] lg:!text-left xl:!text-[3rem] xl:!leading-[4rem];
   }
-
-  .site-map {
+ */
+  /* .site-map {
     @apply sm:mt-5;
   }
 
@@ -207,18 +205,18 @@
   .press-article h3 {
     @apply mb-6 font-roman;
   }
-  
+
   .press-article h4 {
     @apply mb-6 font-roman;
   }
-  
+
   .press-article h5 {
     @apply mb-6 font-roman;
   }
-  
+
   .press-article h6 {
     @apply mb-6 font-roman;
-  }  
+  }
 
   .journal-article p {
     @apply text-[1.6rem] leading-[2.4rem] tracking-normal;
@@ -230,7 +228,7 @@
 
   .event-description p {
     @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
-  }
+  } */
 
   .slide-text a {
     text-decoration: underline;
@@ -345,14 +343,5 @@
   /* Donote Page */
   .donate-page-content {
     @apply sm:max-w-[475px] sm:mx-auto lg:max-w-[900px] lg:pr-[8%] xl:max-w-[1120px] xl:pr-[3%];
-  }
-  .donate-page-content h2 {
-    @apply text-center text-[1.8rem] leading-[2.2rem] mb-9 sm:text-[1.2rem] sm:leading-[1.8rem] sm:mt-10 sm:mb-14 lg:text-left xl:text-[3rem] xl:leading-[4rem];
-  }
-  .donate-page-content p {
-    @apply sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem] xl:leading-[2.6rem];
-  }
-  .donate-page-content a {
-    @apply uppercase tracking-[.18em] text-[1.1rem] leading-[1.6rem] font-medium;
   }
 }

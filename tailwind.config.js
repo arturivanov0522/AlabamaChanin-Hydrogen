@@ -12,9 +12,5 @@ export default {
       },
     },
   },
-  plugins: [
-    formsPlugin,
-    typographyPlugin,
-    require('tailwindcss-animated')   
-  ],
+  plugins: [formsPlugin, typographyPlugin, require('tailwindcss-animated')],
 };

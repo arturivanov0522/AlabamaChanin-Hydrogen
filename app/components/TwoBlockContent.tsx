@@ -91,9 +91,7 @@ export function TwoBlockContent({
           className={`${containerLeftColumnClasses} ${pageSpecificLeftColumnClasses}`}
         >
           {block1 && (
-            <div
-              className={`${containerLeftColumnTextClasses} ${pageSpecificLeftTextColumnClasses}`}
-            >
+            <div className={`${containerLeftColumnTextClasses}`}>
               <RichText
                 data={block1!}
                 components={{
@@ -106,11 +104,7 @@ export function TwoBlockContent({
                   heading({node}) {
                     const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
                     return (
-                      <Tag
-                        className={`${headingClasses} ${pageSpecificHeadingClasses}`}
-                      >
-                        {node.children}
-                      </Tag>
+                      <Tag className={`${headingClasses}`}>{node.children}</Tag>
                     );
                   },
                 }}
@@ -143,7 +137,7 @@ export function TwoBlockContent({
           )}
         </div>
         <div
-          className={`lg:mt-8 two-block-content-right-column ${containerRightColumnClasses} ${pageSpecificRightColumnClasses}`}
+          className={`lg:mt-8 two-block-content-right-column ${containerRightColumnClasses}`}
         >
           {block2 && (
             <RichText
@@ -159,19 +153,8 @@ export function TwoBlockContent({
                 },
                 link({node}) {
                   return (
-                    <a
-                      href={node.url}
-                      className={`
-                        ${
-                          page == 'Supply Chain'
-                            ? 'underline normal-case text-[1.6rem] tracking-[.03em] font-primary' //underline font-light tracking-[.03rem] text-[1.4rem] sm:text-[1.2rem] xl:text-[1.6rem]
-                            : 'flex items-center gap-2 txt-title-caps tracking-[.17rem] md:tracking-[.19rem]'
-                        }`}
-                    >
+                    <a href={node.url} className="underline">
                       {node.children}
-                      {page == 'Supply Chain' || (
-                        <IconArrow color="dark" aria-hidden="true" />
-                      )}
                     </a>
                   );
                 },
