@@ -166,7 +166,7 @@ export default function Article() {
             items={carouselItems}
             useArrows={true}
             loop={true}
-            bg={false}
+            type={'blog'}
             singleSlide={true}
           />
         </div>

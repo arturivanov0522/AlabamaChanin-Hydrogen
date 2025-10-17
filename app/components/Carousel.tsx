@@ -19,8 +19,7 @@ export interface CarouselProps {
   items: CarouselItem[];
   loop: boolean;
   useArrows: boolean;
-  pdp?: boolean;
-  bg?: boolean;
+  type?: 'pdp' | 'blog' | 'default';
   singleSlide?: boolean;
 }
 
@@ -29,8 +28,7 @@ export function Carousel({
   items,
   loop,
   useArrows,
-  pdp,
-  bg,
+  type,
   singleSlide,
 }: CarouselProps) {
   // Detect if items were duplicated for looping (when < 3 items, they get duplicated)
@@ -46,17 +44,28 @@ export function Carousel({
       );
 
   const originalLength = isDuplicated ? items.length / 2 : items.length;
+  const arrowClasses = `hidden cursor-pointer swiper-button-prev-custom lg:items-center lg:justify-center lg:flex absolute top-0 z-1`;
 
   return (
     <section
-      className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 ${bg ? 'bg-lightgrey' : ''} md:mt-62 md:pb-24`}
+      className={`
+        relative px-[20px] pt-8 pb-12 mt-5 md:mt-62 md:pb-24 bg-lightgrey xl:px-[30px]
+        ${type === 'pdp' || type === 'blog' ? 'bg-transparent' : ''} 
+        ${type === 'pdp' ? 'lg:px-[0] xl:px-[0] pdp-carousel' : ''} 
+      `}
     >
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">
           {title}
         </h2>
       )}
-      <div className="relative flex pb-10 space-x-6 overflow-x-auto snap-x snap-mandatory scrollbar-hide">
+      <div
+        className={`
+          relative flex pb-10 space-x-6 snap-x snap-mandatory scrollbar-hide
+          ${type === 'blog' ? 'overflow-visible' : ''}
+          ${type != 'blog' ? 'overflow-x-auto' : ''}
+        `}
+      >
         <Swiper
           items={items}
           config={{
@@ -154,22 +163,38 @@ export function Carousel({
               role="button"
               tabIndex={0}
               aria-label="previous slide"
-              className={`${pdp ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} ${bg || pdp ? 'bg-lightgrey/50' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-1 h-[64%] cursor-pointer rotate-180  swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
+              className={`
+                ${arrowClasses} left-0 rotate-180
+                ${type != 'blog' ? 'xl:w-[360px] lg:w-[220px] h-[64%]' : ''} 
+                ${type === 'pdp' ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} 
+                ${type === 'blog' ? 'lg:w-[48px] lg:h-[28px] lg:-left-[70px] lg:top-[240px]' : ''}
+              `}
             >
               <IconArrow
                 color="dark"
-                className={`${pdp ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'} xl:w-[48px] xl:h-[28px]`}
+                className={`
+                  xl:w-[48px] xl:h-[28px]
+                  ${type === 'pdp' ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'} 
+                `}
               />
             </div>
             <div
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} ${bg || pdp ? 'bg-lightgrey/50' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer  swiper-button-next-custom xl:w-[360px] lg:w-[220px]`}
+              className={`
+                ${arrowClasses} right-0
+                ${type != 'blog' ? 'xl:w-[360px] lg:w-[220px] h-[64%]' : ''} 
+                ${type === 'pdp' ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} 
+                ${type === 'blog' ? 'lg:w-[48px] lg:h-[28px] lg:-right-[70px] lg:top-[240px]' : ''}
+              `}
             >
               <IconArrow
                 color="dark"
-                className={`${pdp ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'}  xl:w-[48px] xl:h-[28px]`}
+                className={`
+                  xl:w-[48px] xl:h-[28px]
+                  ${type === 'pdp' ? 'w-[48px] h-[28px]' : 'w-[24px] h-[16px]'} 
+                `}
               />
             </div>
           </>
