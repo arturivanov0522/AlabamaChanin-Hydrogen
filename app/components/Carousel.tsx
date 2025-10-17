@@ -20,9 +20,19 @@ export interface CarouselProps {
   loop: boolean;
   useArrows: boolean;
   pdp?: boolean;
+  bg?: boolean;
+  singleSlide?: boolean;
 }
 
-export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
+export function Carousel({
+  title,
+  items,
+  loop,
+  useArrows,
+  pdp,
+  bg,
+  singleSlide,
+}: CarouselProps) {
   // Detect if items were duplicated for looping (when < 3 items, they get duplicated)
   // If we have even number of items and first half matches second half, it's likely duplicated
   const isDuplicated =
@@ -39,7 +49,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
 
   return (
     <section
-      className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}
+      className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 ${bg ? 'bg-lightgrey' : ''} md:mt-62 md:pb-24`}
     >
       {title && (
         <h2 className="m-8 mt-4 mb-20 text-center sm:mb-14 md:mb-12 txt-title-caps">
@@ -51,7 +61,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
           items={items}
           config={{
             centeredSlides: true,
-            loop: true,
+            loop,
             pagination: {
               el: '.swiper-pagination',
               clickable: true,
@@ -62,24 +72,43 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
                 prevEl: '.swiper-button-prev-custom',
               },
             }),
-            breakpoints: {
-              0: {
-                spaceBetween: 16,
-                slidesPerView: 1, // For mobile screens
-              },
-              1024: {
-                slidesPerView: 1.6, // For tablets and up
-                spaceBetween: 140,
-              },
-              1250: {
-                slidesPerView: 2.28, // For tablets and up
-                spaceBetween: 150,
-              },
-              1500: {
-                slidesPerView: 2.28, // For tablets and up
-                spaceBetween: 150,
-              },
-            },
+            breakpoints: singleSlide
+              ? {
+                  0: {
+                    spaceBetween: 16,
+                    slidesPerView: 1,
+                  },
+                  1024: {
+                    slidesPerView: 1,
+                    spaceBetween: 140,
+                  },
+                  1250: {
+                    slidesPerView: 1,
+                    spaceBetween: 150,
+                  },
+                  1500: {
+                    slidesPerView: 1,
+                    spaceBetween: 150,
+                  },
+                }
+              : {
+                  0: {
+                    spaceBetween: 16,
+                    slidesPerView: 1, // For mobile screens
+                  },
+                  1024: {
+                    slidesPerView: 1.6, // For tablets and up
+                    spaceBetween: 140,
+                  },
+                  1250: {
+                    slidesPerView: 2.28, // For tablets and up
+                    spaceBetween: 150,
+                  },
+                  1500: {
+                    slidesPerView: 2.28, // For tablets and up
+                    spaceBetween: 150,
+                  },
+                },
           }}
           renderSlide={(item, idx) => (
             <div key={idx} className="m-auto">
@@ -125,7 +154,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="previous slide"
-              className={`${pdp ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-1 h-[64%] cursor-pointer rotate-180 bg-lightgrey/50 swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
+              className={`${pdp ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} ${bg || pdp ? 'bg-lightgrey/50' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 left-0 z-1 h-[64%] cursor-pointer rotate-180  swiper-button-prev-custom xl:w-[360px] lg:w-[220px]`}
             >
               <IconArrow
                 color="dark"
@@ -136,7 +165,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
               role="button"
               tabIndex={0}
               aria-label="next slide"
-              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer bg-lightgrey/50 swiper-button-next-custom xl:w-[360px] lg:w-[220px]`}
+              className={`${pdp ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} ${bg || pdp ? 'bg-lightgrey/50' : ''} hidden lg:items-center lg:justify-center lg:flex absolute top-0 right-0 z-1 h-[64%] cursor-pointer  swiper-button-next-custom xl:w-[360px] lg:w-[220px]`}
             >
               <IconArrow
                 color="dark"

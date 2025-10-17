@@ -170,6 +170,7 @@ export function PageSections({
                 key={idx}
                 title={fieldMap.title}
                 items={carouselItems}
+                loop={true}
                 useArrows={true}
               />
             );

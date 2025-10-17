@@ -9,6 +9,7 @@ export default {
       fontFamily: {
         primary: 'var(--font-primary)',
         medium: 'var(--font-medium)',
+        book: 'var(--font-book)',
       },
     },
   },
