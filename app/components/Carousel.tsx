@@ -23,6 +23,20 @@ export interface CarouselProps {
 }
 
 export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
+  // Detect if items were duplicated for looping (when < 3 items, they get duplicated)
+  // If we have even number of items and first half matches second half, it's likely duplicated
+  const isDuplicated =
+    items.length % 2 === 0 &&
+    items.length <= 4 &&
+    items.length > 0 &&
+    items
+      .slice(0, items.length / 2)
+      .every(
+        (item, idx) => item.title === items[items.length / 2 + idx]?.title,
+      );
+
+  const originalLength = isDuplicated ? items.length / 2 : items.length;
+
   return (
     <section
       className={`${pdp ? 'lg:px-[0] xl:px-[0] pdp-carousel' : 'xl:px-[30px]'} relative px-[20px] pt-8 pb-12 mt-5 bg-lightgrey md:mt-62 md:pb-24`}
@@ -81,7 +95,7 @@ export function Carousel({title, items, useArrows, pdp}: CarouselProps) {
               <div className={`slide-text-wrap opacity-0 pointer-events-none`}>
                 {item.title && (
                   <h3 className="pt-8 mb-8 md:mb-2 sm:mb-2 text-[1.4rem] tracking-[.02em] md:text-xl border-t font-roman border-secondary">
-                    {idx + 1}/{items.length} – {item.title}
+                    {(idx % originalLength) + 1}/{originalLength} – {item.title}
                   </h3>
                 )}
                 <div className="slide-text pr-8 mt-4 max-h-[150px] overflow-y-auto [&::-webkit-scrollbar]:w-2 [&::-webkit-scrollbar-track]:bg-gray-100 [&::-webkit-scrollbar-thumb]:bg-gray-300">
