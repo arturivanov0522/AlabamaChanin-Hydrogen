@@ -161,6 +161,7 @@ export default function Collection() {
         resourcesClassName="products-grid grid gap-x-8 gap-y-26 grid-cols-2 md:gap-x-8 md:gap-y-20 md:grid-cols-3 lg:gap-12 px-[20px] pb-20 md:px-initial xl:px-[30px] xl:gap-y-20"
       >
         {({node: product, index}) => {
+          console.log(`product >>> `, product);
           return (
             <ProductItem
               key={product.id}
@@ -331,7 +332,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     featuredImage {
       id
       altText
-      url(transform: {maxWidth: 1200})
+      url(transform: {maxWidth: 1600})
       width
       height
     }
@@ -339,7 +340,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
       nodes {
         id
         altText
-        url(transform: {maxWidth: 1200})
+        url(transform: {maxWidth: 1600})
         width
         height
       }
