@@ -29,7 +29,9 @@ export interface BannerProps {
 export function Banner(props: BannerProps) {
   const {media, title, text, textOverlay, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
-  const isOverlay = textOverlay === true;
+
+  console.log(`textOverlay >>> `, textOverlay);
+  console.log(`isInverted >>> `, isInverted);
 
   let richTextJson: unknown = null;
   let wrapperHref: string | null = null;
@@ -115,8 +117,10 @@ export function Banner(props: BannerProps) {
           <figcaption
             className={classNames(
               'p-8 w-full leading-none',
-              isOverlay && 'md:absolute md:bottom-[10px] md:left-0 lg:bottom-0',
               isInverted ? 'text-black' : 'md:text-white text-black',
+              textOverlay
+                ? 'md:absolute md:bottom-[10px] md:left-0 lg:bottom-0'
+                : 'text-black',
             )}
           >
             <RichText
