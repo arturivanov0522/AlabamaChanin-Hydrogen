@@ -113,6 +113,7 @@ export default function Collection() {
         <Banner
           title={bannerTopData.title}
           text={bannerTopData.text}
+          textOverlay={bannerTopData.textOverlay}
           media={bannerTopData.media}
         />
       )}
@@ -185,6 +186,7 @@ export default function Collection() {
         <Banner
           title={bannerBottomData.title}
           text={bannerBottomData.text}
+          textOverlay={bannerBottomData.textOverlay}
           media={bannerBottomData.media}
         />
       )}
