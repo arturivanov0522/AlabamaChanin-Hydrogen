@@ -129,35 +129,7 @@ export default function Article() {
         </div>
       )}
 
-      {image && (
-        <div className="relative">
-          {prevArticle && (
-            <Link
-              to={`/blogs/${blogHandle}/${prevArticle.handle}`}
-              aria-label="Previous article"
-              className={`${blogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] left-[-50px] rotate-180 xl:left-[-140px]`}
-            >
-              <IconArrow
-                color="dark"
-                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
-              />
-            </Link>
-          )}
-          <Image data={image} sizes="90vw" loading="eager" />
-          {nextArticle && (
-            <Link
-              to={`/blogs/${blogHandle}/${nextArticle.handle}`}
-              aria-label="Next article"
-              className={`${blogHandle == 'the-journal' ? 'hidden' : 'hidden sm:block'} absolute top-[50%] translate-y-[-50%] right-[-50px] xl:right-[-140px]`}
-            >
-              <IconArrow
-                color="dark"
-                className="w-[16px] h-[16px] xl:w-[20px] xl:h-[20px]"
-              />
-            </Link>
-          )}
-        </div>
-      )}
+      {image && <Image data={image} sizes="90vw" loading="eager" />}
 
       {carouselItems.length > 0 && (
         <div>

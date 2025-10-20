@@ -21,13 +21,15 @@ export interface BannerProps {
   };
   title: string;
   text?: string;
+  textOverlay?: boolean;
   invertColor?: boolean | string;
   page?: string;
 }
 
 export function Banner(props: BannerProps) {
-  const {media, title, text, invertColor, page} = props;
+  const {media, title, text, textOverlay, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
+  const isOverlay = textOverlay === true;
 
   let richTextJson: unknown = null;
   let wrapperHref: string | null = null;
@@ -112,7 +114,8 @@ export function Banner(props: BannerProps) {
         {text && (
           <figcaption
             className={classNames(
-              'md:absolute md:bottom-[10px] md:left-0 p-8 w-full leading-none lg:bottom-0',
+              'p-8 w-full leading-none',
+              isOverlay && 'md:absolute md:bottom-[10px] md:left-0 lg:bottom-0',
               isInverted ? 'text-black' : 'md:text-white text-black',
             )}
           >

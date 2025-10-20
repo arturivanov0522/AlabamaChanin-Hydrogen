@@ -76,6 +76,7 @@ export function PageSections({
                 media={bannerMedia!}
                 title={fieldMap.title}
                 text={fieldMap.text}
+                textOverlay={fieldMap.textOverlay}
                 invertColor={fieldMap.invert_color}
                 page={page}
               />
