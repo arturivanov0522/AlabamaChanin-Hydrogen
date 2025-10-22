@@ -49,7 +49,7 @@ export function Carousel({
   return (
     <section
       className={`
-        relative px-[20px] pt-8 pb-12 mt-5 md:mt-62 md:pb-24 bg-lightgrey xl:px-[30px]
+        relative px-[20px] py-8 bg-lightgrey xl:px-[30px]
         ${type === 'pdp' || type === 'blog' ? 'bg-transparent' : ''} 
         ${type === 'pdp' ? 'lg:px-[0] xl:px-[0] pdp-carousel' : ''} 
       `}
