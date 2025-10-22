@@ -129,9 +129,7 @@ export default function Article() {
         </div>
       )}
 
-      {image && <Image data={image} sizes="90vw" loading="eager" />}
-
-      {carouselItems.length > 0 && (
+      {carouselItems.length > 0 ? (
         <div>
           <Carousel
             title={''}
@@ -142,6 +140,8 @@ export default function Article() {
             singleSlide={true}
           />
         </div>
+      ) : (
+        image && <Image data={image} sizes="90vw" loading="eager" />
       )}
 
       {blogHandle == 'the-journal' && (
