@@ -44,7 +44,7 @@ export function Carousel({
       );
 
   const originalLength = isDuplicated ? items.length / 2 : items.length;
-  const arrowClasses = `hidden cursor-pointer swiper-button-prev-custom lg:items-center lg:justify-center lg:flex absolute top-0 z-1`;
+  const arrowClasses = `hidden cursor-pointer lg:items-center lg:justify-center lg:flex absolute top-0 z-1`;
 
   return (
     <section
@@ -164,7 +164,7 @@ export function Carousel({
               tabIndex={0}
               aria-label="previous slide"
               className={`
-                ${arrowClasses} left-0 rotate-180
+                ${arrowClasses} left-0 rotate-180 swiper-button-prev-custom 
                 ${type != 'blog' ? 'xl:w-[360px] lg:w-[220px] h-[64%]' : ''} 
                 ${type === 'pdp' ? 'bg-transparent lg:left-[5%] xl:left-[0]' : ''} 
                 ${type === 'blog' ? 'lg:w-[48px] lg:h-[28px] lg:-left-[70px] lg:top-[240px]' : ''}
@@ -183,7 +183,7 @@ export function Carousel({
               tabIndex={0}
               aria-label="next slide"
               className={`
-                ${arrowClasses} right-0
+                ${arrowClasses} right-0 swiper-button-next-custom
                 ${type != 'blog' ? 'xl:w-[360px] lg:w-[220px] h-[64%]' : ''} 
                 ${type === 'pdp' ? 'bg-transparent lg:right-[5%] xl:right-[0]' : ''} 
                 ${type === 'blog' ? 'lg:w-[48px] lg:h-[28px] lg:-right-[70px] lg:top-[240px]' : ''}
