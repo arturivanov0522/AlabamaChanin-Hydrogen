@@ -103,7 +103,11 @@ export function TwoBlockContent({
                   },
                   heading({node}) {
                     const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
-                    return (
+                    return node.level === 6 ? (
+                      <Tag className="mt-4 mb-12 txt-title-caps tracking-[.17em]">
+                        {node.children}
+                      </Tag>
+                    ) : (
                       <Tag className={`${headingClasses}`}>{node.children}</Tag>
                     );
                   },
