@@ -31,19 +31,20 @@ export function Carousel({
   type,
   singleSlide,
 }: CarouselProps) {
-  // Detect if items were duplicated for looping (when < 3 items, they get duplicated)
-  // If we have even number of items and first half matches second half, it's likely duplicated
-  const isDuplicated =
-    items.length % 2 === 0 &&
-    items.length <= 4 &&
-    items.length > 0 &&
-    items
-      .slice(0, items.length / 2)
-      .every(
-        (item, idx) => item.title === items[items.length / 2 + idx]?.title,
-      );
+  if (items.length === 0) {
+    return null;
+  }
 
-  const originalLength = isDuplicated ? items.length / 2 : items.length;
+  const MIN_LOOP_SLIDES = 4;
+  const originalLength = items.length;
+  // Swiper loop mode needs more slides than we sometimes receive, so we pad duplicates when needed
+  const shouldPadSlides = loop && originalLength < MIN_LOOP_SLIDES;
+  const swiperItems = shouldPadSlides
+    ? Array.from({length: Math.ceil(MIN_LOOP_SLIDES / originalLength)})
+        .flatMap(() => items)
+    : items;
+
+  const enableLoop = loop && originalLength > 1;
   const arrowClasses = `hidden cursor-pointer lg:items-center lg:justify-center lg:flex absolute top-0 z-1`;
 
   return (
@@ -67,10 +68,11 @@ export function Carousel({
         `}
       >
         <Swiper
-          items={items}
+          items={swiperItems}
           config={{
             centeredSlides: true,
-            loop,
+            loop: enableLoop,
+            watchOverflow: true,
             pagination: {
               el: '.swiper-pagination',
               clickable: true,
