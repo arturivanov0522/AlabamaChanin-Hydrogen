@@ -55,7 +55,23 @@ export function pdpDescriptionToTabs(rawData: string): Record<string, string> {
   tabPairs.forEach(([heading, content]) => {
     // Clean up the heading text as key:
     const key = heading.replace(/<\/?h3>|"|\n/gi, '').trim();
-    result[key] = content;
+    const contentWithUnderlineLinks = content.replace(/<a\b[^>]*>/gi, (tag) => {
+      if (/class\s*=/.test(tag)) {
+        return tag.replace(
+          /class\s*=\s*(['"])([^'"]*)\1/i,
+          (fullMatch, quote, classNames) => {
+            const classes = classNames.split(/\s+/).filter(Boolean);
+            if (!classes.includes('underline')) {
+              classes.push('underline');
+            }
+            return `class=${quote}${classes.join(' ')}${quote}`;
+          },
+        );
+      }
+
+      return tag.replace(/<a/i, '<a class="underline"');
+    });
+    result[key] = contentWithUnderlineLinks;
   });
 
   return result;
