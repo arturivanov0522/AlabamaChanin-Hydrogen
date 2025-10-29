@@ -217,6 +217,10 @@ function ProductItem({
   };
 }) {
   const variantUrl = useVariantUrl(product.handle);
+  const productWithAvailability = product as ProductItemFragment & {
+    availableForSale?: boolean | null;
+  };
+  const isSoldOut = productWithAvailability.availableForSale === false;
   const altDoubleImage = isAltLayout
     ? product.images?.nodes?.find((img: any) =>
         img.altText?.toLowerCase().includes('double'),
@@ -235,6 +239,11 @@ function ProductItem({
           isAltLayout ? 'pt-[72%]' : 'pt-[148.75%]'
         }`}
       >
+        {isSoldOut && (
+          <span className="absolute top-0 left-0 z-10 px-8 py-8 lg:text-[1.25rem] tracking-wider">
+            SOLD OUT
+          </span>
+        )}
         <figure role="none">
           {displayImage && (
             <Image
@@ -331,6 +340,7 @@ const PRODUCT_ITEM_FRAGMENT = `#graphql
     id
     handle
     title
+    availableForSale
     featuredImage {
       id
       altText
