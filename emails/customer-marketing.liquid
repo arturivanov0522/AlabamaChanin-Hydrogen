@@ -1,0 +1,150 @@
+{% capture email_title %}
+<div style="margin-bottom: 50px;" style="font-family: Arial, Helvetica, sans-serif;">
+<ul style="list-style: none; padding: 20px 0; letter-spacing: 0.5px; margin-top: 0; width: 100%; margin: 0 auto; text-align: center; min-width: 560px; border-bottom: 1px solid rgb(237, 242, 247);" class="links">
+<li style="margin-right auto; margin-left: 0; padding-right: 30px;"><a href="{{ shop.url }}/collections/shop/shop" target="_blank">SHOP</a></li>
+<li style="margin: 0 auto; padding-right: 30px;"><a href="{{ shop.url }}/collections/the-school-of-making/the-school-of-making" target="_blank">THE SCHOOL OF MAKING</a></li>
+<li style="margin: 0 auto; padding-right: 30px;"><a href="{{ shop.url }}/collections/factory/factory" target="_blank">FACTORY</a></li>
+<li style="margin-right: 0; margin-left: auto;"><a href="https://journal.alabamachanin.com/" target="_blank">JOURNAL</a></li>
+</ul>
+</div>
+
+<h1 style="text-transform: uppercase; margin: 40px 0; font-size: 23px; font-family: Roboto,RobotoDraft,Helvetica,Arial,sans-serif; font-weight: 300; letter-spacing: 1px; text-align: center;">Email Marketing</h1>
+{% endcapture %}
+
+{% capture email_body %}<p style="color: #000; font-size: 12px; text-align: center;">You need to confirm that you want to receive marketing updates from us.</p> <p style="color: #000; font-size: 12px; text-align: center;">If you didn’t subscribe, then you don’t need to do anything.</p>{% endcapture %}
+
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+  <title>{{ email_title }}</title>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width">
+  <link rel="stylesheet" type="text/css" href="/assets/notifications/styles.css">
+  <style>
+    .button__cell { background: {{ shop.email_accent_color }}; }
+    a, a:hover, a:active, a:visited { color: {{ shop.email_accent_color }};font-size: 12px; }
+.container { width: 90%; }
+.links { display: block; }
+.links li { margin-right: auto; margin-left: 0; display: inline;  line-height: 12px; }
+.links a { font-size: 11px; }
+.shop-name__cell { display: block; }
+.shop-name__cell img { width: 100%; object-fit: contain;}
+.subtotal-line__title { padding: 0 !important; }
+.social li { margin-right: 10px; margin-left: 0; }
+.social { margin-left: auto; padding: initial; text-align: right; }
+.footer-links li { margin-right: 15px; margin-left: 0; text-align: center; }
+.footer-links li a { font-size: 11px; }
+.shop-name__cell { width: 60%; margin: 0 auto; }
+.bottom-links { width: 100%; text-align: right; }
+.bottom-links ul { display: block; }
+.bottom-links li { display: inline; }
+.social img { width: 15%; max-width: 30px; }
+
+  </style>
+
+</head>
+
+  <body>
+    <table class="body">
+      <tr>
+        <td>
+          <table class="header row">
+  <tr>
+    <td class="header__cell">
+      <center>
+
+        <table class="container">
+          <tr>
+            <td>
+
+              <table class="row">
+                <tr>
+                  <td class="shop-name__cell">
+                    {%- if shop.email_logo_url %}
+                      <img src="{{shop.email_logo_url}}" alt="{{ shop.name }}" width="{{ shop.email_logo_width }}">
+                    {%- else %}
+                      <h1 class="shop-name__text">
+                        <a href="{{shop.url}}">{{ shop.name }}</a>
+                      </h1>
+                    {%- endif %}
+                  </td>
+
+                </tr>
+              </table>
+
+            </td>
+          </tr>
+        </table>
+
+      </center>
+    </td>
+  </tr>
+</table>
+
+          <table class="row content" style="text-align: center;">
+  <tr>
+    <td class="content__cell">
+      <center>
+        <table class="container">
+          <tr>
+            <td>
+              
+            <h2>{{ email_title }}</h2>
+            <p>{{ email_body }}</p>
+
+            {% if shop.url %}
+              <table class="row actions" style="width: 100%;">
+                <tr>
+                  <td class="actions__cell">
+                    <table class="button main-action-cell">
+                      <tr>
+                        <td class="button__cell" style="background-color: transparent; width: 100%;">
+                          <a style="color: #000;" href="{{ customer.subscribe_url }}">{{ customer.subscribe_url }}</a>
+                          </a>
+                        </td>
+                      </tr>
+                    </table>
+                  </td>
+                </tr>
+              </table>
+            {% endif %}
+
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+          <table class="row footer" style="width: 97%; margin: 0 auto;">
+  <tr>
+<td class="footer__cell" style="border-top: 1px solid rgb(237, 242, 247); padding: 0;">
+      <center>
+        <table class="container" style="width: 100%;">
+          <tr>
+            <td>
+
+<div class="bottom-links">
+<ul style="list-style: none; padding: 0; margin-top: 20px; margin-bottom: 0;" class="footer-links">
+<li><a href="{{ shop.url }}/events" target="_blank">EVENTS</a></li>
+<li><a href="{{ shop.url }}/customer-care" target="_blank">CUSTOMER CARE</a></li>
+<li><a href="{{ shop.url }}/press" target="_blank">PRESS</a></li>
+<li style="margin-right: 0;"><a href="{{ shop.url }}/contact" target="_blank">CALL +1 256.760.1090</a></li>
+</ul>
+</div>
+            </td>
+          </tr>
+        </table>
+      </center>
+    </td>
+  </tr>
+</table>
+
+
+<img src="{{ 'notifications/spacer.png' | shopify_asset_url }}" class="spacer" height="1" />
+
+        </td>
+      </tr>
+    </table>
+  </body>
+</html>

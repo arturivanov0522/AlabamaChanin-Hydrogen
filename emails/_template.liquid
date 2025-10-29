@@ -1,0 +1,192 @@
+<!-- BEGIN VARS -->
+{%- capture emailTitle -%}
+Draft Order
+{%- endcapture -%}
+
+{%- capture linkStyle -%}
+style="padding-right: 15px; padding-left: 15px; margin-top:0; margin-left:0;margin-bottom:0;margin-right:0"
+{%- endcapture -%}
+
+{% capture emailNavigation %}
+<div style="font-family: Arial, Helvetica, sans-serif;">
+  <ul style="list-style: none; padding: 0 0 20px 0; letter-spacing: 0.5px; margin-top: 0; width: 100%; margin: 0 auto; text-align: center; min-width: 560px; border-bottom: 1px solid rgb(237, 242, 247);" class="links">
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/collections/shop/collection" target="_blank">ALABAMA CHANIN</a></li>
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/about-the-school-of-making" target="_blank">THE SCHOOL OF MAKING</a></li>
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/mission" target="_blank">PROJECT THREADWAYS</a></li>
+  </ul>
+</div>
+{% endcapture %}
+
+{%- capture emailNavigationFooter -%}
+<div class="bottom-links">
+  <ul style="list-style: none; padding: 0; margin-top: 20px; margin-bottom: 0; text-align:center;" class="footer-links">
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/events" target="_blank">EVENTS</a></li>
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/customer-care" target="_blank">CUSTOMER CARE</a></li>
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/press" target="_blank">PRESS</a></li>
+    <li {{ linkStyle }}><a style="color: #000000" href="{{ shop.url }}/contact" target="_blank">CALL +1 256.760.1090</a></li>
+  </ul>
+</div>
+{%- endcapture -%}
+
+{%- capture emailHeader -%}
+{{ emailNavigation}}
+<div style="text-align: center; margin: 30px 0;">
+  <span style="display: inline-block; color: #000000; text-decoration: none; padding: 15px 30px; font-family: Roboto,RobotoDraft,Helvetica,Arial,sans-serif; font-weight: 300; letter-spacing: 1px; text-transform: uppercase; font-size: 14px; border: none; -webkit-border-radius: 8px; -moz-border-radius: 8px;">ORDER CONFIRMATION</span>
+</div>
+<div>
+  <p style="font-family: Arial,Helvetica,sans-serif; font-size: 13px; letter-spacing: 1px; color: #000;">Thank you for your order.</p>
+  <p style="margin-bottom: 50px; font-family: Arial,Helvetica,sans-serif; font-size: 13px; letter-spacing: 1px; color: #000;">Please review and retain the following order information for your records.</p>
+</div>
+<strong style="letter-spacing: 1px; font-family: Arial,Helvetica,sans-serif; font-size: 11px; color: #000;">ORDER {{ order_name }} SUMMARY</strong>
+<div style="border-top: 1px solid rgb(237, 242, 247); margin-top: 20px;"></div>
+<div style="border-top: 1px solid rgb(237, 242, 247); margin-bottom: 20px;"></div>
+{%- endcapture -%}
+<!-- END VARS -->
+
+{% capture emailBody %}
+  
+{% endcapture %}
+
+<!doctype html>
+<html lang='en'>
+  <head>
+    <title>{{ emailTitle }}</title>
+    <meta http-equiv='Content-Type' content='text/html; charset=utf-8'>
+    <meta name='viewport' content='width=device-width'>
+    <link rel='stylesheet' type='text/css' href='/assets/notifications/styles.css'>
+    <style>
+      .button__cell {
+        background: {{shop.email_accent_color}};
+      }
+
+      a,
+      a:hover,
+      a:active,
+      a:visited {
+        color: {{shop.email_accent_color}};
+        font-size: 12px;
+      }
+
+      .container {
+        width: 90%;
+      }
+
+      .links {
+        display: block;
+      }
+
+      .links li {
+        margin-right: auto;
+        margin-left: 0;
+        display: inline;
+        line-height: 12px;
+      }
+
+      .links a {
+        font-size: 11px;
+      }
+
+      .shop-name__cell {
+        display: block;
+      }
+
+      .shop-name__cell img {
+        width: 100%;
+        object-fit: contain;
+      }
+
+      .subtotal-line__title {
+        padding: 0 !important;
+      }
+
+      .social li {
+        margin-right: 10px;
+        margin-left: 0;
+      }
+
+      .social {
+        margin-left: auto;
+        padding: initial;
+        text-align: right;
+      }
+
+      .footer-links li {
+        margin-right: 15px;
+        margin-left: 0;
+        text-align: center;
+      }
+
+      .footer-links li a {
+        font-size: 11px;
+      }
+
+      .shop-name__cell {
+        width: 60%;
+        margin: 0 auto;
+      }
+
+      .bottom-links {
+        width: 100%;
+        text-align: right;
+      }
+
+      .bottom-links ul {
+        display: block;
+      }
+
+      .bottom-links li {
+        display: inline;
+      }
+
+      .social img {
+        width: 15%;
+        max-width: 30px;
+      }
+
+      table {
+        width: 100%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <table style='max-width: 600px; margin: auto; padding: 20px;'>
+      <center>
+        <tr>
+          <td class='shop-name__cell' style='height:50px; width:50px; padding: 20px 0; text-align: center;'>
+            {%- if shop.email_logo_url %}
+              <img
+                src='https://cdn.shopify.com/s/files/1/0411/9864/9508/files/logo-wheel.png?v=1761743116'
+                alt='{{ shop.name }}'
+              >
+            {%- else %}
+              <h1 class='shop-name__text'>
+                <a href='{{shop.url}}' style='color:#000000'>{{ shop.name }}</a>
+              </h1>
+            {%- endif %}
+          </td>
+        </tr>
+        <tr>
+          <td style='padding: 0;'>
+            {{ emailHeader }}
+          </td>
+        </tr>
+        <tr>
+          <td>
+            {{ emailBody }}
+          </td>
+        </tr>
+        <tr style='margin-top:50px; margin-bottom: 50px; border-top: 1px solid rgb(237, 242, 247); padding: 0;'>
+          <td>
+            <table class='row'>
+              <tr>
+                {{ emailNavigationFooter }}
+              </tr>
+            </table>
+          </td>
+        </tr>
+      </center>
+      <img src='{{ "notifications/spacer.png" | shopify_asset_url }}' class='spacer' height='1'>
+    </table>
+  </body>
+</html>
