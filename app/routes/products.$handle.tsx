@@ -648,7 +648,7 @@ const PRODUCT_FRAGMENT = `#graphql
               __typename
               ... on MediaImage { image { url width height altText } }
             }
-            references(first: 10) {
+            references(first: 50) {
               nodes {
                 ... on Metaobject {
                   id
