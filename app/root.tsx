@@ -1,8 +1,16 @@
-import {getShopAnalytics} from '@shopify/hydrogen';
+import {Analytics, getShopAnalytics} from '@shopify/hydrogen';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { Outlet, useRouteError, isRouteErrorResponse, type ShouldRevalidateFunction } from 'react-router';
+import {
+  Outlet,
+  useRouteError,
+  isRouteErrorResponse,
+  type ShouldRevalidateFunction,
+  useRouteLoaderData,
+} from 'react-router';
 import {Wheel as favicon} from '~/assets/icons';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
+import {NotFoundPage} from '~/components/NotFound';
+import {PageLayout} from '~/components/PageLayout';
 
 export type RootLoader = typeof loader;
 
@@ -156,12 +164,35 @@ export default function App() {
   return <Outlet />;
 }
 
+function NotFoundBoundary() {
+  const data = useRouteLoaderData<RootLoader>('root');
+
+  if (data) {
+    return (
+      <Analytics.Provider
+        cart={data.cart}
+        shop={data.shop}
+        consent={data.consent}
+      >
+        <PageLayout {...data}>
+          <NotFoundPage />
+        </PageLayout>
+      </Analytics.Provider>
+    );
+  }
+
+  return <NotFoundPage />;
+}
+
 export function ErrorBoundary() {
   const error = useRouteError();
   let errorMessage = 'Unknown error';
   let errorStatus = 500;
 
   if (isRouteErrorResponse(error)) {
+    if (error.status === 404) {
+      return <NotFoundBoundary />;
+    }
     errorMessage = error?.data?.message ?? error.data;
     errorStatus = error.status;
   } else if (error instanceof Error) {
@@ -179,4 +210,8 @@ export function ErrorBoundary() {
       )}
     </div>
   );
+}
+
+export function CatchBoundary() {
+  return <NotFoundBoundary />;
 }
