@@ -22,6 +22,16 @@ interface PageLayoutProps {
   header: HeaderQuery;
   isLoggedIn: Promise<boolean>;
   publicStoreDomain: string;
+  cartPromo?: {
+    text: string | null;
+    image: {
+      id?: string | null;
+      altText?: string | null;
+      url: string;
+      width?: number | null;
+      height?: number | null;
+    } | null;
+  };
   children?: React.ReactNode;
 }
 
@@ -32,10 +42,11 @@ export function PageLayout({
   header,
   isLoggedIn,
   publicStoreDomain,
+  cartPromo,
 }: PageLayoutProps) {
   return (
     <Aside.Provider>
-      <CartAside cart={cart} />
+      <CartAside cart={cart} cartPromo={cartPromo} />
       <SearchAside />
       <MobileMenuAside header={header} publicStoreDomain={publicStoreDomain} />
       {header && (
@@ -56,13 +67,25 @@ export function PageLayout({
   );
 }
 
-function CartAside({cart}: {cart: PageLayoutProps['cart']}) {
+function CartAside({
+  cart,
+  cartPromo,
+}: {
+  cart: PageLayoutProps['cart'];
+  cartPromo: PageLayoutProps['cartPromo'];
+}) {
   return (
     <Aside type="cart" heading="Shopping Bag" classes={'lg:!max-w-[500px] lg:!min-w-[500px] md:!max-w-[380px] md:!min-w-[380px]'}>
       <Suspense fallback={<p>Loading cart ...</p>}>
         <Await resolve={cart}>
-          {(cart) => {
-            return <CartMain cart={cart} layout="aside" />;
+          {(resolvedCart) => {
+            return (
+              <CartMain
+                cart={resolvedCart}
+                layout="aside"
+                promoContent={cartPromo}
+              />
+            );
           }}
         </Await>
       </Suspense>
