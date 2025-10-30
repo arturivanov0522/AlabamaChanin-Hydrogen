@@ -99,7 +99,7 @@ export function NotFoundPage() {
           <Link
             key={item.title}
             to={item.href}
-            className="flex flex-col items-center text-center group"
+            className="flex flex-col items-center text-center"
             prefetch="intent"
           >
             <span className="txt-title-caps tracking-[0.2rem] mb-8">
@@ -108,7 +108,7 @@ export function NotFoundPage() {
             <div className="relative w-full overflow-hidden border border-secondary">
               <Image
                 data={item.image}
-                className="w-full transition-transform duration-700 group-hover:scale-105"
+                className="w-full transition-transform duration-700"
                 sizes="(min-width: 1024px) 300px, (min-width: 640px) 45vw, 90vw"
                 loading="lazy"
               />
