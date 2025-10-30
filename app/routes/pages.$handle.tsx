@@ -1,8 +1,14 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction} from 'react-router';
+import {
+  useLoaderData,
+  type MetaFunction,
+  useRouteError,
+  isRouteErrorResponse,
+} from 'react-router';
 import {PAGE_WITH_SECTIONS_QUERY} from '~/graphql/PageQueries';
 import {PageSections} from '~/components/PageSections';
 import type {MetaobjectNode} from '~/types/index';
+import {NotFoundPage} from '~/components/NotFound';
 
 export const meta: MetaFunction = ({data}) => {
   const title = data?.page?.title ?? '';
@@ -50,4 +56,14 @@ export default function Page() {
       <PageSections sections={sections} page={page.title} />
     </div>
   );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
 }
