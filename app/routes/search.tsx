@@ -2,7 +2,7 @@ import {
   type LoaderFunctionArgs,
   type ActionFunctionArgs,
 } from '@shopify/remix-oxygen';
-import { useLoaderData, type MetaFunction } from 'react-router';
+import {useLoaderData, type MetaFunction} from 'react-router';
 import {getPaginationVariables, Analytics} from '@shopify/hydrogen';
 import {SearchForm} from '~/components/SearchForm';
 import {SearchResults} from '~/components/SearchResults';
@@ -43,7 +43,7 @@ export default function SearchPage() {
     <div className="md:px-[30px] wrapper-md">
       <div className="search">
         <div className="flex flex-col items-center justify-center text-center">
-          <h1 className="pb-0 mb-0">Search</h1>
+          <h1 className="pb-0 mb-0 txt-title-caps">Search</h1>
           <div className="mt-4 mb-12">
             <SearchForm>
               {({inputRef}) => (
@@ -57,7 +57,9 @@ export default function SearchPage() {
                     className="text-[1.6rem] leading-normal px-4"
                   />
                   &nbsp;
-                  <button type="submit">Search</button>
+                  <button type="submit" className="txt-title-caps">
+                    Search
+                  </button>
                 </>
               )}
             </SearchForm>
@@ -77,7 +79,9 @@ export default function SearchPage() {
             )}
           </SearchResults>
         )}
-        <Analytics.SearchView data={{searchTerm: term, searchResults: result}} />
+        <Analytics.SearchView
+          data={{searchTerm: term, searchResults: result}}
+        />
       </div>
     </div>
   );
