@@ -23,6 +23,29 @@ const GLOBAL_SETTINGS_QUERY = `#graphql
           value
         }
       }
+  }
+}
+`;
+
+const CART_PROMO_QUERY = `#graphql
+  query CartPromo {
+    shop {
+      cartText: metafield(namespace: "custom", key: "cart_text") {
+        value
+      }
+      cartImage: metafield(namespace: "custom", key: "cart_image") {
+        reference {
+          ... on MediaImage {
+            image {
+              id
+              altText
+              url
+              width
+              height
+            }
+          }
+        }
+      }
     }
   }
 `;
@@ -76,9 +99,10 @@ export function links() {
 export async function loader(args: LoaderFunctionArgs) {
   const deferredData = loadDeferredData(args);
   // Fetch critical data and global settings in parallel
-  const [criticalData, settingsResult] = await Promise.all([
+  const [criticalData, settingsResult, cartPromoResult] = await Promise.all([
     loadCriticalData(args),
     args.context.storefront.query(GLOBAL_SETTINGS_QUERY),
+    args.context.storefront.query(CART_PROMO_QUERY),
   ]);
   // Transform settings fields array into a key/value map
   const globalSettingsNode = settingsResult.metaobjects.nodes[0];
@@ -101,6 +125,18 @@ export async function loader(args: LoaderFunctionArgs) {
       storefront: args.context.storefront,
       publicStorefrontId: args.context.env.PUBLIC_STOREFRONT_ID,
     }),
+    cartPromo: {
+      text: cartPromoResult?.shop?.cartText?.value ?? null,
+      image: (cartPromoResult?.shop?.cartImage?.reference as {
+        image?: {
+          id?: string | null;
+          altText?: string | null;
+          url: string;
+          width?: number | null;
+          height?: number | null;
+        };
+      } | null)?.image ?? null,
+    },
     consent: {
       checkoutDomain: args.context.env.PUBLIC_CHECKOUT_DOMAIN,
       storefrontAccessToken: args.context.env.PUBLIC_STOREFRONT_API_TOKEN,
