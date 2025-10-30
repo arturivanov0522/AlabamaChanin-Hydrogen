@@ -340,9 +340,9 @@ export default function Product() {
             </button>
           )}
         </div>
-        <div className="flex-none w-full product-details lg:w-[27%] xl:w-[20%] md:max-w-[500px] md:mx-auto">
+        <div className="flex-none w-full product-details lg:w-[27%] xl:w-[21%] md:max-w-[500px] md:mx-auto">
           <div className="py-6 pt-6 border-t lg:pt-0 border-secondary lg:border-none">
-            <h1 className="mb-1 font-roman text-[1.4rem]">{title}</h1>
+            <h1 className="mb-1 font-roman text-[1.6rem]">{title}</h1>
             <ProductPrice
               price={selectedVariant?.price}
               compareAtPrice={selectedVariant?.compareAtPrice}
