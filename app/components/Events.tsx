@@ -13,26 +13,72 @@ export function Event({event}: {event: any}) {
       if (f.key === 'text' && f.type === 'rich_text_field') {
         return [f.key, f.value];
       }
+      if (f.key === 'product') {
+        return [f.key, f.reference ?? f.value];
+      }
       return [f.key, f.value];
     }),
   );
 
+  const productField = event.fields.find((f: any) => f.key === 'product');
+  const productReference =
+    productField?.reference && productField.reference.handle
+      ? {
+          id: productField.reference.id,
+          handle: productField.reference.handle,
+          title: productField.reference.title,
+          descriptionHtml: productField.reference.descriptionHtml,
+          featuredImage: productField.reference.featuredImage,
+        }
+      : null;
+
+  const productUrl = productReference
+    ? `/products/${productReference.handle}`
+    : null;
+
   const imageData = fieldMap.image;
   const richTextData = fieldMap.text;
+  const productImage = productReference?.featuredImage ?? null;
+  const displayImage = productImage ?? imageData;
 
   return (
     <div className="flex gap-4 py-6 border-t border-secondary first:pt-0 first:border-t-0 first:mt-0">
-      {imageData && (
+      {displayImage && (
         <div className="lg:w-1/4 max-w-[216px]">
           <Image
-            data={imageData}
-            alt={imageData?.altText || 'Event Image'}
+            data={displayImage}
+            alt={displayImage?.altText || 'Event Image'}
             width={200}
-            key={imageData.id}
+            key={displayImage.id}
           />
         </div>
       )}
-      {richTextData && (
+      {productReference ? (
+        <div className="lg:w-3/4">
+          <div className="flex flex-col !h-[100%]">
+            <h4 className="mb-1 font-roman text-pretty sm:text-[1.2rem] sm:leading-[1.8rem] sm:mb-0 xl:text-[1.6rem]">
+              {productReference.title}
+            </h4>
+            {/* {productReference.descriptionHtml && (
+              <div
+                className="mt-2 text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.8rem] xl:text-[1.6rem]"
+                dangerouslySetInnerHTML={{
+                  __html: productReference.descriptionHtml,
+                }}
+              />
+            )} */}
+            {productUrl && (
+              <Link
+                to={productUrl}
+                className="flex items-center gap-2 mt-auto txt-title-caps"
+              >
+                View Product
+                <IconArrow color={'dark'} aria-hidden="true" />
+              </Link>
+            )}
+          </div>
+        </div>
+      ) : richTextData ? (
         <div className="lg:w-3/4">
           <RichText
             data={richTextData}
@@ -51,7 +97,6 @@ export function Event({event}: {event: any}) {
                 );
               },
               heading({node}) {
-                console.log(`node.children >>> `, node.children);
                 const Tag = `h${node.level}` as keyof JSX.IntrinsicElements;
                 return (
                   <Tag className="mb-1 font-roman text-pretty sm:text-[1.2rem] sm:leading-[1.8rem] sm:mb-0 xl:text-[1.6rem]">
@@ -73,7 +118,7 @@ export function Event({event}: {event: any}) {
             }}
           />
         </div>
-      )}
+      ) : null}
     </div>
   );
 }
