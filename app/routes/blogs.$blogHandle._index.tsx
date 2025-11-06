@@ -95,7 +95,7 @@ export default function Blog() {
   return (
     <div className="blog wrapper sm:px-[20px]">
       <h1
-        className={`${blog.title == 'The Journal' ? 'hidden' : ''} text-center txt-title-caps lg:mb-12`}
+        className={`text-center txt-title-caps lg:mb-12`}
         aria-label={`Alabama Chanin ${blog.title} blog`}
       >
         {blog.title}
@@ -183,7 +183,7 @@ function ArticleItem({
   }).format(new Date(article.publishedAt!));
   return (
     <div
-      className={`${article.blog.handle == 'the-journal' ? 'journal-article' : 'press-article'} w-full sm:mb-18 blog-article`}
+      className={`press-article w-full sm:mb-18 blog-article`}
       key={article.id}
     >
       <Link to={`/blogs/${article.blog.handle}/${article.handle}`}>
@@ -213,13 +213,6 @@ function ArticleItem({
         >
           {publishedAt}
         </small>
-        {article.blog.handle == 'the-journal' && (
-          <div
-            dangerouslySetInnerHTML={{
-              __html: article.contentHtml.slice(0, 250) + '...Read On',
-            }}
-          />
-        )}
         <div className="mt-3">
           <span className="font-medium uppercase text-[1.1rem] tracking-[.14em] flex items-center gap-4">
             Read more
