@@ -112,7 +112,7 @@ export default function Article() {
       {blogHandle == 'the-journal' ? (
         <div className="my-4">
           <Link
-            to={`'/blogs/the-journal'}`}
+            to={`/blogs/the-journal`}
             className="font-medium uppercase tracking-[.12em] text-[1.1rem]"
           >
             Back to Journal
@@ -149,7 +149,6 @@ export default function Article() {
           <div className="text-[9px] tracking-normal font-light mb-3 antialiased">
             {publishedDate} &middot; {author?.name}
           </div>
-          {blogTitle && <span className="block mb-6">{blogTitle}</span>}
           <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">
             {title}
           </span>
