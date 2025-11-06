@@ -21,6 +21,19 @@ query HomePageSections(
       value
       reference {
         ...MediaFields
+        ... on Product {
+          id
+          handle
+          title
+          descriptionHtml
+          featuredImage {
+            id
+            altText
+            url(transform: {maxWidth: ${maxWidth}})
+            width
+            height
+          }
+        }
       }
       references(first: 10) {
         nodes {
@@ -34,6 +47,19 @@ query HomePageSections(
               value
               reference {
                 ...MediaFields
+                ... on Product {
+                  id
+                  handle
+                  title
+                  descriptionHtml
+                  featuredImage {
+                    id
+                    altText
+                    url(transform: {maxWidth: ${maxWidth}})
+                    width
+                    height
+                  }
+                }
               }
               references(first: 10) {
                 nodes {
@@ -47,6 +73,19 @@ query HomePageSections(
                       value
                       reference {
                         ...MediaFields
+                        ... on Product {
+                          id
+                          handle
+                          title
+                          descriptionHtml
+                          featuredImage {
+                            id
+                            altText
+                            url(transform: {maxWidth: ${maxWidth}})
+                            width
+                            height
+                          }
+                        }
                       }
                       references(first: 10) {
                         nodes {
@@ -60,6 +99,19 @@ query HomePageSections(
                               value
                               reference {
                                 ...MediaFields
+                                ... on Product {
+                                  id
+                                  handle
+                                  title
+                                  descriptionHtml
+                                  featuredImage {
+                                    id
+                                    altText
+                                    url(transform: {maxWidth: ${maxWidth}})
+                                    width
+                                    height
+                                  }
+                                }
                               }
                             }
                           }
@@ -109,6 +161,19 @@ query PageWithSections(
               value
               reference {
                 ...MediaFields
+                ... on Product {
+                  id
+                  handle
+                  title
+                  descriptionHtml
+                  featuredImage {
+                    id
+                    altText
+                    url(transform: {maxWidth: ${maxWidth}})
+                    width
+                    height
+                  }
+                }
               }
               references(first: 10) {
                 nodes {
@@ -122,6 +187,19 @@ query PageWithSections(
                       value
                       reference {
                         ...MediaFields
+                        ... on Product {
+                          id
+                          handle
+                          title
+                          descriptionHtml
+                          featuredImage {
+                            id
+                            altText
+                            url(transform: {maxWidth: ${maxWidth}})
+                            width
+                            height
+                          }
+                        }
                       }
                       references(first: 10) {
                         nodes {
@@ -135,6 +213,19 @@ query PageWithSections(
                               value
                               reference {
                                 ...MediaFields
+                                ... on Product {
+                                  id
+                                  handle
+                                  title
+                                  descriptionHtml
+                                  featuredImage {
+                                    id
+                                    altText
+                                    url(transform: {maxWidth: ${maxWidth}})
+                                    width
+                                    height
+                                  }
+                                }
                               }
                             }
                           }
