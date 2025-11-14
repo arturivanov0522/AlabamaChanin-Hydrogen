@@ -117,7 +117,7 @@ export default function Blog() {
         </div>
       ) : (
         tags.length > 0 && (
-          <nav className="flex items-center justify-center my-12 blog-tags-menu">
+          <nav className="flex items-center justify-center max-w-full my-12 overflow-x-scroll blog-tags-menu">
             {tags.length > 0 && (
               <Link className="mx-6 txt-title-caps" to=".">
                 All
