@@ -23,12 +23,13 @@ export async function loader(args: LoaderFunctionArgs) {
   const {request} = args;
   const url = new URL(request.url);
   const filters = url.searchParams.getAll('filter').map((f) => JSON.parse(f));
+  const sortParam = url.searchParams.get('sort') || '';
 
   // Start fetching non-critical data without blocking time to first byte
   const deferredData = loadDeferredData(args);
 
   // Await the critical data required to render initial state of the page
-  const criticalData = await loadCriticalData({...args, filters});
+  const criticalData = await loadCriticalData({...args, filters, sortParam});
 
   return {...deferredData, ...criticalData};
 }
@@ -42,7 +43,8 @@ async function loadCriticalData({
   params,
   request,
   filters,
-}: LoaderFunctionArgs & {filters: any[]}) {
+  sortParam,
+}: LoaderFunctionArgs & {filters: any[]; sortParam: string}) {
   const {handle} = params;
   const {storefront} = context;
   const paginationVariables = getPaginationVariables(request, {
@@ -53,9 +55,21 @@ async function loadCriticalData({
     throw redirect('/collections');
   }
 
+  // Determine sort parameters based on sortParam
+  let sortKey = 'COLLECTION_DEFAULT';
+  let reverse = false;
+
+  if (sortParam === 'price-low-high') {
+    sortKey = 'PRICE';
+    reverse = false;
+  } else if (sortParam === 'price-high-low') {
+    sortKey = 'PRICE';
+    reverse = true;
+  }
+
   const [{collection}] = await Promise.all([
     storefront.query(COLLECTION_QUERY, {
-      variables: {handle, ...paginationVariables, filters},
+      variables: {handle, ...paginationVariables, filters, sortKey, reverse},
       // Add other queries here, so that they are loaded in parallel
     }),
   ]);
@@ -392,6 +406,8 @@ const COLLECTION_QUERY = `#graphql
     $startCursor: String
     $endCursor: String
     $filters: [ProductFilter!]
+    $sortKey: ProductCollectionSortKeys
+    $reverse: Boolean
   ) @inContext(country: $country, language: $language) {
     collection(handle: $handle) {
       id
@@ -457,7 +473,9 @@ const COLLECTION_QUERY = `#graphql
         last: $last,
         before: $startCursor,
         after: $endCursor,
-        filters: $filters
+        filters: $filters,
+        sortKey: $sortKey,
+        reverse: $reverse
       ) {
         nodes {
           ...ProductItem
