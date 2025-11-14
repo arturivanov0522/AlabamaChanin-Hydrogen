@@ -93,19 +93,13 @@ export default function Article() {
       carouselItems = itemsField.references.nodes.map((item: any) => {
         const fields = item.fields || [];
         const imageField = fields.find((field: any) => field.key === 'image');
-        const textField = fields.find((field: any) => field.key === 'text');
-        const titleField = fields.find((field: any) => field.key === 'title');
 
         return {
           image: imageField?.reference?.image || null,
-          text: textField?.value || '',
-          title: titleField?.value || '',
         };
       });
     }
   }
-
-  // const blogHandle = article.blog?.handle ?? 'press';
 
   return (
     <div className={`px-[30px] mb-24 article wrapper-sm max-w-[980px]`}>

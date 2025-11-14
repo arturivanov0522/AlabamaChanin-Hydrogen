@@ -198,7 +198,7 @@ export default function Blog() {
         </div>
       ) : (
         years.length > 0 && (
-          <nav className="flex items-center justify-center my-12 blog-tags-menu">
+          <nav className="flex items-center justify-center max-w-full my-12 overflow-x-scroll blog-tags-menu">
             {years.map((year: string) => (
               <a
                 key={year}
