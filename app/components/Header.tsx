@@ -1,5 +1,5 @@
 import {Suspense, useState, useEffect} from 'react';
-import {Await, NavLink, useAsyncValue} from 'react-router';
+import {Await, NavLink, useAsyncValue, useLocation} from 'react-router';
 import {
   type CartViewPayload,
   useAnalytics,
@@ -166,6 +166,13 @@ export function HeaderMenu({
   const {close} = useAside();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
   const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const location = useLocation();
+  useEffect(() => {
+    // Close any open submenus when the route changes
+    setHoveredId(null);
+    setExpandedIds({});
+  }, [location.pathname]);
 
   const toggleExpanded = (id: string) => {
     setExpandedIds((prev) => ({...prev, [id]: !prev[id]}));
