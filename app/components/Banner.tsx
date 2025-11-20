@@ -30,9 +30,6 @@ export function Banner(props: BannerProps) {
   const {media, title, text, textOverlay, invertColor, page} = props;
   const isInverted = invertColor === true || invertColor === 'true';
 
-  console.log(`textOverlay >>> `, textOverlay);
-  console.log(`isInverted >>> `, isInverted);
-
   let richTextJson: unknown = null;
   let wrapperHref: string | null = null;
 
