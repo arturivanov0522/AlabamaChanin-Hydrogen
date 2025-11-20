@@ -117,12 +117,6 @@ export default function Collection() {
 
   return (
     <div className="collection">
-      <div className="hidden lg:block">
-        <CollectionFilters
-          availableFilters={availableFilters}
-          handle={currentCollectionHandle}
-        />
-      </div>
       {bannerTopData && (
         <Banner
           title={bannerTopData.title}
@@ -132,6 +126,12 @@ export default function Collection() {
         />
       )}
 
+      <div className="hidden lg:block">
+        <CollectionFilters
+          availableFilters={availableFilters}
+          handle={currentCollectionHandle}
+        />
+      </div>
       <div className="my-11 sm:grid sm:grid-cols-2 md:my-24 lg:mt-[50px] lg:mb-22 wrapper mx-[7.5px] lg:mx-0 mb-[60px] sm:mb-[52px]">
         <div>
           <h1
@@ -176,7 +176,6 @@ export default function Collection() {
         resourcesClassName="products-grid grid gap-x-8 gap-y-26 grid-cols-2 md:gap-x-8 md:gap-y-20 md:grid-cols-3 lg:gap-12 px-[20px] pb-20 md:px-initial xl:px-[30px] xl:gap-y-20"
       >
         {({node: product, index}) => {
-          console.log(`product >>> `, product);
           return (
             <ProductItem
               key={product.id}

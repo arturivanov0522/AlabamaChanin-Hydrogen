@@ -165,6 +165,11 @@ export function HeaderMenu({
   const className = `header-menu-${viewport}`;
   const {close} = useAside();
   const [hoveredId, setHoveredId] = useState<string | null>(null);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleExpanded = (id: string) => {
+    setExpandedIds((prev) => ({...prev, [id]: !prev[id]}));
+  };
 
   return (
     <>
@@ -183,7 +188,7 @@ export function HeaderMenu({
         )}
         role="navigation"
       >
-        {(menu || FALLBACK_HEADER_MENU).items.map((item) => {
+        {(menu || FALLBACK_HEADER_MENU).items.map((item: any) => {
           if (!item.url) return null;
           const url =
             item.url.includes('myshopify.com') ||
@@ -211,7 +216,15 @@ export function HeaderMenu({
                     : 'py-[10px] px-[15px]',
                 )}
                 end
-                onClick={close}
+                onClick={(e) => {
+                  // On mobile, if the item has a submenu, toggle it instead of navigating
+                  if (viewport === 'mobile' && hasSubmenu) {
+                    e.preventDefault();
+                    toggleExpanded(item.id);
+                    return;
+                  }
+                  close();
+                }}
                 prefetch="intent"
                 style={activeLinkStyle}
                 to={url}
@@ -238,10 +251,18 @@ export function HeaderMenu({
                     'lg:min-w-[350px]',
                     'transition-all',
                     'duration-[750ms]',
-                    viewport === 'desktop' && 'absolute -left-8',
-                    hoveredId === item.id
-                      ? 'opacity-100 pointer-events-auto'
-                      : 'opacity-0 pointer-events-none',
+                    // Desktop: absolute + hover-based opacity/pointer-events
+                    viewport === 'desktop'
+                      ? classNames(
+                          'absolute -left-8',
+                          hoveredId === item.id
+                            ? 'opacity-100 pointer-events-auto'
+                            : 'opacity-0 pointer-events-none',
+                        )
+                      : // Mobile: hide from layout unless expanded via click
+                        expandedIds[item.id]
+                        ? 'block'
+                        : 'hidden',
                   )}
                 >
                   <div
@@ -256,7 +277,7 @@ export function HeaderMenu({
                       'flex-col',
                     )}
                   >
-                    {item.items.map((subItem) => {
+                    {item.items.map((subItem: any) => {
                       const isSpacer = subItem.title.startsWith('(SPACER) ');
                       const title = isSpacer
                         ? subItem.title.replace('(SPACER) ', '')
