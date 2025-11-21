@@ -7,7 +7,8 @@ import {
   type ShouldRevalidateFunction,
   useRouteLoaderData,
 } from 'react-router';
-import {Wheel as favicon} from '~/assets/icons';
+// Use a static SVG file in `public/assets` for the favicon href
+const favicon = '/assets/wheel.svg';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import {NotFoundPage} from '~/components/NotFound';
 import {PageLayout} from '~/components/PageLayout';
@@ -127,15 +128,18 @@ export async function loader(args: LoaderFunctionArgs) {
     }),
     cartPromo: {
       text: cartPromoResult?.shop?.cartText?.value ?? null,
-      image: (cartPromoResult?.shop?.cartImage?.reference as {
-        image?: {
-          id?: string | null;
-          altText?: string | null;
-          url: string;
-          width?: number | null;
-          height?: number | null;
-        };
-      } | null)?.image ?? null,
+      image:
+        (
+          cartPromoResult?.shop?.cartImage?.reference as {
+            image?: {
+              id?: string | null;
+              altText?: string | null;
+              url: string;
+              width?: number | null;
+              height?: number | null;
+            };
+          } | null
+        )?.image ?? null,
     },
     consent: {
       checkoutDomain: args.context.env.PUBLIC_CHECKOUT_DOMAIN,
