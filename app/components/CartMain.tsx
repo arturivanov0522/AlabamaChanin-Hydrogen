@@ -46,7 +46,7 @@ export function CartMain({
     'with-discount': withDiscount,
     'flex h-full flex-col': isAside,
   });
-  const cartHasItems = cart?.totalQuantity && cart?.totalQuantity > 0;
+  const cartHasItems = Boolean(cart?.totalQuantity && cart?.totalQuantity > 0);
 
   return (
     <div className={className}>
@@ -67,8 +67,8 @@ export function CartMain({
             ))}
           </ul>
         </div>
-        {cartHasItems && <CartSummary cart={cart} layout={layout} />}
       </div>
+      {cartHasItems && <CartSummary cart={cart} layout={layout} />}
     </div>
   );
 }
