@@ -5,6 +5,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import {useLocation} from 'react-router';
 import {IconClose} from '~/assets/icons';
 import classNames from 'classnames';
 
@@ -70,22 +71,55 @@ export function Aside({
             type === 'search' ? 'max-w-full' : 'max-w-[420px]',
             'lg:max-w-[680px]',
             'xl:max-w-[970px]',
-            type === 'mobile' ? 'from-left md:max-w-[380px]' : 'from-right md:max-w-[1024px]',
-            `${classes}`
+            type === 'mobile'
+              ? 'from-left md:max-w-[380px]'
+              : 'from-right md:max-w-[1024px]',
+            `${classes}`,
           )}
         >
           {type === 'search' ? (
-              <button
-                className={`cursor-pointer close reset absolute right-[18px] top-[25px] z-1 md:right-[34px] md:top-[34px]`} 
-                onClick={close}
-                aria-label="Close"
-              >
-                <IconClose color="text" size="w-[13px] h-[13px] md:w-[25px] md:h-[25px]" />
-              </button>
+            <button
+              className={`cursor-pointer close reset absolute right-[18px] top-[25px] z-1 md:right-[34px] md:top-[34px]`}
+              onClick={close}
+              aria-label="Close"
+            >
+              <IconClose
+                color="text"
+                size="w-[13px] h-[13px] md:w-[25px] md:h-[25px]"
+              />
+            </button>
           ) : (
-            <header className={`relative wrapper flex items-center justify-between ${type == 'cart' ? 'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]' : ''}`}>
-              {type == 'cart' && <h3 className="leading-normal text-[1.7rem] md:text-[2.5rem] tracking-[.02em] lg:text-[3.6rem] md:leading-normal relative top-[4px]">{heading}</h3>}
-              {type == 'cart' ? <button className={`cursor-pointer close reset absolute right-[18px] md:right-[18px] lg:right-[35px] top-[50%] translate-y-[-50%]`} onClick={close} aria-label="Close"><IconClose color="text" size="w-[12px] h-[12px] md:w-[25px] md:h-[25px]"/></button> : <button className={`close reset absolute ${type == 'mobile' ? 'left-[21px] bottom-[2px]' : 'right-[18px] top-[15px]'}`} onClick={close} aria-label="Close"><IconClose color="text" size="w-[12px] h-[12px] md:w-[18px] md:h-[18px]"/></button>}
+            <header
+              className={`relative wrapper flex items-center justify-between ${type == 'cart' ? 'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]' : ''}`}
+            >
+              {type == 'cart' && (
+                <h3 className="leading-normal text-[1.7rem] md:text-[2.5rem] tracking-[.02em] lg:text-[3.6rem] md:leading-normal relative top-[4px]">
+                  {heading}
+                </h3>
+              )}
+              {type == 'cart' ? (
+                <button
+                  className={`cursor-pointer close reset absolute right-[18px] md:right-[18px] lg:right-[35px] top-[50%] translate-y-[-50%]`}
+                  onClick={close}
+                  aria-label="Close"
+                >
+                  <IconClose
+                    color="text"
+                    size="w-[12px] h-[12px] md:w-[25px] md:h-[25px]"
+                  />
+                </button>
+              ) : (
+                <button
+                  className={`close reset absolute ${type == 'mobile' ? 'left-[21px] bottom-[2px]' : 'right-[18px] top-[15px]'}`}
+                  onClick={close}
+                  aria-label="Close"
+                >
+                  <IconClose
+                    color="text"
+                    size="w-[12px] h-[12px] md:w-[18px] md:h-[18px]"
+                  />
+                </button>
+              )}
             </header>
           )}
           <main>{children}</main>
@@ -99,6 +133,19 @@ const AsideContext = createContext<AsideContextValue | null>(null);
 
 Aside.Provider = function AsideProvider({children}: {children: ReactNode}) {
   const [type, setType] = useState<AsideType>('closed');
+  const location = useLocation();
+
+  useEffect(() => {
+    // Ensure any open aside is closed when the URL changes and
+    // defensively remove the `expanded` class from any overlays.
+    setType('closed');
+    if (typeof document !== 'undefined') {
+      document
+        .querySelectorAll('.overlay.expanded')
+        .forEach((el) => el.classList.remove('expanded'));
+    }
+    // We only need to run this when the location changes.
+  }, [location.pathname]);
 
   return (
     <AsideContext.Provider
