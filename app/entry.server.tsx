@@ -24,6 +24,14 @@ export default async function handleRequest(
       `https://${context.env.PUBLIC_STORE_DOMAIN}`, // e.g. alabamachanin.myshopify.com
       'https://shop.alabamachanin.com', // your custom video host
     ],
+    // Allow fonts loaded via data: URIs (e.g. base64 inlined fonts)
+    fontSrc: [
+      "'self'",
+      'data:',
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+    ],
   });
 
   const body = await renderToReadableStream(
