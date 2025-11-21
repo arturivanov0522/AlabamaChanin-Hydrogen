@@ -146,6 +146,39 @@ export function Banner(props: BannerProps) {
                   );
                 },
                 link({node}) {
+                  // Avoid rendering an <a> inside the banner wrapper when the
+                  // wrapper is already an <a> (invalid DOM nesting). If the
+                  // banner is wrapped in an anchor (`Wrapper === 'a'` because
+                  // `wrapperHref` is set), render an accessible span that
+                  // navigates on click/keyboard instead.
+                  if (wrapperHref) {
+                    const go = () => {
+                      if (node.url) window.location.href = node.url;
+                    };
+                    const onKeyDown = (e: React.KeyboardEvent) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        go();
+                      }
+                    };
+
+                    return (
+                      <span
+                        role="link"
+                        tabIndex={0}
+                        onClick={go}
+                        onKeyDown={onKeyDown}
+                        className="flex items-center gap-4 txt-md tracking-[.12em] md:text-[1.1rem] cursor-pointer"
+                      >
+                        {node.children}
+                        <IconArrow
+                          color={isInverted ? 'dark' : 'light'}
+                          aria-hidden="true"
+                        />
+                      </span>
+                    );
+                  }
+
                   return (
                     <a
                       href={node.url}
