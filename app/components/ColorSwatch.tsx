@@ -24,6 +24,8 @@ export function ColorSwatch({
         data={swatch.image}
         className="w-6 h-6 rounded-none border border-neutral"
         alt={name}
+        width={24}
+        height={24}
       />
     );
   }

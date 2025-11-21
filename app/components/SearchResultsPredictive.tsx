@@ -110,6 +110,7 @@ function SearchResultsPredictiveArticles({
                   <Image
                     alt={article.image.altText ?? ''}
                     src={article.image.url}
+                    sizes="120px"
                     className="w-full"
                   />
                 )}
@@ -158,6 +159,7 @@ function SearchResultsPredictiveCollections({
                   <Image
                     alt={collection.image.altText ?? ''}
                     src={collection.image.url}
+                    sizes="120px"
                     className="w-full"
                   />
                 )}
@@ -243,6 +245,7 @@ function SearchResultsPredictiveProducts({
                   <Image
                     alt={image.altText ?? ''}
                     src={image.url}
+                    sizes="120px"
                     className="w-full"
                   />
                 )}

@@ -29,7 +29,12 @@ export function CartLineItem({
     <li key={id} className="flex py-10 cart-line">
       {image && (
         <div className="w-1/3 mr-6">
-          <Image alt={title} data={image} loading="lazy" />
+          <Image
+            alt={title}
+            data={image}
+            loading="lazy"
+            sizes="(min-width:1024px) 120px, 80px"
+          />
         </div>
       )}
 
@@ -43,7 +48,9 @@ export function CartLineItem({
             }
           }}
         >
-          <span className="text-[1.3rem] tracking-[.04em] inline-block mb-3 font-book">{product.title}</span>
+          <span className="text-[1.3rem] tracking-[.04em] inline-block mb-3 font-book">
+            {product.title}
+          </span>
         </Link>
         {/* <ProductPrice price={line?.cost?.totalAmount} /> */}
         {/* <ul>
