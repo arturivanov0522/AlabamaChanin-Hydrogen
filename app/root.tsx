@@ -7,8 +7,8 @@ import {
   type ShouldRevalidateFunction,
   useRouteLoaderData,
 } from 'react-router';
-// Use a static SVG file in `public/assets` for the favicon href
-const favicon = '/assets/wheel.svg';
+// Use a static PNG file in `public/assets` for the favicon href
+const favicon = '/assets/wheel-54x54.png';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import {NotFoundPage} from '~/components/NotFound';
 import {PageLayout} from '~/components/PageLayout';
@@ -93,7 +93,7 @@ export function links() {
       rel: 'preconnect',
       href: 'https://shop.app',
     },
-    {rel: 'icon', type: 'image/svg+xml', href: favicon},
+    {rel: 'icon', type: 'image/png', href: favicon},
   ];
 }
 
