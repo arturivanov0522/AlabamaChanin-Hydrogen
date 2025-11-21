@@ -2,10 +2,10 @@
   --aside-width: 400px;
   --aside-width: 970px;
   --cart-aside-summary-height-with-discount: 300px;
-  --cart-aside-summary-height: 250px;
+  --cart-aside-summary-height: 191px;
   --grid-item-width: 355px;
   --header-height: 52px;
-  --header-height-drawer: 60px;
+  --header-height-drawer: 101px;
   --color-dark: #000;
   --color-light: #fff;
 }
@@ -296,7 +296,8 @@ button.reset:hover:not(:has(> *)) {
 * --------------------------------------------------
 */
 .cart-main {
-  max-height: calc(100vh - var(--cart-aside-summary-height));
+  /* max-height: calc(100vh - var(--cart-aside-summary-height)); */
+  max-height: calc(100vh - var(--header-height-drawer));
   overflow-y: auto;
   width: auto;
 }
