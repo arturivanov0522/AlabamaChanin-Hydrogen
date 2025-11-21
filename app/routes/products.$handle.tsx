@@ -290,6 +290,7 @@ export default function Product() {
                   altText: img.altText,
                 }}
                 className="lg:pb-12 zoom-cursor"
+                sizes="(min-width:1280px) 33vw, (min-width:768px) 50vw, 100vw"
                 onClick={() => handleImageClick(img.url)}
               />
             ))}
@@ -317,6 +318,7 @@ export default function Product() {
                     altText: img.altText,
                   }}
                   className="object-cover max-w-[50%] h-auto lg:pt-8 lg:not-first:pl-8 zoom-cursor"
+                  sizes="(min-width:1280px) 48vw, (min-width:768px) 50vw, 100vw"
                   style={{flex: '1 1 48%', minWidth: 0}}
                   onClick={() => handleImageClick(img.url)}
                 />
