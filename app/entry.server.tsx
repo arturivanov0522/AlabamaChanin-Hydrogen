@@ -32,6 +32,18 @@ export default async function handleRequest(
       'https://shopify.com',
       `https://${context.env.PUBLIC_STORE_DOMAIN}`,
     ],
+    // Allow connections for source maps and tracking to Shopify CDN + dev hosts
+    connectSrc: [
+      "'self'",
+      'https://monorail-edge.shopifysvc.com',
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'http://localhost:*',
+      'ws://localhost:*',
+      'ws://127.0.0.1:*',
+      'ws://*.tryhydrogen.dev:*',
+    ],
   });
 
   const body = await renderToReadableStream(
