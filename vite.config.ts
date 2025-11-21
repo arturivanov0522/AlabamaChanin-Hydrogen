@@ -6,6 +6,23 @@ import tsconfigPaths from 'vite-tsconfig-paths';
 import tailwindcss from '@tailwindcss/vite';
 
 export default defineConfig({
+  // Allowlist hosts for dev server (useful when exposing via ngrok)
+  // You can set `ALLOWED_HOSTS="host1,host2"` or `NGROK_HOST="<hostname>"` in your environment.
+  server: {
+    allowedHosts: [
+      'localhost',
+      '127.0.0.1',
+      // Cast to `any` to avoid TypeScript errors for custom env vars
+      ...((process.env as any).NGROK_HOST
+        ? [(process.env as any).NGROK_HOST]
+        : []),
+      ...((process.env as any).ALLOWED_HOSTS
+        ? (process.env as any).ALLOWED_HOSTS.split(',')
+            .map((h: string) => h.trim())
+            .filter(Boolean)
+        : []),
+    ],
+  },
   plugins: [
     tailwindcss(),
     hydrogen(),
