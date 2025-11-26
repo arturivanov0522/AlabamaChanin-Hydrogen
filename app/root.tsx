@@ -1,4 +1,5 @@
 import {Analytics, getShopAnalytics} from '@shopify/hydrogen';
+import {useEffect} from 'react';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   Outlet,
@@ -122,6 +123,7 @@ export async function loader(args: LoaderFunctionArgs) {
     ...criticalData,
     globalSettings,
     publicStoreDomain: args.context.env.PUBLIC_STORE_DOMAIN,
+    publicGaMeasurementId: args.context.env.PUBLIC_GA_MEASUREMENT_ID ?? null,
     shop: getShopAnalytics({
       storefront: args.context.storefront,
       publicStorefrontId: args.context.env.PUBLIC_STOREFRONT_ID,
@@ -201,7 +203,18 @@ function loadDeferredData({context}: LoaderFunctionArgs) {
 }
 
 export default function App() {
-  return <Outlet />;
+  const data = useRouteLoaderData<RootLoader>('root');
+
+  return (
+    <Analytics.Provider
+      cart={data?.cart}
+      shop={data?.shop}
+      consent={data?.consent}
+    >
+      <GoogleAnalytics measurementId={data?.publicGaMeasurementId ?? null} />
+      <Outlet />
+    </Analytics.Provider>
+  );
 }
 
 function NotFoundBoundary() {
@@ -209,19 +222,37 @@ function NotFoundBoundary() {
 
   if (data) {
     return (
-      <Analytics.Provider
-        cart={data.cart}
-        shop={data.shop}
-        consent={data.consent}
-      >
-        <PageLayout {...data}>
-          <NotFoundPage />
-        </PageLayout>
-      </Analytics.Provider>
+      <PageLayout {...data}>
+        <NotFoundPage />
+      </PageLayout>
     );
   }
 
   return <NotFoundPage />;
+}
+
+function GoogleAnalytics({measurementId}: {measurementId: string | null}) {
+  useEffect(() => {
+    if (!measurementId) return;
+    // Don't inject twice
+    if (typeof window === 'undefined') return;
+    if ((window as any).gtag) return;
+
+    const script = document.createElement('script');
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+    document.head.appendChild(script);
+
+    const inline = document.createElement('script');
+    inline.innerHTML = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${measurementId}', {send_page_view: true});`;
+    document.head.appendChild(inline);
+
+    return () => {
+      // leave scripts; cleaning can cause issues with next loads
+    };
+  }, [measurementId]);
+
+  return null;
 }
 
 export function ErrorBoundary() {
