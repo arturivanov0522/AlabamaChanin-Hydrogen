@@ -341,4 +341,13 @@
   .donate-page-content {
     @apply sm:max-w-[475px] sm:mx-auto lg:max-w-[900px] lg:pr-[8%] xl:max-w-[1120px] xl:pr-[3%];
   }
+
+  /* Size Guide Modal */
+  .size-guide-content h2,
+  .size-guide-content h3,
+  .size-guide-content h4 {
+    @apply font-medium tracking-widest uppercase text-title-sm;
+    margin-top: 4rem;
+    margin-bottom: 1rem;
+  }
 }

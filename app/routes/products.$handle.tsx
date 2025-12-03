@@ -28,6 +28,7 @@ import {IconArrow} from '~/assets/icons';
 import {ProductExtras} from '~/components/ProductExtras';
 import {Carousel} from '~/components/Carousel';
 import {TwoBlockContent} from '~/components/TwoBlockContent';
+import {Modal} from '~/components/Modal';
 import {useEffect, useState} from 'react';
 import Swiper from '../components/Swiper';
 import zoomInCursor from '~/assets/zoom-in.png';
@@ -126,6 +127,15 @@ export default function Product() {
   const feature2Content = product.feature2Content?.value;
   const feature2Image = product.feature2Image?.reference;
 
+  // Extract size guide data from metaobject
+  const sizeGuideObj = product.sizeGuide?.reference;
+  const sizeGuideTitle =
+    sizeGuideObj?.fields?.find((f: any) => f.key === 'title')?.value || '';
+  const sizeGuideText =
+    sizeGuideObj?.fields?.find((f: any) => f.key === 'text')?.value || '';
+  const sizeGuideHtml =
+    sizeGuideObj?.fields?.find((f: any) => f.key === 'html')?.value || '';
+
   // If there are fewer than 3 items, duplicate them for a continuous loop
   const carouselDisplayItems =
     carouselItems.length > 0 && carouselItems.length < 3
@@ -169,6 +179,9 @@ export default function Product() {
 
   // Zoom functionality state
   const [zoomedImage, setZoomedImage] = useState<string | null>(null);
+
+  // Size guide modal state
+  const [isSizeGuideModalOpen, setIsSizeGuideModalOpen] = useState(false);
 
   // Handle image click for zoom
   const handleImageClick = (imageUrl: string) => {
@@ -379,16 +392,14 @@ export default function Product() {
                       <p className="tracking-[.02em] txt-xs lg:font-roman lg:text-[1.1rem]">
                         <span>
                           View our{' '}
-                          <span
-                            className={`underline underline-offset-2 cursor-pointer`}
-                            // TODO: configure
-                            // onClick={() => setModalOpen(true)}
-                            role="button"
-                            tabIndex={0}
+                          <button
+                            type="button"
+                            className={`underline underline-offset-2 cursor-pointer bg-transparent border-none p-0 font-inherit`}
+                            onClick={() => setIsSizeGuideModalOpen(true)}
                             aria-label={`Open size guide popup modal`}
                           >
                             Size Guide
-                          </span>
+                          </button>
                           &nbsp;or&nbsp;
                         </span>
                         <Link to="/pages/contact" aria-label="Customer Care">
@@ -500,6 +511,27 @@ export default function Product() {
       )}
 
       <ProductExtras />
+
+      {/* Size Guide Modal */}
+      <Modal
+        isOpen={isSizeGuideModalOpen}
+        onClose={() => setIsSizeGuideModalOpen(false)}
+      >
+        <div className="pt-12 size-guide-content">
+          {/* {sizeGuideTitle && (
+            <h2 className="text-[1.4rem] md:text-[1.6rem] tracking-[0.15em] uppercase text-center mb-8 md:mb-12 font-light">
+              {sizeGuideTitle}
+            </h2>
+          )} */}
+          {sizeGuideText && <p>{sizeGuideText}</p>}
+          {sizeGuideHtml && (
+            <div
+              className="size-guide-table [&_table]:w-full [&_table]:border-collapse [&_th]:border [&_th]:border-gray-300 [&_th]:bg-gray-50 [&_th]:p-4 [&_th]:text-[1rem] md:[&_th]:text-[1.1rem] [&_th]:font-normal [&_th]:text-center [&_td]:border [&_td]:border-gray-300 [&_td]:p-4 [&_td]:text-[0.95rem] md:[&_td]:text-[1rem] [&_td]:text-center"
+              dangerouslySetInnerHTML={{__html: sizeGuideHtml}}
+            />
+          )}
+        </div>
+      </Modal>
 
       <Analytics.ProductView
         data={{
@@ -721,6 +753,18 @@ const PRODUCT_FRAGMENT = `#graphql
             nodes {
               ...ProductCardExtras
             }
+          }
+        }
+      }
+    }
+
+    sizeGuide: metafield(namespace: "custom", key: "size_guide") {
+      reference {
+        ... on Metaobject {
+          id
+          fields {
+            key
+            value
           }
         }
       }
