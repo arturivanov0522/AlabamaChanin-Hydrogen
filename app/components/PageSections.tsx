@@ -118,7 +118,8 @@ export function PageSections({
               };
             });
 
-            const cols = fieldMap.handle === 'donate-products' ? 4 : 3;
+            // const cols = fieldMap.handle === 'donate-products' ? 4 : 3;
+            const cols = 3;
             return (
               <GridSimple key={idx} items={items} title={title} cols={cols} />
             );
