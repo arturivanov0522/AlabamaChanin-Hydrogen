@@ -173,7 +173,6 @@ export default function Product() {
   const tabsData = pdpDescriptionToTabs(descriptionHtml);
   // TODO: add donateEmbed
   const donateEmbed = false;
-  const sizeGuides = [1, 2];
 
   // const [recentProducts, setRecentProducts] = useState<(typeof product)[]>([]);
 
@@ -370,7 +369,7 @@ export default function Product() {
 
           {!donateEmbed && (
             <div className="pt-1 pb-7">
-              {sizeGuides && Boolean(sizeGuides.length) ? (
+              {sizeGuideObj ? (
                 <>
                   {product.title ==
                   'Project Threadways 2025 Symposium | Virtual Download' ? (
