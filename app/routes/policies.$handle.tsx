@@ -1,6 +1,13 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import { Link, useLoaderData, type MetaFunction } from 'react-router';
+import {
+  Link,
+  useLoaderData,
+  type MetaFunction,
+  isRouteErrorResponse,
+  useRouteError,
+} from 'react-router';
 import {type Shop} from '@shopify/hydrogen/storefront-api-types';
+import {NotFoundPage} from '~/components/NotFound';
 
 type SelectedPolicies = keyof Pick<
   Shop,
@@ -91,3 +98,13 @@ const POLICY_CONTENT_QUERY = `#graphql
     }
   }
 ` as const;
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
+}

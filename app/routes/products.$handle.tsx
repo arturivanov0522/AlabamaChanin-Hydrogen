@@ -6,8 +6,11 @@ import {
   useLoaderData,
   type MetaFunction,
   useRouteLoaderData,
+  isRouteErrorResponse,
+  useRouteError,
 } from 'react-router';
 import type {RootLoader} from '~/root';
+import {NotFoundPage} from '~/components/NotFound';
 import {
   getSelectedProductOptions,
   Analytics,
@@ -549,6 +552,16 @@ export default function Product() {
       />
     </>
   );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
 }
 
 const PRODUCT_VARIANT_FRAGMENT = `#graphql

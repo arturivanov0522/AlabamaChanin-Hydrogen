@@ -4,11 +4,14 @@ import {
   useLoaderData,
   useSearchParams,
   type MetaFunction,
+  isRouteErrorResponse,
+  useRouteError,
 } from 'react-router';
 import {Image, getPaginationVariables, RichText} from '@shopify/hydrogen';
 import type {ArticleItemFragment} from 'storefrontapi.generated';
 import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {IconArrow} from '~/assets/icons';
+import {NotFoundPage} from '~/components/NotFound';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [{title: `Alabama Chanin | ${data?.blog.title ?? ''} blog`}];
@@ -316,3 +319,13 @@ const MENU_QUERY = `#graphql
     }
   }
 ` as const;
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
+}
