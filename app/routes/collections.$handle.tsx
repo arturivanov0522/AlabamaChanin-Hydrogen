@@ -1,5 +1,11 @@
 import {redirect, type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, Link, type MetaFunction} from 'react-router';
+import {
+  useLoaderData,
+  Link,
+  type MetaFunction,
+  isRouteErrorResponse,
+  useRouteError,
+} from 'react-router';
 import {
   getPaginationVariables,
   Image,
@@ -12,6 +18,7 @@ import {PaginatedResourceSection} from '~/components/PaginatedResourceSection';
 import {Banner} from '~/components/Banner';
 import {normalizeFields} from '~/lib/utils';
 import CollectionFilters from '~/components/CollectionFilters';
+import {NotFoundPage} from '~/components/NotFound';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   return [
@@ -498,3 +505,13 @@ const COLLECTION_QUERY = `#graphql
     }
   }
 ` as const;
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
+}
