@@ -1,4 +1,4 @@
-import { useLoaderData, type MetaFunction } from 'react-router';
+import {useLoaderData, type MetaFunction} from 'react-router';
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {HOME_PAGE_SECTIONS_QUERY} from '~/graphql/PageQueries';
 import type {HomePageSectionsData, MetaobjectField} from '~/types/index';
@@ -6,27 +6,50 @@ import {PageSections} from '~/components/PageSections';
 
 export type IndexLoaderData = {
   homepageSections: HomePageSectionsData;
+  shop: {
+    name: string;
+    description: string;
+  };
 };
 
-export const meta: MetaFunction = () => {
-  return [{title: 'Alabama Chanin | Home'}];
+export const meta: MetaFunction<typeof loader> = ({data}) => {
+  return [
+    {
+      title: data?.shop?.name
+        ? `${data.shop.name} | Home`
+        : 'Alabama Chanin | Home',
+    },
+    {
+      name: 'description',
+      content:
+        data?.shop?.description ||
+        'Shop the latest from our collection of organically produced, thoughtfully designed, women‘s fashion, home textiles, tabletop, DIY, and more. Made in the USA.',
+    },
+  ];
 };
 
 export async function loader({
   context,
 }: LoaderFunctionArgs): Promise<IndexLoaderData> {
-  const homepageSections = await context.storefront.query(
-    HOME_PAGE_SECTIONS_QUERY(2000),
-    {
+  const [homepageSections, shopData] = await Promise.all([
+    context.storefront.query(HOME_PAGE_SECTIONS_QUERY(2000), {
       variables: {
         metaobjectType: 'home_page',
         handle: 'home-page',
         country: context.storefront.i18n.country,
         language: context.storefront.i18n.language,
       },
+    }),
+    context.storefront.query(SHOP_QUERY),
+  ]);
+
+  return {
+    homepageSections,
+    shop: {
+      name: shopData.shop?.name || 'Alabama Chanin',
+      description: shopData.shop?.description || '',
     },
-  );
-  return {homepageSections};
+  };
 }
 
 export default function Homepage() {
@@ -42,3 +65,12 @@ export default function Homepage() {
     </div>
   );
 }
+
+const SHOP_QUERY = `#graphql
+  query ShopInfo {
+    shop {
+      name
+      description
+    }
+  }
+` as const;
