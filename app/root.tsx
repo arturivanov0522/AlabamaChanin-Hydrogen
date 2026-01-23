@@ -13,6 +13,7 @@ const favicon = '/assets/wheel-54x54.png';
 import {FOOTER_QUERY, HEADER_QUERY} from '~/lib/fragments';
 import {NotFoundPage} from '~/components/NotFound';
 import {PageLayout} from '~/components/PageLayout';
+import {GoogleTagManager} from '~/components/GoogleTagManager';
 
 export type RootLoader = typeof loader;
 
@@ -123,7 +124,7 @@ export async function loader(args: LoaderFunctionArgs) {
     ...criticalData,
     globalSettings,
     publicStoreDomain: args.context.env.PUBLIC_STORE_DOMAIN,
-    publicGaMeasurementId: args.context.env.PUBLIC_GA_MEASUREMENT_ID ?? null,
+    publicGtmContainerId: args.context.env.PUBLIC_GTM_ID ?? null,
     shop: getShopAnalytics({
       storefront: args.context.storefront,
       publicStorefrontId: args.context.env.PUBLIC_STOREFRONT_ID,
@@ -211,7 +212,7 @@ export default function App() {
       shop={data?.shop}
       consent={data?.consent}
     >
-      <GoogleAnalytics measurementId={data?.publicGaMeasurementId ?? null} />
+      <GoogleTagManager containerId={data?.publicGtmContainerId ?? null} />
       <Outlet />
     </Analytics.Provider>
   );
@@ -229,30 +230,6 @@ function NotFoundBoundary() {
   }
 
   return <NotFoundPage />;
-}
-
-function GoogleAnalytics({measurementId}: {measurementId: string | null}) {
-  useEffect(() => {
-    if (!measurementId) return;
-    // Don't inject twice
-    if (typeof window === 'undefined') return;
-    if ((window as any).gtag) return;
-
-    const script = document.createElement('script');
-    script.async = true;
-    script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
-    document.head.appendChild(script);
-
-    const inline = document.createElement('script');
-    inline.innerHTML = `window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', '${measurementId}', {send_page_view: true});`;
-    document.head.appendChild(inline);
-
-    return () => {
-      // leave scripts; cleaning can cause issues with next loads
-    };
-  }, [measurementId]);
-
-  return null;
 }
 
 export function ErrorBoundary() {
