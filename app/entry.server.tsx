@@ -32,6 +32,18 @@ export default async function handleRequest(
       'https://shopify.com',
       `https://${context.env.PUBLIC_STORE_DOMAIN}`,
     ],
+    // Explicitly allow images (required for GTM/GA pixels)
+    imgSrc: [
+      "'self'",
+      'data:',
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'https://*.google.com',
+      'https://*.google-analytics.com',
+      'https://*.googletagmanager.com',
+      'https://*.gstatic.com',
+    ],
     // Allow connections for source maps and tracking to Shopify CDN + dev hosts
     connectSrc: [
       "'self'",
@@ -43,16 +55,23 @@ export default async function handleRequest(
       'ws://localhost:*',
       'ws://127.0.0.1:*',
       'ws://*.tryhydrogen.dev:*',
-      'https://www.googletagmanager.com',
-      'https://www.google-analytics.com',
+      'https://*.googletagmanager.com',
+      'https://*.google-analytics.com',
+      'https://*.google.com',
+      'https://*.gstatic.com',
+      'https://*.klaviyo.com',
+      'https://*.klaviyomarketing.com',
     ],
     scriptSrc: [
       "'self'",
+      "'strict-dynamic'",
       'https://cdn.shopify.com',
       'https://shopify.com',
       `https://${context.env.PUBLIC_STORE_DOMAIN}`,
-      'https://www.googletagmanager.com',
-      'https://www.google-analytics.com',
+      'https://*.googletagmanager.com',
+      'https://*.google-analytics.com',
+      'https://*.klaviyo.com',
+      'https://static-tracking.klaviyo.com',
     ],
   });
 
