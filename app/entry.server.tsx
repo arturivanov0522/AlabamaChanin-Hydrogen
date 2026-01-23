@@ -43,6 +43,16 @@ export default async function handleRequest(
       'ws://localhost:*',
       'ws://127.0.0.1:*',
       'ws://*.tryhydrogen.dev:*',
+      'https://www.googletagmanager.com',
+      'https://www.google-analytics.com',
+    ],
+    scriptSrc: [
+      "'self'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'https://www.googletagmanager.com',
+      'https://www.google-analytics.com',
     ],
   });
 
