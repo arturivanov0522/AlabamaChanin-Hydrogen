@@ -21,18 +21,20 @@ export default async function handleRequest(
       "'self'",
       'https://cdn.shopify.com',
       'https://shopify.com',
-      `https://${context.env.PUBLIC_STORE_DOMAIN}`, // e.g. alabamachanin.myshopify.com
-      'https://shop.alabamachanin.com', // your custom video host
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'https://shop.alabamachanin.com',
     ],
-    // Allow fonts loaded via data: URIs (e.g. base64 inlined fonts)
+    // Allow fonts loaded via data: URIs and external services
     fontSrc: [
       "'self'",
       'data:',
       'https://cdn.shopify.com',
       'https://shopify.com',
       `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'https://*.klaviyo.com',
+      'https://fonts.gstatic.com',
     ],
-    // Explicitly allow images (required for GTM/GA pixels)
+    // Explicitly allow images (required for GTM/GA pixels, Facebook)
     imgSrc: [
       "'self'",
       'data:',
@@ -43,6 +45,20 @@ export default async function handleRequest(
       'https://*.google-analytics.com',
       'https://*.googletagmanager.com',
       'https://*.gstatic.com',
+      'https://*.facebook.com',
+    ],
+    // Allow frames for GTM
+    frameSrc: ["'self'", 'https://*.googletagmanager.com'],
+    // Allow styles (Klaviyo, Google Fonts)
+    styleSrc: [
+      "'self'",
+      "'unsafe-inline'",
+      'https://cdn.shopify.com',
+      'https://shopify.com',
+      `https://${context.env.PUBLIC_STORE_DOMAIN}`,
+      'https://*.google.com',
+      'https://*.googleapis.com',
+      'https://*.klaviyo.com',
     ],
     // Allow connections for source maps and tracking to Shopify CDN + dev hosts
     connectSrc: [
@@ -61,6 +77,7 @@ export default async function handleRequest(
       'https://*.gstatic.com',
       'https://*.klaviyo.com',
       'https://*.klaviyomarketing.com',
+      'https://*.facebook.com',
     ],
     scriptSrc: [
       "'self'",
