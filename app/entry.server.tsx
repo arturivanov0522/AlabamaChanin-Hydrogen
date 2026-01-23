@@ -46,6 +46,7 @@ export default async function handleRequest(
       'https://*.googletagmanager.com',
       'https://*.gstatic.com',
       'https://*.facebook.com',
+      'https://d3k81ch9hvuctc.cloudfront.net',
     ],
     // Allow frames for GTM
     frameSrc: ["'self'", 'https://*.googletagmanager.com'],
