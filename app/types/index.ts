@@ -19,6 +19,37 @@ export interface MetaobjectField {
 }
 
 /**
+ * Media image from Shopify
+ */
+export interface MediaImage {
+  __typename: 'MediaImage';
+  image: {
+    url: string;
+    altText: string | null;
+    width: number;
+    height: number;
+  };
+}
+
+/**
+ * Media reference type (can be MediaImage, Video, etc.)
+ */
+export type MediaReference = MediaImage | {__typename: string};
+
+/**
+ * Field on a metaobject
+ */
+export interface MetaobjectNodeField {
+  key: string;
+  type: string;
+  value: string | null;
+  reference?: MediaReference | null;
+  references?: {
+    nodes: MediaReference[];
+  } | null;
+}
+
+/**
  * Represents a referenced metaobject node returned
  * in the `references.nodes` array.
  */
@@ -26,11 +57,7 @@ export interface MetaobjectNode {
   id: string;
   type: string;
   handle: string;
-  fields: {
-    key: string;
-    type: string;
-    value: string;
-  }[];
+  fields?: MetaobjectNodeField[];
 }
 
 /**

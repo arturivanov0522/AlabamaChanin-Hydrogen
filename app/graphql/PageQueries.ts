@@ -249,3 +249,43 @@ query PageWithSections(
   }
 }
 `;
+
+export const LOOKBOOK_PAGE_QUERY = (maxWidth: number) => `#graphql
+${MEDIA_FIELDS(maxWidth)}
+
+query LookbookPage(
+  $handle: String!
+  $country: CountryCode
+  $language: LanguageCode
+) @inContext(country: $country, language: $language) {
+  page(handle: $handle) {
+    id
+    title
+    body
+    metafield(namespace: "custom", key: "lookbook") {
+      references(first: 10) {
+        nodes {
+          ... on Metaobject {
+            id
+            type
+            handle
+            fields {
+              key
+              type
+              value
+              reference {
+                ...MediaFields
+              }
+              references(first: 6) {
+                nodes {
+                  ...MediaFields
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+`;
