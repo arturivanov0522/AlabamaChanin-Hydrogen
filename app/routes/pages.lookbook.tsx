@@ -74,9 +74,6 @@ function parseLookbookSection(node: MetaobjectNode): LookbookSection {
   };
 }
 
-const ROW_HEIGHT = 345; // Default row height in pixels (desktop)
-const GAP = 12; // Gap between grid items
-
 function LookbookLayout1({section}: {section: LookbookSection}) {
   const {images, mirrored} = section;
 
@@ -87,296 +84,77 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
 
   if (section.altLayout) {
     return (
-        <div
-          className="lookbook-grid-layout-1"
-          style={{
-            direction: mirrored ? 'rtl' : 'ltr',
-          }}
-        >
-          {/* Image 1: Top-left - Embroidered Fabric Swatch (horizontal) */}
-          <div
-            className='paddingBottom'
-            style={{
-                gridColumn: '1 / 3',
-                gridRow: '1 / 2',
-                direction: 'ltr',
-                overflow: 'hidden'
-              }}
-          >
-            {img(0) && (
-              <img
-                  src={img(0)!.url}
-                  alt={img(0)!.altText || ''}
-                  style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                  }}
-              />
-            )}
-          </div>
-    
-          <div
-            className='paddingBottom'
-            style={{
-                gridColumn: '3 / 4',
-                gridRow: '1 / 2',
-                direction: 'ltr',
-                overflow: 'hidden'
-              }}
-          >
-            {img(1) && (
-              <img
-                  src={img(1)!.url}
-                  alt={img(1)!.altText || ''}
-                  style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                  }}
-              />
-            )}
-          </div>
-    
-    
-          {/* Image 2: Top-right tall (spans 2 rows) - Model in Trench Coat */}
-          <div
-            style={{
-              gridColumn: '4 / 6',
-              gridRow: '1 / 3',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-            >
-            {img(2) && (
-              <img
-                src={img(2)!.url}
-                alt={img(2)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 3: Middle-left large (spans rows 2-3) - Blurred Floral Textile */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '1 / 3',
-              gridRow: '2 / 4',
-              direction: 'ltr',
-              overflow: 'hidden'
-            }}
-          >
-            {img(3) && (
-              <img
-                src={img(3)!.url}
-                alt={img(3)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 4: Middle-center small - Circular Pattern Textile */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '3 / 4',
-              gridRow: '2 / 3',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-          >
-              {img(4) && (
-              <img
-                src={img(4)!.url}
-                alt={img(4)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 5: Bottom-center left - Woman with Raised Hands (spans only row 3) */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '4 / 6',
-              gridRow: '3 / 4',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-          >
-            {img(5) && (
-              <img
-                src={img(5)!.url}
-                alt={img(5)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
+      <div
+        className="lookbook-grid-layout-1"
+        style={{direction: mirrored ? 'rtl' : 'ltr'}}
+      >
+        {/* Image 1: Top-left */}
+        <div className="paddingBottom" style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
+          {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
         </div>
+
+        {/* Image 2: Top-center */}
+        <div className="paddingBottom" style={{gridColumn: '3 / 4', gridRow: '1 / 2', direction: 'ltr'}}>
+          {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+        </div>
+
+        {/* Image 3: Top-right tall (spans 2 rows) */}
+        <div style={{gridColumn: '4 / 6', gridRow: '1 / 3', direction: 'ltr'}}>
+          {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
+        </div>
+
+        {/* Image 4: Middle-left large (spans rows 2-3) */}
+        <div className="paddingTop" style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
+          {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
+        </div>
+
+        {/* Image 5: Middle-center small */}
+        <div className="paddingTop" style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
+          {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
+        </div>
+
+        {/* Image 6: Bottom-right (spans row 3) */}
+        <div className="paddingTop" style={{gridColumn: '4 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
+          {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
+        </div>
+      </div>
     );
   } else {
     return (
-        <div
-          className="lookbook-grid-layout-1"
-          style={{
-            direction: mirrored ? 'rtl' : 'ltr',
-          }}
-        >
-          {/* Image 1: Top-left - Embroidered Fabric Swatch (horizontal) */}
-          <div
-            className='paddingBottom'
-            style={{
-                gridColumn: '1 / 3',
-                gridRow: '1 / 2',
-                direction: 'ltr',
-                overflow: 'hidden'
-              }}
-          >
-            {img(0) && (
-              <img
-                  src={img(0)!.url}
-                  alt={img(0)!.altText || ''}
-                  style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                  }}
-              />
-            )}
-          </div>
-    
-    
-          {/* Image 2: Top-right tall (spans 2 rows) - Model in Trench Coat */}
-          <div
-            style={{
-              gridColumn: '4 / 6',
-              gridRow: '1 / 3',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-            >
-            {img(1) && (
-              <img
-                src={img(1)!.url}
-                alt={img(1)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 3: Middle-left large (spans rows 2-3) - Blurred Floral Textile */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '1 / 3',
-              gridRow: '2 / 4',
-              direction: 'ltr',
-              overflow: 'hidden'
-            }}
-          >
-            {img(2) && (
-              <img
-                src={img(2)!.url}
-                alt={img(2)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 4: Middle-center small - Circular Pattern Textile */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '3 / 4',
-              gridRow: '2 / 3',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-          >
-              {img(3) && (
-              <img
-                src={img(3)!.url}
-                alt={img(3)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 5: Bottom-center left - Woman with Raised Hands (spans only row 3) */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '3 / 5',
-              gridRow: '3 / 4',
-              direction: 'ltr',
-              overflow: 'hidden',
-            }}
-          >
-            {img(4) && (
-              <img
-                src={img(4)!.url}
-                alt={img(4)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
-    
-          {/* Image 6: Bottom-center right - Woman in Beige Outfit (spans only row 3) */}
-          <div
-            className="paddingTop"
-            style={{
-              gridColumn: '5 / 6',
-              gridRow: '3 / 4',
-              direction: 'ltr',
-              overflow: 'hidden'
-            }}
-            >
-            {img(5) && (
-              <img
-                src={img(5)!.url}
-                alt={img(5)!.altText || ''}
-                style={{
-                  width: '100%',
-                  height: `100%`,
-                  objectFit: 'cover',
-                }}
-              />
-            )}
-          </div>
+      <div
+        className="lookbook-grid-layout-1"
+        style={{direction: mirrored ? 'rtl' : 'ltr'}}
+      >
+        {/* Image 1: Top-left */}
+        <div className="paddingBottom" style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
+          {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
         </div>
+
+        {/* Image 2: Top-right tall (spans 2 rows) */}
+        <div style={{gridColumn: '4 / 6', gridRow: '1 / 3', direction: 'ltr'}}>
+          {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+        </div>
+
+        {/* Image 3: Middle-left large (spans rows 2-3) */}
+        <div className="paddingTop" style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
+          {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
+        </div>
+
+        {/* Image 4: Middle-center small */}
+        <div className="paddingTop" style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
+          {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
+        </div>
+
+        {/* Image 5: Bottom-center */}
+        <div className="paddingTop" style={{gridColumn: '3 / 5', gridRow: '3 / 4', direction: 'ltr'}}>
+          {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
+        </div>
+
+        {/* Image 6: Bottom-right */}
+        <div className="paddingTop" style={{gridColumn: '5 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
+          {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
+        </div>
+      </div>
     );
   }
 }
@@ -386,80 +164,26 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
 
   if (images.length === 0) return null;
 
-  // Pad images array to ensure we have 6 slots
   const img = (index: number) => images[index] || null;
 
   return (
     <div
       className="lookbook-grid-layout-2"
-      style={{
-        direction: mirrored ? 'rtl' : 'ltr'
-      }}
+      style={{direction: mirrored ? 'rtl' : 'ltr'}}
     >
-      {/* Image 1: Left - Embroidered Fabric Swatch */}
-        <div
-          className="paddingTop"
-          style={{
-            gridColumn: '1 / 3',
-            direction: 'ltr',
-            overflow: 'hidden',
-          }}
-          >
-          {img(0) && (
-            <img
-              src={img(0)!.url}
-              alt={img(0)!.altText || ''}
-              style={{
-                width: '100%',
-                height: `100%`,
-                objectFit: 'cover',
-              }}
-            />
-          )}
-        </div>
+      {/* Image 1: Left */}
+      <div className="paddingTop" style={{gridColumn: '1 / 3', direction: 'ltr'}}>
+        {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
+      </div>
 
-      {/* Image 2: Middle - Model in Trench Coat */}
-        <div
-          className="paddingTop"
-          style={{
-            gridColumn: '3 / 5',
-            direction: 'ltr',
-            overflow: 'hidden'
-          }}
-          >
-          {img(1) && (
-            <img
-              src={img(1)!.url}
-              alt={img(1)!.altText || ''}
-              style={{
-                width: '100%',
-                height: `100%`,
-                objectFit: 'cover',
-              }}
-            />
-          )}
-        </div>
+      {/* Image 2: Middle */}
+      <div className="paddingTop" style={{gridColumn: '3 / 5', direction: 'ltr'}}>
+        {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+      </div>
 
-      {/* Image 3: Right - Blurred Floral Textile */}
-      <div
-        className="paddingTop"
-        style={{
-          gridColumn: '5 / 6',
-          direction: 'ltr',
-          overflow: 'hidden'
-        }}
-        >
-        {img(2) && (
-          <img
-            src={img(2)!.url}
-            alt={img(2)!.altText || ''}
-            style={{
-              width: '100%',
-              height: `100%`,
-              objectFit: 'cover',
-            }}
-          />
-        )}
+      {/* Image 3: Right */}
+      <div className="paddingTop" style={{gridColumn: '5 / 6', direction: 'ltr'}}>
+        {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
       </div>
     </div>
   );
@@ -505,63 +229,98 @@ export default function Page() {
 
   return (
     <div className="page lookbook-page">
-            <style>{`
+      <style>{`
         .lookbook-grid-layout-1 {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
-          grid-template-rows: repeat(3, 345px);
-          gap: 12px;
+          grid-template-rows: repeat(3, 1fr);
+          gap: 1%;
+          width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          margin-top: 12px;
+          margin-top: 1%;
+          aspect-ratio: 1200 / 1059;
+        }
+
+        .lookbook-grid-layout-1 img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .lookbook-grid-layout-1 > div {
+          overflow: hidden;
         }
 
         .lookbook-grid-layout-2 {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
-          grid-template-rows: 345px;
-          gap: 12px;
+          grid-template-rows: 1fr;
+          gap: 1%;
+          width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          margin-bottom: 20px;
-          margin-top: 25px;
+          margin-bottom: 1.5%;
+          margin-top: 2%;
+          aspect-ratio: 1200 / 345;
+        }
+
+        .lookbook-grid-layout-2 img {
+          width: 100%;
+          height: 100%;
+          object-fit: cover;
+          display: block;
+        }
+
+        .lookbook-grid-layout-2 > div {
+          overflow: hidden;
         }
 
         .paddingBottom {
-          padding-bottom: 25px;
+          padding-bottom: 2%;
         }
 
         .paddingTop {
-          padding-top: 25px;
+          padding-top: 2%;
         }
 
         @media (max-width: 768px) {
-          .lookbook-grid-layout-1,
+          .lookbook-grid-layout-1 {
+            aspect-ratio: auto;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 12px;
+          }
+
+          .lookbook-grid-layout-1 > div {
+            grid-column: 1 !important;
+            grid-row: auto !important;
+          }
+
+          .lookbook-grid-layout-1 img {
+            aspect-ratio: 4 / 3;
+          }
+
           .lookbook-grid-layout-2 {
-            display: flex;
-            flex-direction: column;
-            gap: 20px;
+            aspect-ratio: auto;
+            grid-template-columns: 1fr;
+            grid-template-rows: auto;
+            gap: 12px;
           }
-          
-          .lookbook-grid-layout-1 > div,
+
           .lookbook-grid-layout-2 > div {
-            width: 100% !important;
-            height: auto !important;
-            min-height: 300px;
-            padding: 0 !important;
-          }
-          
-          .lookbook-grid-layout-1 > div img,
-          .lookbook-grid-layout-2 > div img {
-            height: 300px;
+            grid-column: 1 !important;
+            grid-row: auto !important;
           }
 
-          .paddingBottom {
-            paddint-bottom: 0;
+          .lookbook-grid-layout-2 img {
+            aspect-ratio: 4 / 3;
           }
 
+          .paddingBottom,
           .paddingTop {
-            paddint-top: 0;
+            padding: 0;
           }
         }
       `}</style>
