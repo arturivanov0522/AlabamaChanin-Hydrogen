@@ -79,8 +79,9 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
 
   if (images.length === 0) return null;
 
-  // Pad images array to ensure we have 6 slots
-  const img = (index: number) => images[index] || null;
+  // Reverse image order when mirrored
+  const orderedImages = mirrored ? [...images].reverse() : images;
+  const img = (index: number) => orderedImages[index] || null;
 
   if (section.altLayout) {
     return (
@@ -164,7 +165,9 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
 
   if (images.length === 0) return null;
 
-  const img = (index: number) => images[index] || null;
+  // Reverse image order when mirrored
+  const orderedImages = mirrored ? [...images].reverse() : images;
+  const img = (index: number) => orderedImages[index] || null;
 
   return (
     <div
