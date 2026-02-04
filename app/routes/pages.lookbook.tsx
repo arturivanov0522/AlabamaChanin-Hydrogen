@@ -80,7 +80,14 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
   if (images.length === 0) return null;
 
   // Reverse image order when mirrored
-  const orderedImages = mirrored ? [...images].reverse() : images;
+  const orderedImages = [...images];
+  orderedImages[1] = images[0];
+  orderedImages[0] = images[1];
+  orderedImages[3] = images[2];
+  orderedImages[2] = images[3];
+  orderedImages[5] = images[4];
+  orderedImages[4] = images[5];
+  
   const img = (index: number) => orderedImages[index] || null;
 
   if (section.altLayout) {
@@ -90,12 +97,12 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         style={{direction: mirrored ? 'rtl' : 'ltr'}}
       >
         {/* Image 1: Top-left */}
-        <div className="paddingBottom" style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
+        <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
           {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
         </div>
 
         {/* Image 2: Top-center */}
-        <div className="paddingBottom" style={{gridColumn: '3 / 4', gridRow: '1 / 2', direction: 'ltr'}}>
+        <div style={{gridColumn: '3 / 4', gridRow: '1 / 2', direction: 'ltr'}}>
           {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
         </div>
 
@@ -105,17 +112,17 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         </div>
 
         {/* Image 4: Middle-left large (spans rows 2-3) */}
-        <div className="paddingTop" style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
+        <div style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
           {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
         </div>
 
         {/* Image 5: Middle-center small */}
-        <div className="paddingTop" style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
+        <div style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
           {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
         </div>
 
         {/* Image 6: Bottom-right (spans row 3) */}
-        <div className="paddingTop" style={{gridColumn: '4 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
+        <div style={{gridColumn: '4 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
           {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
         </div>
       </div>
@@ -127,7 +134,7 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         style={{direction: mirrored ? 'rtl' : 'ltr'}}
       >
         {/* Image 1: Top-left */}
-        <div className="paddingBottom" style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
+        <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
           {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
         </div>
 
@@ -137,22 +144,22 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         </div>
 
         {/* Image 3: Middle-left large (spans rows 2-3) */}
-        <div className="paddingTop" style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
+        <div style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
           {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
         </div>
 
         {/* Image 4: Middle-center small */}
-        <div className="paddingTop" style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
+        <div style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
           {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
         </div>
 
         {/* Image 5: Bottom-center */}
-        <div className="paddingTop" style={{gridColumn: '3 / 5', gridRow: '3 / 4', direction: 'ltr'}}>
+        <div style={{gridColumn: '3 / 5', gridRow: '3 / 4', direction: 'ltr'}}>
           {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
         </div>
 
         {/* Image 6: Bottom-right */}
-        <div className="paddingTop" style={{gridColumn: '5 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
+        <div style={{gridColumn: '5 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
           {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
         </div>
       </div>
@@ -175,17 +182,17 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
       style={{direction: mirrored ? 'rtl' : 'ltr'}}
     >
       {/* Image 1: Left */}
-      <div className="paddingTop" style={{gridColumn: '1 / 3', direction: 'ltr'}}>
+      <div style={{gridColumn: '1 / 3', direction: 'ltr'}}>
         {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
       </div>
 
       {/* Image 2: Middle */}
-      <div className="paddingTop" style={{gridColumn: '3 / 5', direction: 'ltr'}}>
+      <div style={{gridColumn: '3 / 5', direction: 'ltr'}}>
         {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
       </div>
 
       {/* Image 3: Right */}
-      <div className="paddingTop" style={{gridColumn: '5 / 6', direction: 'ltr'}}>
+      <div style={{gridColumn: '5 / 6', direction: 'ltr'}}>
         {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
       </div>
     </div>
@@ -233,16 +240,25 @@ export default function Page() {
   return (
     <div className="page lookbook-page">
       <style>{`
+        :root {
+          --lookbook-gap: 12px;
+          --lookbook-section-gap: 12px;
+        }
+
         .lookbook-grid-layout-1 {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
           grid-template-rows: repeat(3, 1fr);
-          gap: 1%;
+          gap: var(--lookbook-gap);
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          margin-top: 1%;
+          margin-top: var(--lookbook-section-gap);
           aspect-ratio: 1200 / 1059;
+        }
+
+        .lookbook-grid-layout-1:first-child {
+          margin-top: 0;
         }
 
         .lookbook-grid-layout-1 img {
@@ -260,13 +276,16 @@ export default function Page() {
           display: grid;
           grid-template-columns: repeat(5, 1fr);
           grid-template-rows: 1fr;
-          gap: 1%;
+          gap: var(--lookbook-gap);
           width: 100%;
           max-width: 1200px;
           margin: 0 auto;
-          margin-bottom: 1.5%;
-          margin-top: 2%;
+          margin-top: var(--lookbook-section-gap);
           aspect-ratio: 1200 / 345;
+        }
+
+        .lookbook-grid-layout-2:first-child {
+          margin-top: 0;
         }
 
         .lookbook-grid-layout-2 img {
@@ -280,20 +299,11 @@ export default function Page() {
           overflow: hidden;
         }
 
-        .paddingBottom {
-          padding-bottom: 2%;
-        }
-
-        .paddingTop {
-          padding-top: 2%;
-        }
-
         @media (max-width: 768px) {
           .lookbook-grid-layout-1 {
             aspect-ratio: auto;
             grid-template-columns: 1fr;
             grid-template-rows: auto;
-            gap: 12px;
           }
 
           .lookbook-grid-layout-1 > div {
@@ -309,7 +319,6 @@ export default function Page() {
             aspect-ratio: auto;
             grid-template-columns: 1fr;
             grid-template-rows: auto;
-            gap: 12px;
           }
 
           .lookbook-grid-layout-2 > div {
@@ -319,11 +328,6 @@ export default function Page() {
 
           .lookbook-grid-layout-2 img {
             aspect-ratio: 4 / 3;
-          }
-
-          .paddingBottom,
-          .paddingTop {
-            padding: 0;
           }
         }
       `}</style>
@@ -336,7 +340,7 @@ export default function Page() {
       </div>
       
 
-      <div className="lookbook-sections space-y-16 pb-16 px-4">
+      <div className="lookbook-sections pb-16 px-4">
         {lookbookSections.map((section) => (
           <LookbookSection key={section.id} section={section} />
         ))}
