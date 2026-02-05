@@ -1,5 +1,6 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {useLoaderData, type MetaFunction} from 'react-router';
+import {useState} from 'react';
 import {LOOKBOOK_PAGE_QUERY} from '~/graphql/PageQueries';
 import type {MetaobjectNode, MediaImage} from '~/types/index';
 
@@ -76,6 +77,7 @@ function parseLookbookSection(node: MetaobjectNode): LookbookSection {
 
 function LookbookLayout1({section}: {section: LookbookSection}) {
   const {images, mirrored} = section;
+  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
   if (images.length === 0) return null;
 
@@ -90,78 +92,134 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
   
   const img = (index: number) => orderedImages[index] || null;
 
+  const handleImageClick = (imageUrl: string) => {
+    // Get the original size image URL by removing any size parameters
+    const originalImageUrl = imageUrl.split('?')[0];
+    setZoomedImage(originalImageUrl);
+  };
+
+  const handleZoomClose = () => {
+    setZoomedImage(null);
+  };
+
+  const renderImage = (index: number) => {
+    const image = img(index);
+    if (!image) return null;
+    return (
+      <button
+        type="button"
+        className="w-full h-full p-0 bg-transparent border-none zoom-cursor block"
+        onClick={() => handleImageClick(image.url)}
+      >
+        <img src={image.url} alt={image.altText || ''} />
+      </button>
+    );
+  };
+
   if (section.altLayout) {
     return (
       <div
-        className="lookbook-grid-layout-1"
-        style={{direction: mirrored ? 'rtl' : 'ltr'}}
+        className="lookbook-grid-layout-1 relative"
+        style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
       >
         {/* Image 1: Top-left */}
         <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
-          {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
+          {renderImage(0)}
         </div>
 
         {/* Image 2: Top-center */}
         <div style={{gridColumn: '3 / 4', gridRow: '1 / 2', direction: 'ltr'}}>
-          {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+          {renderImage(1)}
         </div>
 
         {/* Image 3: Top-right tall (spans 2 rows) */}
         <div style={{gridColumn: '4 / 6', gridRow: '1 / 3', direction: 'ltr'}}>
-          {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
+          {renderImage(2)}
         </div>
 
         {/* Image 4: Middle-left large (spans rows 2-3) */}
         <div style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
-          {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
+          {renderImage(3)}
         </div>
 
         {/* Image 5: Middle-center small */}
         <div style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
-          {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
+          {renderImage(4)}
         </div>
 
         {/* Image 6: Bottom-right (spans row 3) */}
         <div style={{gridColumn: '4 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
-          {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
+          {renderImage(5)}
         </div>
+
+        {zoomedImage && (
+        <button
+          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+          style={{width: '100%', right: 0}}
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="zoom-image"
+          />
+        </button>
+      )}
       </div>
     );
   } else {
     return (
       <div
-        className="lookbook-grid-layout-1"
-        style={{direction: mirrored ? 'rtl' : 'ltr'}}
+        className="lookbook-grid-layout-1 relative"
+        style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
       >
         {/* Image 1: Top-left */}
         <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
-          {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
+          {renderImage(0)}
         </div>
 
         {/* Image 2: Top-right tall (spans 2 rows) */}
         <div style={{gridColumn: '4 / 6', gridRow: '1 / 3', direction: 'ltr'}}>
-          {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+          {renderImage(1)}
         </div>
 
         {/* Image 3: Middle-left large (spans rows 2-3) */}
         <div style={{gridColumn: '1 / 3', gridRow: '2 / 4', direction: 'ltr'}}>
-          {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
+          {renderImage(2)}
         </div>
 
         {/* Image 4: Middle-center small */}
         <div style={{gridColumn: '3 / 4', gridRow: '2 / 3', direction: 'ltr'}}>
-          {img(3) && <img src={img(3)!.url} alt={img(3)!.altText || ''} />}
+          {renderImage(3)}
         </div>
 
         {/* Image 5: Bottom-center */}
         <div style={{gridColumn: '3 / 5', gridRow: '3 / 4', direction: 'ltr'}}>
-          {img(4) && <img src={img(4)!.url} alt={img(4)!.altText || ''} />}
+          {renderImage(4)}
         </div>
 
         {/* Image 6: Bottom-right */}
         <div style={{gridColumn: '5 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
-          {img(5) && <img src={img(5)!.url} alt={img(5)!.altText || ''} />}
+          {renderImage(5)}
         </div>
+
+        {zoomedImage && (
+        <button
+          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+          style={{width: '100%', right: 0}}
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="zoom-image"
+          />
+        </button>
+      )}
       </div>
     );
   }
@@ -169,6 +227,7 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
 
 function LookbookLayout2({section}: {section: LookbookSection}) {
   const {images, mirrored} = section;
+  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
   if (images.length === 0) return null;
 
@@ -176,25 +235,65 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
   const orderedImages = mirrored ? [...images].reverse() : images;
   const img = (index: number) => orderedImages[index] || null;
 
+  const handleImageClick = (imageUrl: string) => {
+    // Get the original size image URL by removing any size parameters
+    const originalImageUrl = imageUrl.split('?')[0];
+    setZoomedImage(originalImageUrl);
+  };
+
+  const handleZoomClose = () => {
+    setZoomedImage(null);
+  };
+
+  const renderImage = (index: number) => {
+    const image = img(index);
+    if (!image) return null;
+    return (
+      <button
+        type="button"
+        className="w-full h-full p-0 bg-transparent border-none zoom-cursor block"
+        onClick={() => handleImageClick(image.url)}
+      >
+        <img src={image.url} alt={image.altText || ''} />
+      </button>
+    );
+  };
+
   return (
     <div
-      className="lookbook-grid-layout-2"
-      style={{direction: mirrored ? 'rtl' : 'ltr'}}
+      className="lookbook-grid-layout-2 relative"
+      style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
     >
       {/* Image 1: Left */}
       <div style={{gridColumn: '1 / 3', direction: 'ltr'}}>
-        {img(0) && <img src={img(0)!.url} alt={img(0)!.altText || ''} />}
+        {renderImage(0)}
       </div>
 
       {/* Image 2: Middle */}
       <div style={{gridColumn: '3 / 5', direction: 'ltr'}}>
-        {img(1) && <img src={img(1)!.url} alt={img(1)!.altText || ''} />}
+        {renderImage(1)}
       </div>
 
       {/* Image 3: Right */}
       <div style={{gridColumn: '5 / 6', direction: 'ltr'}}>
-        {img(2) && <img src={img(2)!.url} alt={img(2)!.altText || ''} />}
+        {renderImage(2)}
       </div>
+
+      {zoomedImage && (
+        <button
+          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+          style={{width: '100%', right: 0}}
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="zoom-image"
+          />
+        </button>
+      )}
     </div>
   );
 }
