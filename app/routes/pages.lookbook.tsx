@@ -75,9 +75,19 @@ function parseLookbookSection(node: MetaobjectNode): LookbookSection {
   };
 }
 
-function LookbookLayout1({section}: {section: LookbookSection}) {
+type ZoomState = {
+  sectionId: string;
+  url: string;
+} | null;
+
+interface LookbookLayoutProps {
+  section: LookbookSection;
+  zoomedImage: string | null;
+  onZoom: (url: string | null) => void;
+}
+
+function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
   const {images, mirrored} = section;
-  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
   if (images.length === 0) return null;
 
@@ -97,11 +107,11 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
   const handleImageClick = (imageUrl: string) => {
     // Get the original size image URL by removing any size parameters
     const originalImageUrl = imageUrl.split('?')[0];
-    setZoomedImage(originalImageUrl);
+    onZoom(originalImageUrl);
   };
 
   const handleZoomClose = () => {
-    setZoomedImage(null);
+    onZoom(null);
   };
 
   const renderImage = (index: number) => {
@@ -122,7 +132,12 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
     return (
       <div
         className="lookbook-grid-layout-1 relative"
-        style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
+        style={{
+          direction: mirrored ? 'rtl' : 'ltr',
+          permissions: 'relative',
+          overflow: 'visible',
+          zIndex: zoomedImage ? 50 : 'auto',
+        }}
       >
         {/* Image 1: Top-left */}
         <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
@@ -155,27 +170,47 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         </div>
 
         {zoomedImage && (
-        <button
-          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
-          onClick={handleZoomClose}
-          type="button"
-          aria-label="Close zoom view"
-          style={{width: '100%', right: 0}}
-        >
-          <img
-            src={zoomedImage}
-            alt="Product detail view"
-            className="zoom-image"
-          />
-        </button>
-      )}
+          <button
+            className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+            onClick={handleZoomClose}
+            type="button"
+            aria-label="Close zoom view"
+            style={{
+              width: '100%',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 'auto',
+              minHeight: '100%',
+              zIndex: 1000,
+            }}
+          >
+            <img
+              src={zoomedImage}
+              alt="Product detail view"
+              className="zoom-image"
+              style={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                position: 'relative',
+              }}
+            />
+          </button>
+        )}
       </div>
     );
   } else {
     return (
       <div
         className="lookbook-grid-layout-1 relative"
-        style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
+        style={{
+          direction: mirrored ? 'rtl' : 'ltr',
+          position: 'relative',
+          overflow: 'visible',
+          zIndex: zoomedImage ? 50 : 'auto',
+        }}
       >
         {/* Image 1: Top-left */}
         <div style={{gridColumn: '1 / 3', gridRow: '1 / 2', direction: 'ltr'}}>
@@ -208,28 +243,42 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
         </div>
 
         {zoomedImage && (
-        <button
-          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
-          onClick={handleZoomClose}
-          type="button"
-          aria-label="Close zoom view"
-          style={{width: '100%', right: 0}}
-        >
-          <img
-            src={zoomedImage}
-            alt="Product detail view"
-            className="zoom-image"
-          />
-        </button>
-      )}
+          <button
+            className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
+            onClick={handleZoomClose}
+            type="button"
+            aria-label="Close zoom view"
+            style={{
+              width: '100%',
+              position: 'absolute',
+              top: 0,
+              left: 0,
+              right: 0,
+              height: 'auto',
+              minHeight: '100%',
+              zIndex: 1000,
+            }}
+          >
+            <img
+              src={zoomedImage}
+              alt="Product detail view"
+              className="zoom-image"
+              style={{
+                width: '100%',
+                height: 'auto',
+                display: 'block',
+                position: 'relative',
+              }}
+            />
+          </button>
+        )}
       </div>
     );
   }
 }
 
-function LookbookLayout2({section}: {section: LookbookSection}) {
+function LookbookLayout2({section, zoomedImage, onZoom}: LookbookLayoutProps) {
   const {images, mirrored} = section;
-  const [zoomedImage, setZoomedImage] = useState<string | null>(null);
 
   if (images.length === 0) return null;
 
@@ -240,11 +289,11 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
   const handleImageClick = (imageUrl: string) => {
     // Get the original size image URL by removing any size parameters
     const originalImageUrl = imageUrl.split('?')[0];
-    setZoomedImage(originalImageUrl);
+    onZoom(originalImageUrl);
   };
 
   const handleZoomClose = () => {
-    setZoomedImage(null);
+    onZoom(null);
   };
 
   const renderImage = (index: number) => {
@@ -264,7 +313,12 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
   return (
     <div
       className="lookbook-grid-layout-2 relative"
-      style={{direction: mirrored ? 'rtl' : 'ltr', position: 'relative'}}
+      style={{
+        direction: mirrored ? 'rtl' : 'ltr',
+        position: 'relative',
+        overflow: 'visible',
+        zIndex: zoomedImage ? 50 : 'auto',
+      }}
     >
       {/* Image 1: Left */}
       <div style={{gridColumn: '1 / 3', direction: 'ltr'}}>
@@ -287,12 +341,27 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
           onClick={handleZoomClose}
           type="button"
           aria-label="Close zoom view"
-          style={{width: '100%', right: 0}}
+          style={{
+            width: '100%',
+            position: 'absolute',
+            top: 0,
+            left: 0,
+            right: 0,
+            height: 'auto',
+            minHeight: '100%',
+            zIndex: 1000,
+          }}
         >
           <img
             src={zoomedImage}
             alt="Product detail view"
             className="zoom-image"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              position: 'relative',
+            }}
           />
         </button>
       )}
@@ -303,12 +372,32 @@ function LookbookLayout2({section}: {section: LookbookSection}) {
 
 
 
-function LookbookSection({section}: {section: LookbookSection}) {
+function LookbookSection({
+  section,
+  zoomedImage,
+  onZoom,
+}: {
+  section: LookbookSection;
+  zoomedImage: string | null;
+  onZoom: (url: string | null) => void;
+}) {
   if (section.type === 'lookbook_layout_1') {
-    return <LookbookLayout1 section={section} />;
+    return (
+      <LookbookLayout1
+        section={section}
+        zoomedImage={zoomedImage}
+        onZoom={onZoom}
+      />
+    );
   }
   if (section.type === 'lookbook_layout_2') {
-    return <LookbookLayout2 section={section} />;
+    return (
+      <LookbookLayout2
+        section={section}
+        zoomedImage={zoomedImage}
+        onZoom={onZoom}
+      />
+    );
   }
 
   // Fallback for unknown types
@@ -336,6 +425,16 @@ export default function Page() {
     parseLookbookSection,
   );
 
+  const [activeZoomedImage, setActiveZoomedImage] = useState<ZoomState>(null);
+
+  const handleZoom = (sectionId: string, url: string | null) => {
+    if (url) {
+      setActiveZoomedImage({sectionId, url});
+    } else {
+      setActiveZoomedImage(null);
+    }
+  };
+
   console.log(lookbookSections);
 
   return (
@@ -356,6 +455,7 @@ export default function Page() {
           margin: 0 auto;
           margin-top: var(--lookbook-section-gap);
           aspect-ratio: 1200 / 1059;
+          position: relative; /* Ensure relative positioning for absolute children */
         }
 
         .lookbook-grid-layout-1:first-child {
@@ -443,7 +543,16 @@ export default function Page() {
 
       <div className="lookbook-sections pb-16 px-4">
         {lookbookSections.map((section) => (
-          <LookbookSection key={section.id} section={section} />
+          <LookbookSection
+            key={section.id}
+            section={section}
+            zoomedImage={
+              activeZoomedImage?.sectionId === section.id
+                ? activeZoomedImage.url
+                : null
+            }
+            onZoom={(url: string | null) => handleZoom(section.id, url)}
+          />
         ))}
       </div>
     </div>
