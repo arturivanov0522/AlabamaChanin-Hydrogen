@@ -81,12 +81,14 @@ function LookbookLayout1({section}: {section: LookbookSection}) {
 
   // Reverse image order when mirrored
   const orderedImages = [...images];
-  orderedImages[1] = images[0];
-  orderedImages[0] = images[1];
-  orderedImages[3] = images[2];
-  orderedImages[2] = images[3];
-  orderedImages[5] = images[4];
-  orderedImages[4] = images[5];
+  if (mirrored) {
+    orderedImages[1] = images[0];
+    orderedImages[0] = images[1];
+    orderedImages[3] = images[2];
+    orderedImages[2] = images[3];
+    orderedImages[5] = images[4];
+    orderedImages[4] = images[5];
+  }
   
   const img = (index: number) => orderedImages[index] || null;
 
