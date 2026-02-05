@@ -101,7 +101,7 @@ function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
     orderedImages[5] = images[4];
     orderedImages[4] = images[5];
   }
-  
+
   const img = (index: number) => orderedImages[index] || null;
 
   const handleImageClick = (imageUrl: string) => {
@@ -120,7 +120,7 @@ function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
     return (
       <button
         type="button"
-        className="w-full h-full p-0 bg-transparent border-none zoom-cursor block"
+        className="block w-full h-full p-0 bg-transparent border-none zoom-cursor"
         onClick={() => handleImageClick(image.url)}
       >
         <img src={image.url} alt={image.altText || ''} />
@@ -128,15 +128,57 @@ function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
     );
   };
 
+  if (zoomedImage) {
+    return (
+      <div
+        className="lookbook-grid-layout-1"
+        style={{
+          direction: 'ltr',
+          display: 'block',
+          aspectRatio: 'auto',
+          height: 'auto',
+          position: 'relative',
+        }}
+      >
+        <button
+          className="p-0 bg-transparent border-none zoom-out-cursor"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            position: 'relative',
+            zIndex: 1000,
+            minHeight: '100%',
+          }}
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="zoom-image"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              position: 'relative',
+            }}
+          />
+        </button>
+      </div>
+    );
+  }
+
   if (section.altLayout) {
     return (
       <div
-        className="lookbook-grid-layout-1 relative"
+        className="relative lookbook-grid-layout-1"
         style={{
           direction: mirrored ? 'rtl' : 'ltr',
-          permissions: 'relative',
+          position: 'relative',
           overflow: 'visible',
-          zIndex: zoomedImage ? 50 : 'auto',
+          zIndex: 'auto',
         }}
       >
         {/* Image 1: Top-left */}
@@ -168,48 +210,17 @@ function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
         <div style={{gridColumn: '4 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
           {renderImage(5)}
         </div>
-
-        {zoomedImage && (
-          <button
-            className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
-            onClick={handleZoomClose}
-            type="button"
-            aria-label="Close zoom view"
-            style={{
-              width: '100%',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 'auto',
-              minHeight: '100%',
-              zIndex: 1000,
-            }}
-          >
-            <img
-              src={zoomedImage}
-              alt="Product detail view"
-              className="zoom-image"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                position: 'relative',
-              }}
-            />
-          </button>
-        )}
       </div>
     );
   } else {
     return (
       <div
-        className="lookbook-grid-layout-1 relative"
+        className="relative lookbook-grid-layout-1"
         style={{
           direction: mirrored ? 'rtl' : 'ltr',
           position: 'relative',
           overflow: 'visible',
-          zIndex: zoomedImage ? 50 : 'auto',
+          zIndex: 'auto',
         }}
       >
         {/* Image 1: Top-left */}
@@ -241,37 +252,6 @@ function LookbookLayout1({section, zoomedImage, onZoom}: LookbookLayoutProps) {
         <div style={{gridColumn: '5 / 6', gridRow: '3 / 4', direction: 'ltr'}}>
           {renderImage(5)}
         </div>
-
-        {zoomedImage && (
-          <button
-            className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
-            onClick={handleZoomClose}
-            type="button"
-            aria-label="Close zoom view"
-            style={{
-              width: '100%',
-              position: 'absolute',
-              top: 0,
-              left: 0,
-              right: 0,
-              height: 'auto',
-              minHeight: '100%',
-              zIndex: 1000,
-            }}
-          >
-            <img
-              src={zoomedImage}
-              alt="Product detail view"
-              className="zoom-image"
-              style={{
-                width: '100%',
-                height: 'auto',
-                display: 'block',
-                position: 'relative',
-              }}
-            />
-          </button>
-        )}
       </div>
     );
   }
@@ -302,7 +282,7 @@ function LookbookLayout2({section, zoomedImage, onZoom}: LookbookLayoutProps) {
     return (
       <button
         type="button"
-        className="w-full h-full p-0 bg-transparent border-none zoom-cursor block"
+        className="block w-full h-full p-0 bg-transparent border-none zoom-cursor"
         onClick={() => handleImageClick(image.url)}
       >
         <img src={image.url} alt={image.altText || ''} />
@@ -310,9 +290,51 @@ function LookbookLayout2({section, zoomedImage, onZoom}: LookbookLayoutProps) {
     );
   };
 
+  if (zoomedImage) {
+    return (
+      <div
+        className="lookbook-grid-layout-2"
+        style={{
+          direction: 'ltr',
+          display: 'block',
+          aspectRatio: 'auto',
+          height: 'auto',
+          position: 'relative',
+        }}
+      >
+        <button
+          className="p-0 bg-transparent border-none zoom-out-cursor"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+          style={{
+            width: '100%',
+            height: 'auto',
+            display: 'block',
+            position: 'relative',
+            zIndex: 1000,
+            minHeight: '100%',
+          }}
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="zoom-image"
+            style={{
+              width: '100%',
+              height: 'auto',
+              display: 'block',
+              position: 'relative',
+            }}
+          />
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div
-      className="lookbook-grid-layout-2 relative"
+      className="relative lookbook-grid-layout-2"
       style={{
         direction: mirrored ? 'rtl' : 'ltr',
         position: 'relative',
@@ -334,43 +356,9 @@ function LookbookLayout2({section, zoomedImage, onZoom}: LookbookLayoutProps) {
       <div style={{gridColumn: '5 / 6', direction: 'ltr'}}>
         {renderImage(2)}
       </div>
-
-      {zoomedImage && (
-        <button
-          className="p-0 bg-transparent border-none zoom-container zoom-out-cursor"
-          onClick={handleZoomClose}
-          type="button"
-          aria-label="Close zoom view"
-          style={{
-            width: '100%',
-            position: 'absolute',
-            top: 0,
-            left: 0,
-            right: 0,
-            height: 'auto',
-            minHeight: '100%',
-            zIndex: 1000,
-          }}
-        >
-          <img
-            src={zoomedImage}
-            alt="Product detail view"
-            className="zoom-image"
-            style={{
-              width: '100%',
-              height: 'auto',
-              display: 'block',
-              position: 'relative',
-            }}
-          />
-        </button>
-      )}
     </div>
   );
 }
-
-
-
 
 function LookbookSection({
   section,
@@ -513,7 +501,8 @@ export default function Page() {
           }
 
           .lookbook-grid-layout-1 img {
-            aspect-ratio: 4 / 3;
+            aspect-ratio: auto;
+            height: auto;
           }
 
           .lookbook-grid-layout-2 {
@@ -528,7 +517,13 @@ export default function Page() {
           }
 
           .lookbook-grid-layout-2 img {
-            aspect-ratio: 4 / 3;
+            aspect-ratio: auto;
+            height: auto;
+          }
+
+          .zoom-cursor {
+            cursor: default !important;
+            pointer-events: none;
           }
         }
       `}</style>
@@ -539,9 +534,8 @@ export default function Page() {
           </h1>
         </header>
       </div>
-      
 
-      <div className="lookbook-sections pb-16 px-4">
+      <div className="px-4 pb-16 lookbook-sections">
         {lookbookSections.map((section) => (
           <LookbookSection
             key={section.id}
