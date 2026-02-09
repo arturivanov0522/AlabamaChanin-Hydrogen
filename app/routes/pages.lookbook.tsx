@@ -528,10 +528,11 @@ export default function Page() {
         }
       `}</style>
       <div className="py-12 px-[20px]">
-        <header>
+        <header className="max-w-[800px] mx-auto text-center">
           <h1 className="sr-only" aria-label="Alabama Chanin Lookbook">
             {page.title}
           </h1>
+          {page.body && <div dangerouslySetInnerHTML={{__html: page.body}} />}
         </header>
       </div>
 
