@@ -173,10 +173,49 @@ query PageWithSections(
                     width
                     height
                   }
+                  priceRange {
+                    minVariantPrice {
+                      amount
+                      currencyCode
+                    }
+                    maxVariantPrice {
+                      amount
+                      currencyCode
+                    }
+                  }
+                  preorder: metafield(namespace: "custom", key: "preorder") {
+                    value
+                  }
                 }
               }
               references(first: 10) {
                 nodes {
+                  ... on Product {
+                    id
+                    handle
+                    title
+                    descriptionHtml
+                    featuredImage {
+                      id
+                      altText
+                      url(transform: {maxWidth: ${maxWidth}})
+                      width
+                      height
+                    }
+                    priceRange {
+                      minVariantPrice {
+                        amount
+                        currencyCode
+                      }
+                      maxVariantPrice {
+                        amount
+                        currencyCode
+                      }
+                    }
+                    preorder: metafield(namespace: "custom", key: "preorder") {
+                      value
+                    }
+                  }
                   ... on Metaobject {
                     id
                     type
@@ -199,10 +238,49 @@ query PageWithSections(
                             width
                             height
                           }
+                          priceRange {
+                            minVariantPrice {
+                              amount
+                              currencyCode
+                            }
+                            maxVariantPrice {
+                              amount
+                              currencyCode
+                            }
+                          }
+                          preorder: metafield(namespace: "custom", key: "preorder") {
+                            value
+                          }
                         }
                       }
                       references(first: 10) {
                         nodes {
+                          ... on Product {
+                            id
+                            handle
+                            title
+                            descriptionHtml
+                            featuredImage {
+                              id
+                              altText
+                              url(transform: {maxWidth: ${maxWidth}})
+                              width
+                              height
+                            }
+                            priceRange {
+                              minVariantPrice {
+                                amount
+                                currencyCode
+                              }
+                              maxVariantPrice {
+                                amount
+                                currencyCode
+                              }
+                            }
+                            preorder: metafield(namespace: "custom", key: "preorder") {
+                              value
+                            }
+                          }
                           ... on Metaobject {
                             id
                             type
@@ -224,6 +302,16 @@ query PageWithSections(
                                     url(transform: {maxWidth: ${maxWidth}})
                                     width
                                     height
+                                  }
+                                  priceRange {
+                                    minVariantPrice {
+                                      amount
+                                      currencyCode
+                                    }
+                                    maxVariantPrice {
+                                      amount
+                                      currencyCode
+                                    }
                                   }
                                 }
                               }

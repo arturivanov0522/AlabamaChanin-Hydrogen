@@ -172,6 +172,9 @@ export default function Product() {
   });
 
   const {title, descriptionHtml} = product;
+  
+  // Get preorder metafield value
+  const preorderValue = product.preorder?.value;
 
   const tabsData = pdpDescriptionToTabs(descriptionHtml);
   // TODO: add donateEmbed
@@ -368,6 +371,7 @@ export default function Product() {
           <ProductForm
             productOptions={productOptions}
             selectedVariant={selectedVariant}
+            product={product}
           />
 
           {!donateEmbed && (
@@ -423,6 +427,14 @@ export default function Product() {
                   </Link>
                 </p>
               )}
+            </div>
+          )}
+
+          {preorderValue && (
+            <div className="pt-2 pb-2 mb-4 border-t border-secondary">
+              <p className="txt-sm lg:text-[1.2rem]">
+                Preorder available {preorderValue}
+              </p>
             </div>
           )}
 
@@ -780,6 +792,10 @@ const PRODUCT_FRAGMENT = `#graphql
           }
         }
       }
+    }
+
+    preorder: metafield(namespace: "custom", key: "preorder") {
+      value
     }
 
   }

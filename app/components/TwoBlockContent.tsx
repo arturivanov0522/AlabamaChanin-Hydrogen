@@ -13,6 +13,7 @@ export function TwoBlockContent({
   block2,
   page,
   handle,
+  url,
 }: TwoBlockContentProps) {
   let pageSpecificContainerClasses = '';
   let pageSpecificLeftColumnClasses = '';
@@ -124,16 +125,25 @@ export function TwoBlockContent({
             >
               {block1Images?.map((media, idx) => {
                 const img = media.image;
+                const imageElement = (
+                  <Image
+                    data={img}
+                    alt={img.altText ?? ''}
+                    width={img.width}
+                    height={img.height}
+                    loading="lazy"
+                    className={`${idx == 1 ? 'hidden sm:block' : ''} `}
+                  />
+                );
                 return (
                   <div className="w-full h-auto py-8" key={idx}>
-                    <Image
-                      data={img}
-                      alt={img.altText ?? ''}
-                      width={img.width}
-                      height={img.height}
-                      loading="lazy"
-                      className={`${idx == 1 ? 'hidden sm:block' : ''} `}
-                    />
+                    {url ? (
+                      <a href={url} className="block">
+                        {imageElement}
+                      </a>
+                    ) : (
+                      imageElement
+                    )}
                   </div>
                 );
               })}

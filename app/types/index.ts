@@ -96,6 +96,7 @@ export interface TwoBlockContentProps {
   block2: RichText;
   page: string;
   handle: string;
+  url?: string;
 }
 
 export interface GridSimpleItem {

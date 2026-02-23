@@ -13,13 +13,18 @@ import {IconChevron} from '~/assets/icons';
 export function ProductForm({
   productOptions,
   selectedVariant,
+  product,
 }: {
   productOptions: MappedProductOptions[];
   selectedVariant: ProductFragment['selectedOrFirstAvailableVariant'];
+  product?: ProductFragment;
 }) {
   const navigate = useNavigate();
   const {open} = useAside();
   const [quantity, setQuantity] = useState<number>(1);
+  
+  // Get preorder metafield value
+  const preorderValue = product?.preorder?.value;
 
   return (
     <div className="product-form">
@@ -158,6 +163,16 @@ export function ProductForm({
                     merchandiseId: selectedVariant.id,
                     quantity,
                     selectedVariant,
+                    ...(preorderValue
+                      ? {
+                          attributes: [
+                            {
+                              key: 'Shipping time',
+                              value: preorderValue,
+                            },
+                          ],
+                        }
+                      : {}),
                   },
                 ]
               : []
