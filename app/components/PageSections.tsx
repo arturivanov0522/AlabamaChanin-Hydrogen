@@ -5,6 +5,8 @@ import {GridSimple} from './GridSimple';
 import {HeroImage} from './HeroImage';
 import {Carousel} from './Carousel';
 import {EventGroup} from './Events';
+import {Link} from 'react-router';
+import {Image, Money} from '@shopify/hydrogen';
 
 /**
  * Extracts media references from a section's fields.
@@ -84,6 +86,10 @@ export function PageSections({
           }
           case 'two_block_content': {
             const block1Images = extractMedia(section.fields);
+            // Check for various possible field names for Block 1 Link URL
+            const url =
+              fieldMap.block_1_link ||              
+              undefined;
 
             return (
               <TwoBlockContent
@@ -93,6 +99,7 @@ export function PageSections({
                 block1={fieldMap.block_1}
                 block2={fieldMap.block_2}
                 {...(block1Images.length > 0 ? {block1Images} : {})}
+                {...(url ? {url} : {})}
               />
             );
           }
@@ -175,6 +182,82 @@ export function PageSections({
                 loop={true}
                 useArrows={true}
               />
+            );
+          }
+          case '3_products_section': {
+            // Extract products from the products field
+            const productsField = section.fields.find(
+              (f: any) => f.key === 'products',
+            );
+            const productNodes =
+              productsField?.references?.nodes ||
+              (productsField?.reference ? [productsField.reference] : []);
+            
+            // Limit to 3 products
+            const products = productNodes.slice(0, 3);
+            
+            if (products.length === 0) return null;
+            
+            const adminTitle = fieldMap.admin_title || '';
+            
+            return (
+              <div key={idx} className="my-12 max-w-[1045px] mx-auto lg:my-36">
+                {adminTitle && (
+                  <h3 className="my-12 mb-8 font-bold text-center txt-title-caps">
+                    {adminTitle}
+                  </h3>
+                )}
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12">
+                  {products.map((product: any) => {
+                    const productUrl = `/products/${product.handle}`;
+                    const image = product.featuredImage;
+                    const isPreorder = product.preorder?.value;
+                    
+                    return (
+                      <Link
+                        key={product.id}
+                        to={productUrl}
+                        className="product-item flex flex-col"
+                      >
+                        {image && (
+                          <div className="overflow-hidden relative w-full pt-[148.75%]">
+                            {isPreorder && (
+                              <span className="absolute top-4 left-4 z-10 px-3 py-1.5 text-xs lg:text-sm tracking-wider uppercase bg-white/90 text-black font-medium">
+                                Preorder
+                              </span>
+                            )}
+                            <Image
+                              alt={image.altText || product.title}
+                              data={image}
+                              sizes="(min-width: 45em) 400px, 100vw"
+                              className="w-full h-full mx-auto absolute inset-0 object-cover"
+                            />
+                          </div>
+                        )}
+                        <div className="pt-3 md:pt-5 font-secondary">
+                          <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">
+                            {product.title}
+                          </h4>
+                          {product.priceRange?.minVariantPrice && (
+                            <small className="inline-block mt-1 sm:mt-0">
+                              <div className="txt-title-caps lg:text-[1.1rem] flex">
+                                <Money data={product.priceRange.minVariantPrice} />
+                                {product.priceRange.minVariantPrice.amount !==
+                                product.priceRange.maxVariantPrice?.amount ? (
+                                  <>
+                                    <span className="mx-2">&ndash;</span>
+                                    <Money data={product.priceRange.maxVariantPrice} />
+                                  </>
+                                ) : null}
+                              </div>
+                            </small>
+                          )}
+                        </div>
+                      </Link>
+                    );
+                  })}
+                </div>
+              </div>
             );
           }
           default:
