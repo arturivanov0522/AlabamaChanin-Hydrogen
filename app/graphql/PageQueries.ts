@@ -166,12 +166,28 @@ query PageWithSections(
                   handle
                   title
                   descriptionHtml
+                  availableForSale
                   featuredImage {
                     id
                     altText
                     url(transform: {maxWidth: ${maxWidth}})
                     width
                     height
+                  }
+                  images(first: 10) {
+                    nodes {
+                      id
+                      altText
+                      url(transform: {maxWidth: ${maxWidth}})
+                      width
+                      height
+                    }
+                  }
+                  options {
+                    name
+                    optionValues {
+                      name
+                    }
                   }
                   priceRange {
                     minVariantPrice {
@@ -186,6 +202,12 @@ query PageWithSections(
                   preorder: metafield(namespace: "custom", key: "preorder") {
                     value
                   }
+                  externalLink: metafield(
+                    namespace: "custom_fields"
+                    key: "external_shopping_link"
+                  ) {
+                    value
+                  }
                 }
               }
               references(first: 10) {
@@ -195,12 +217,28 @@ query PageWithSections(
                     handle
                     title
                     descriptionHtml
+                    availableForSale
                     featuredImage {
                       id
                       altText
                       url(transform: {maxWidth: ${maxWidth}})
                       width
                       height
+                    }
+                    images(first: 10) {
+                      nodes {
+                        id
+                        altText
+                        url(transform: {maxWidth: ${maxWidth}})
+                        width
+                        height
+                      }
+                    }
+                    options {
+                      name
+                      optionValues {
+                        name
+                      }
                     }
                     priceRange {
                       minVariantPrice {
@@ -213,6 +251,12 @@ query PageWithSections(
                       }
                     }
                     preorder: metafield(namespace: "custom", key: "preorder") {
+                      value
+                    }
+                    externalLink: metafield(
+                      namespace: "custom_fields"
+                      key: "external_shopping_link"
+                    ) {
                       value
                     }
                   }
@@ -238,21 +282,27 @@ query PageWithSections(
                             width
                             height
                           }
-                          priceRange {
-                            minVariantPrice {
-                              amount
-                              currencyCode
-                            }
-                            maxVariantPrice {
-                              amount
-                              currencyCode
-                            }
-                          }
-                          preorder: metafield(namespace: "custom", key: "preorder") {
-                            value
-                          }
-                        }
-                      }
+                  priceRange {
+                    minVariantPrice {
+                      amount
+                      currencyCode
+                    }
+                    maxVariantPrice {
+                      amount
+                      currencyCode
+                    }
+                  }
+                  preorder: metafield(namespace: "custom", key: "preorder") {
+                    value
+                  }
+                  externalLink: metafield(
+                    namespace: "custom_fields"
+                    key: "external_shopping_link"
+                  ) {
+                    value
+                  }
+                }
+              }
                       references(first: 10) {
                         nodes {
                           ... on Product {
@@ -260,12 +310,28 @@ query PageWithSections(
                             handle
                             title
                             descriptionHtml
+                            availableForSale
                             featuredImage {
                               id
                               altText
                               url(transform: {maxWidth: ${maxWidth}})
                               width
                               height
+                            }
+                            images(first: 10) {
+                              nodes {
+                                id
+                                altText
+                                url(transform: {maxWidth: ${maxWidth}})
+                                width
+                                height
+                              }
+                            }
+                            options {
+                              name
+                              optionValues {
+                                name
+                              }
                             }
                             priceRange {
                               minVariantPrice {
