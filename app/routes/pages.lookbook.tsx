@@ -1,10 +1,16 @@
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
-import {useLoaderData, type MetaFunction} from 'react-router';
+import {
+  useLoaderData,
+  type MetaFunction,
+  useRouteError,
+  isRouteErrorResponse,
+} from 'react-router';
 import {useState} from 'react';
 import {LOOKBOOK_PAGE_QUERY} from '~/graphql/PageQueries';
 import type {MetaobjectNode, MediaImage} from '~/types/index';
+import {NotFoundPage} from '~/components/NotFound';
 
-export const meta: MetaFunction = ({data}) => {
+export const meta: MetaFunction<typeof loader> = ({data}) => {
   const title = data?.page?.title ?? '';
   return [{title: `Alabama Chanin | ${title}`}];
 };
@@ -552,4 +558,14 @@ export default function Page() {
       </div>
     </div>
   );
+}
+
+export function ErrorBoundary() {
+  const error = useRouteError();
+
+  if (isRouteErrorResponse(error) && error.status === 404) {
+    return <NotFoundPage />;
+  }
+
+  throw error;
 }
