@@ -5,8 +5,7 @@ import {GridSimple} from './GridSimple';
 import {HeroImage} from './HeroImage';
 import {Carousel} from './Carousel';
 import {EventGroup} from './Events';
-import {Link} from 'react-router';
-import {Image, Money} from '@shopify/hydrogen';
+import {ProductItem} from './ProductItem';
 
 /**
  * Extracts media references from a section's fields.
@@ -208,54 +207,13 @@ export function PageSections({
                   </h3>
                 )}
                 <div className="grid grid-cols-1 sm:grid-cols-3 gap-8 lg:gap-12">
-                  {products.map((product: any) => {
-                    const productUrl = `/products/${product.handle}`;
-                    const image = product.featuredImage;
-                    const isPreorder = product.preorder?.value;
-                    
-                    return (
-                      <Link
-                        key={product.id}
-                        to={productUrl}
-                        className="product-item flex flex-col"
-                      >
-                        {image && (
-                          <div className="overflow-hidden relative w-full pt-[148.75%]">
-                            {isPreorder && (
-                              <span className="absolute top-4 left-4 z-10 px-3 py-1.5 text-xs lg:text-sm tracking-wider uppercase bg-white/90 text-black font-medium">
-                                Preorder
-                              </span>
-                            )}
-                            <Image
-                              alt={image.altText || product.title}
-                              data={image}
-                              sizes="(min-width: 45em) 400px, 100vw"
-                              className="w-full h-full mx-auto absolute inset-0 object-cover"
-                            />
-                          </div>
-                        )}
-                        <div className="pt-3 md:pt-5 font-secondary">
-                          <h4 className="font-roman text-[1.4rem] sm:text-[1.2rem] sm:leading-[1.7rem] tracking-[.04rem] xl:text-[1.6rem] xl:leading-[2.2rem]">
-                            {product.title}
-                          </h4>
-                          {product.priceRange?.minVariantPrice && (
-                            <small className="inline-block mt-1 sm:mt-0">
-                              <div className="txt-title-caps lg:text-[1.1rem] flex">
-                                <Money data={product.priceRange.minVariantPrice} />
-                                {product.priceRange.minVariantPrice.amount !==
-                                product.priceRange.maxVariantPrice?.amount ? (
-                                  <>
-                                    <span className="mx-2">&ndash;</span>
-                                    <Money data={product.priceRange.maxVariantPrice} />
-                                  </>
-                                ) : null}
-                              </div>
-                            </small>
-                          )}
-                        </div>
-                      </Link>
-                    );
-                  })}
+                  {products.map((product: any) => (
+                    <ProductItem
+                      key={product.id}
+                      product={product}
+                      loading="lazy"
+                    />
+                  ))}
                 </div>
               </div>
             );
