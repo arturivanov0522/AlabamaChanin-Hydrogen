@@ -4,12 +4,12 @@ import {SearchForm} from '~/components/SearchForm';
 
 const SUGGESTED_CONTENT = [
   {
-    title: 'Alabama Chanin Collections',
+    title: 'Alabama Chanin Collection',
     href: '/collections/all',
     image: {
       id: 'not-found-collections',
       altText: 'Garment from the Alabama Chanin collection.',
-      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin--racerback-wrap-top--mushroom-applique--navy--styled--front_0f6b3447-6bac-42d1-a886-de14b49831fa.jpg',
+      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin--collection-72--perianth--fields--jackets--styled.jpg?v=1772746208',
       width: 800,
       height: 1200,
     },
@@ -20,7 +20,7 @@ const SUGGESTED_CONTENT = [
     image: {
       id: 'not-found-school',
       altText: 'Chalkboard with hand-sewn instructions.',
-      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/the-school-of-making--chalkboard--workshops--sewing--diy--event_fc6b3846-69e1-4f67-a273-76d97d58926c.jpg',
+      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/the-school-of-making--fabric-swatch--tony--couching--ochre-ochre--vert-full_2011a9f1-d030-403a-9b82-6eda29ca706d.jpg?v=1772746231',
       width: 800,
       height: 1200,
     },
@@ -31,7 +31,7 @@ const SUGGESTED_CONTENT = [
     image: {
       id: 'not-found-archives',
       altText: 'Archive imagery from Alabama Chanin.',
-      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin--photography-and-film--scouting-photos--vienna--1990-1999--photo-natalie-chanin_2350d68e-7e6e-4142-8f63-2ef4bcccf223.jpg',
+      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin--photography-and-film--scouting-photos--vienna--1990-1999--photo-natalie-chanin_87532d95-670a-48b7-bc6e-375046b0f717.jpg?v=1772746236',
       width: 800,
       height: 1200,
     },
@@ -42,7 +42,7 @@ const SUGGESTED_CONTENT = [
     image: {
       id: 'not-found-about',
       altText: 'Made in the USA stamp on a work bench.',
-      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin-founded--21-years-archive--rubber-stamps--made-in-the-usa-stamp--vert.jpg',
+      url: 'https://cdn.shopify.com/s/files/1/0411/9864/9508/files/alabama-chanin--rubber-stamp--made-in-the-usa--organic-cotton-fashion--bw-vert.jpg?v=1772746239',
       width: 800,
       height: 1200,
     },
