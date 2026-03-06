@@ -148,7 +148,8 @@ export default function Article() {
       {blogHandle == 'the-journal' && (
         <h1 className="text-left txt-title-caps font-book text-[1.9rem] tracking-normal mb-1">
           <div className="text-[9px] tracking-normal font-light mb-3 antialiased">
-            {publishedDate} &middot; {author?.name}
+            {publishedDate}
+            {/* &middot; {author?.name} */}
           </div>
           <span className="text-[1.9rem] leading-[2.6rem] mb-2 inline-block">
             {title}
