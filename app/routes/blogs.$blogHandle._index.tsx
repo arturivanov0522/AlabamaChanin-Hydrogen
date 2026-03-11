@@ -40,9 +40,16 @@ async function loadCriticalData({
     throw new Response(`blog not found`, {status: 404});
   }
 
+  const searchParams = new URL(request.url).searchParams;
+  const tag = searchParams.get('tag');
+  const query = tag ? `tag:"${tag.replace(/"/g, '\\"')}"` : undefined;
+
   // Build variables for the blog query
   const variables = {
     blogHandle: params.blogHandle,
+    query,
+    sortKey: query ? undefined : 'PUBLISHED_AT',
+    reverse: query ? undefined : true,
     ...paginationVariables,
   };
   const [{blog}] = await Promise.all([
@@ -91,9 +98,6 @@ export default function Blog() {
   const {articles} = blog;
   const [searchParams] = useSearchParams();
   const tag = searchParams.get('tag');
-  const filteredArticles = tag
-    ? articles.nodes.filter((article) => article.tags?.includes(tag))
-    : [];
 
   return (
     <div className="blog wrapper sm:px-[20px]">
@@ -145,14 +149,8 @@ export default function Blog() {
       )}
 
       <div className="blog-grid">
-        {tag ? (
-          filteredArticles.length > 0 ? (
-            filteredArticles.map((article) => (
-              <ArticleItem article={article} key={article.id} loading="lazy" />
-            ))
-          ) : (
-            <p className="mt-16 text-center">No articles with tag {tag}</p>
-          )
+        {tag && articles.nodes.length === 0 ? (
+          <p className="mt-16 text-center">No articles with tag {tag}</p>
         ) : (
           <PaginatedResourceSection
             connection={articles}
@@ -232,6 +230,9 @@ const BLOGS_QUERY = `#graphql
   query Blog(
     $language: LanguageCode
     $blogHandle: String!
+    $query: String
+    $sortKey: ArticleSortKeys
+    $reverse: Boolean
     $first: Int
     $last: Int
     $startCursor: String
@@ -256,12 +257,13 @@ const BLOGS_QUERY = `#graphql
         }
       }
       articles(
+        query: $query,
+        sortKey: $sortKey,
+        reverse: $reverse,
         first: $first,
         last: $last,
         before: $startCursor,
-        after: $endCursor,
-        sortKey: PUBLISHED_AT,
-        reverse: true
+        after: $endCursor
       ) {
         nodes {
           ...ArticleItem
