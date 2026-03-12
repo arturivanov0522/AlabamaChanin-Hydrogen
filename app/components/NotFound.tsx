@@ -5,7 +5,7 @@ import {SearchForm} from '~/components/SearchForm';
 const SUGGESTED_CONTENT = [
   {
     title: 'Alabama Chanin Collection',
-    href: '/collections/all',
+    href: '/collections/collection',
     image: {
       id: 'not-found-collections',
       altText: 'Garment from the Alabama Chanin collection.',
@@ -16,7 +16,7 @@ const SUGGESTED_CONTENT = [
   },
   {
     title: 'The School of Making',
-    href: '/pages/the-school-of-making',
+    href: '/pages/about-the-school-of-making',
     image: {
       id: 'not-found-school',
       altText: 'Chalkboard with hand-sewn instructions.',
@@ -27,7 +27,7 @@ const SUGGESTED_CONTENT = [
   },
   {
     title: 'Archives',
-    href: '/blogs/journal/tagged/archives',
+    href: '/blogs/the-archives',
     image: {
       id: 'not-found-archives',
       altText: 'Archive imagery from Alabama Chanin.',
@@ -38,7 +38,7 @@ const SUGGESTED_CONTENT = [
   },
   {
     title: 'Learn More About Us',
-    href: '/pages/about',
+    href: '/pages/mission',
     image: {
       id: 'not-found-about',
       altText: 'Made in the USA stamp on a work bench.',
