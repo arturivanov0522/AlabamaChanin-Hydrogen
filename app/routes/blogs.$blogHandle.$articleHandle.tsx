@@ -3,6 +3,7 @@ import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   useLoaderData,
   type MetaFunction,
+  redirect,
   Link,
   isRouteErrorResponse,
   useRouteError,
@@ -31,7 +32,11 @@ export async function loader(args: LoaderFunctionArgs) {
  * Load data necessary for rendering content above the fold. This is the critical data
  * needed to render the page. If it's unavailable, the whole page should 400 or 500 error.
  */
-async function loadCriticalData({context, params}: LoaderFunctionArgs) {
+async function loadCriticalData({
+  context,
+  params,
+  request,
+}: LoaderFunctionArgs) {
   const {blogHandle, articleHandle} = params;
 
   if (!articleHandle || !blogHandle) {
@@ -46,6 +51,16 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
   ]);
 
   if (!blog?.articleByHandle) {
+    const url = new URL(request.url);
+    const isPreview =
+      url.searchParams.has('preview_key') ||
+      url.searchParams.has('_fd') ||
+      url.searchParams.has('pb');
+
+    if (!isPreview) {
+      throw redirect('/');
+    }
+
     throw new Response(null, {status: 404});
   }
 
