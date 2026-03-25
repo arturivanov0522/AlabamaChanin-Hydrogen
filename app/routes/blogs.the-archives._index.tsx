@@ -295,7 +295,7 @@ function ArticleItem({
 
 // NOTE: https://shopify.dev/docs/api/storefront/latest/objects/blog
 const BLOGS_QUERY = `#graphql
-  query Blog(
+  query BlogTheArchives(
     $language: LanguageCode
     $blogHandle: String!
     $first: Int
@@ -320,6 +320,7 @@ const BLOGS_QUERY = `#graphql
         }
       }
       articles(
+        query: "tag_not:hidden",
         first: $first,
         after: $after,
         sortKey: PUBLISHED_AT,

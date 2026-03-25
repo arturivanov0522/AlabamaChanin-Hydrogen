@@ -12,9 +12,17 @@ import {Share} from '~/components/Share';
 import {IconArrow} from '~/assets/icons';
 import {Carousel} from '~/components/Carousel';
 import {NotFoundPage} from '~/components/NotFound';
+import {articleHasHiddenTag} from '~/lib/utils';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
-  return [{title: `Alabama Chanin | ${data?.article.title ?? ''} article`}];
+  const title = `Alabama Chanin | ${data?.article.title ?? ''} article`;
+  if (data?.article && articleHasHiddenTag(data.article.tags)) {
+    return [
+      {title},
+      {name: 'robots', content: 'noindex, nofollow'},
+    ];
+  }
+  return [{title}];
 };
 
 export async function loader(args: LoaderFunctionArgs) {
@@ -53,9 +61,22 @@ async function loadCriticalData({context, params}: LoaderFunctionArgs) {
 
   const article = blog.articleByHandle;
   const articles = blog.articles.nodes;
-  const index = articles.findIndex((a: any) => a.handle === articleHandle);
-  const prevArticle = index > 0 ? articles[index - 1] : null;
-  const nextArticle = index < articles.length - 1 ? articles[index + 1] : null;
+  const currentIndex = articles.findIndex((a) => a.handle === articleHandle);
+
+  let prevArticle: (typeof articles)[number] | null = null;
+  for (let i = currentIndex - 1; i >= 0; i--) {
+    if (!articleHasHiddenTag(articles[i]?.tags)) {
+      prevArticle = articles[i]!;
+      break;
+    }
+  }
+  let nextArticle: (typeof articles)[number] | null = null;
+  for (let i = currentIndex + 1; i < articles.length; i++) {
+    if (!articleHasHiddenTag(articles[i]?.tags)) {
+      nextArticle = articles[i]!;
+      break;
+    }
+  }
 
   return {article, prevArticle, nextArticle, blogHandle, blogTitle: blog.title};
 }
@@ -202,6 +223,7 @@ const ARTICLE_QUERY = `#graphql
         title
         contentHtml
         publishedAt
+        tags
         author: authorV2 {
           name
         }
@@ -254,6 +276,7 @@ const ARTICLE_QUERY = `#graphql
         nodes {
           handle
           title
+          tags
         }
       }
     }

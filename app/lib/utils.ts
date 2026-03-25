@@ -1,3 +1,10 @@
+/** Shopify article tag used to omit posts from blog listings while keeping direct URLs working. */
+export function articleHasHiddenTag(
+  tags: string[] | null | undefined,
+): boolean {
+  return (tags ?? []).some((t) => t.toLowerCase() === 'hidden');
+}
+
 export function normalizeFields(
   fields: Array<{key: string; value: string; reference?: any}>,
 ) {

@@ -33,7 +33,10 @@ export type ArticleQuery = {
   blog?: StorefrontAPI.Maybe<
     Pick<StorefrontAPI.Blog, 'title'> & {
       articleByHandle?: StorefrontAPI.Maybe<
-        Pick<StorefrontAPI.Article, 'title' | 'contentHtml' | 'publishedAt'> & {
+        Pick<
+          StorefrontAPI.Article,
+          'title' | 'contentHtml' | 'publishedAt' | 'tags'
+        > & {
           author?: StorefrontAPI.Maybe<
             Pick<StorefrontAPI.ArticleAuthor, 'name'>
           >;
@@ -48,7 +51,9 @@ export type ArticleQuery = {
           >;
         }
       >;
-      articles: {nodes: Array<Pick<StorefrontAPI.Article, 'handle' | 'title'>>};
+      articles: {
+        nodes: Array<Pick<StorefrontAPI.Article, 'handle' | 'title' | 'tags'>>;
+      };
     }
   >;
 };
@@ -1235,7 +1240,7 @@ interface GeneratedQueryTypes {
     return: StoreRobotsQuery;
     variables: StoreRobotsQueryVariables;
   };
-  '#graphql\n  query Article(\n    $articleHandle: String!\n    $blogHandle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(language: $language, country: $country) {\n    blog(handle: $blogHandle) {\n      title\n      articleByHandle(handle: $articleHandle) {\n        title\n        contentHtml\n        publishedAt\n        author: authorV2 {\n          name\n        }\n        image {\n          id\n          altText\n          url\n          width\n          height\n        }\n        seo {\n          description\n          title\n        }\n      }\n      articles(first: 100) {\n        nodes {\n          handle\n          title\n        }\n      }\n    }\n  }\n': {
+  '#graphql\n  query Article(\n    $articleHandle: String!\n    $blogHandle: String!\n    $country: CountryCode\n    $language: LanguageCode\n  ) @inContext(language: $language, country: $country) {\n    blog(handle: $blogHandle) {\n      title\n      articleByHandle(handle: $articleHandle) {\n        title\n        contentHtml\n        publishedAt\n        tags\n        author: authorV2 {\n          name\n        }\n        image {\n          id\n          altText\n          url\n          width\n          height\n        }\n        seo {\n          description\n          title\n        }\n      }\n      articles(first: 100) {\n        nodes {\n          handle\n          title\n          tags\n        }\n      }\n    }\n  }\n': {
     return: ArticleQuery;
     variables: ArticleQueryVariables;
   };
