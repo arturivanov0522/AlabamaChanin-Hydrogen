@@ -41,15 +41,19 @@ async function loadCriticalData({
   }
 
   const searchParams = new URL(request.url).searchParams;
-  const tag = searchParams.get('tag');
-  const query = tag ? `tag:"${tag.replace(/"/g, '\\"')}"` : undefined;
+  const userTag = searchParams.get('tag');
+  const queryParts = ['tag_not:hidden'];
+  if (userTag) {
+    queryParts.unshift(`tag:"${userTag.replace(/"/g, '\\"')}"`);
+  }
+  const query = queryParts.join(' ');
 
   // Build variables for the blog query
   const variables = {
     blogHandle: params.blogHandle,
     query,
-    sortKey: query ? undefined : 'PUBLISHED_AT',
-    reverse: query ? undefined : true,
+    sortKey: userTag ? undefined : 'PUBLISHED_AT',
+    reverse: userTag ? undefined : true,
     ...paginationVariables,
   };
   const [{blog}] = await Promise.all([
@@ -63,7 +67,7 @@ async function loadCriticalData({
   // Extract all unique tags from the returned articles for fallback menu
   const tags = Array.from(
     new Set(blog.articles.nodes.flatMap((node) => node.tags || [])),
-  );
+  ).filter((t) => t.toLowerCase() !== 'hidden');
 
   // Attempt to load a Shopify menu matching this blog handle
   // Ensure we supply the required language variable for the menu query
