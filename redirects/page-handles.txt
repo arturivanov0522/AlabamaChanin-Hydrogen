@@ -14,6 +14,7 @@ host-a-party
 journal
 terms
 mission
+new-birmingham-location
 press
 project-threadaways
 project-threadways

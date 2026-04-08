@@ -32,9 +32,11 @@ function extractMedia(fields: any[]): any[] {
 export function PageSections({
   sections,
   page,
+  pageHandle,
 }: {
   sections: any[];
   page: string;
+  pageHandle?: string;
 }) {
   return (
     <>
@@ -94,6 +96,7 @@ export function PageSections({
               <TwoBlockContent
                 key={idx}
                 page={page}
+                pageHandle={pageHandle}
                 handle={section.handle}
                 block1={fieldMap.block_1}
                 block2={fieldMap.block_2}

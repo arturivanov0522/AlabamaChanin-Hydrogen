@@ -7,6 +7,8 @@ import {IconArrow} from '~/assets/icons';
 /**
  * Renders two blocks of rich text side by side.
  */
+const BIRMINGHAM_PAGE_HANDLE = 'new-birmingham-location';
+
 export function TwoBlockContent({
   block1,
   block1Images,
@@ -14,7 +16,11 @@ export function TwoBlockContent({
   page,
   handle,
   url,
+  pageHandle,
 }: TwoBlockContentProps) {
+  const pageStyleKey =
+    pageHandle === BIRMINGHAM_PAGE_HANDLE ? 'The Factory' : page;
+
   let pageSpecificContainerClasses = '';
   let pageSpecificLeftColumnClasses = '';
   let pageSpecificLeftTextColumnClasses = '';
@@ -33,7 +39,7 @@ export function TwoBlockContent({
   const headingClasses =
     'mt-12 mb-10 md:mb-4 text-[1.1em] leading-[1.6em] tracking-wide md:txt-lg xl:text-[3rem] xl:leading-[4rem]';
 
-  switch (page) {
+  switch (pageStyleKey) {
     case 'About Alabama Chanin':
       pageSpecificHeadingClasses =
         'xl:text-[3rem] xl:leading-[4rem] !font-roman px-[9%] sm:px-[0] mb-32 sm:text-[1.2rem] sm:!leading-[3.2rem]';
@@ -120,7 +126,7 @@ export function TwoBlockContent({
             <div
               className={`
                 ${page == 'Project Threadways' ? 'hidden sm:block' : ''}  
-                ${page == 'The Factory' ? 'sm:max-w-none' : ''}   
+                ${pageStyleKey == 'The Factory' ? 'sm:max-w-none' : ''}   
                 sm:max-w-[475px] sm:mx-auto`}
             >
               {block1Images?.map((media, idx) => {

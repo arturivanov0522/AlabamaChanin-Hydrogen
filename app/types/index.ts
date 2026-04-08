@@ -97,6 +97,8 @@ export interface TwoBlockContentProps {
   page: string;
   handle: string;
   url?: string;
+  /** Shopify page handle; used to mirror layout (e.g. Birmingham → Factory). */
+  pageHandle?: string;
 }
 
 export interface GridSimpleItem {
