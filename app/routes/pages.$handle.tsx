@@ -26,6 +26,7 @@ export type PageLoaderData = {
       };
     } | null;
   };
+  pageHandle: string;
 };
 
 export async function loader({
@@ -45,15 +46,19 @@ export async function loader({
   );
   const page = pageData.page;
   if (!page) throw new Response('Not Found', {status: 404});
-  return {page};
+  return {page, pageHandle: params.handle};
 }
 
 export default function Page() {
-  const {page} = useLoaderData<PageLoaderData>();
+  const {page, pageHandle} = useLoaderData<PageLoaderData>();
   const sections = page.metafield?.references.nodes ?? [];
   return (
     <div className="page">
-      <PageSections sections={sections} page={page.title} />
+      <PageSections
+        sections={sections}
+        page={page.title}
+        pageHandle={pageHandle}
+      />
     </div>
   );
 }
