@@ -54,7 +54,7 @@ export ALLOWED_HOSTS="host1.ngrok-free.dev,host2.ngrok-free.dev"
 npm run dev
 ```
 
-staging environment added
+Staging environment added 
 
 ## Setup for using Customer Account API (`/account` section)
 
