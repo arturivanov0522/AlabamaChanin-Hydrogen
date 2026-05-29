@@ -63,8 +63,7 @@ export function Carousel({
           items={items}
           config={{
             centeredSlides: true,
-            loop: false,
-            rewind: enableRewind,
+            loop: enableRewind,
             watchOverflow: true,
             pagination: {
               el: '.swiper-pagination',

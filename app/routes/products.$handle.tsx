@@ -269,8 +269,7 @@ export default function Product() {
             items={mobileGallerySlides}
             config={{
               centeredSlides: true,
-              loop: false,
-              rewind: mobileGallerySlides.length > 1,
+              loop: mobileGallerySlides.length > 1,
               watchOverflow: true,
               preventClicks: false,
               preventClicksPropagation: false,
