@@ -35,33 +35,8 @@ export function Carousel({
     return null;
   }
 
-  const hasLoopDuplicates =
-    loop &&
-    items.length % 2 === 0 &&
-    items.length <= 4 &&
-    items.length > 0 &&
-    items
-      .slice(0, items.length / 2)
-      .every(
-        (item, idx) => item.title === items[items.length / 2 + idx]?.title,
-      );
-
-  const baseItems = hasLoopDuplicates
-    ? items.slice(0, items.length / 2)
-    : items;
-
-  const MIN_LOOP_SLIDES = 4;
-  const originalLength = baseItems.length;
-  // Swiper loop mode needs more slides than we sometimes receive, so we pad duplicates when needed
-  const shouldPadSlides = loop && originalLength < MIN_LOOP_SLIDES;
-  const swiperItems =
-    shouldPadSlides && originalLength > 0
-      ? Array.from({
-          length: Math.ceil(MIN_LOOP_SLIDES / originalLength),
-        }).flatMap(() => baseItems)
-      : baseItems;
-
-  const enableLoop = loop && originalLength > 1;
+  const originalLength = items.length;
+  const enableRewind = loop && originalLength > 1;
   const arrowClasses = `hidden cursor-pointer lg:items-center lg:justify-center lg:flex absolute top-0 z-1`;
 
   return (
@@ -85,10 +60,10 @@ export function Carousel({
         `}
       >
         <Swiper
-          items={swiperItems}
+          items={items}
           config={{
             centeredSlides: true,
-            loop: enableLoop,
+            loop: enableRewind,
             watchOverflow: true,
             pagination: {
               el: '.swiper-pagination',

@@ -5,8 +5,8 @@ import {
   useEffect,
   useState,
 } from 'react';
-import {useLocation} from 'react-router';
-import {IconClose} from '~/assets/icons';
+import {NavLink, useLocation} from 'react-router';
+import {IconClose, Wheel} from '~/assets/icons';
 import classNames from 'classnames';
 
 type AsideType = 'search' | 'cart' | 'mobile' | 'closed';
@@ -35,7 +35,7 @@ export function Aside({
   children?: React.ReactNode;
   type: AsideType;
   heading: React.ReactNode;
-  classes: string;
+  classes?: string;
 }) {
   const {type: activeType, close} = useAside();
   const expanded = type === activeType;
@@ -57,6 +57,15 @@ export function Aside({
     return () => abortController.abort();
   }, [close, expanded]);
 
+  useEffect(() => {
+    if (!expanded) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [expanded]);
+
   return (
     <div
       aria-modal
@@ -72,9 +81,9 @@ export function Aside({
             'lg:max-w-[680px]',
             'xl:max-w-[970px]',
             type === 'mobile'
-              ? 'from-left md:max-w-[380px]'
+              ? 'from-left flex flex-col h-[100dvh] max-h-[100dvh] md:max-w-[380px]'
               : 'from-right md:max-w-[1024px]',
-            `${classes}`,
+            classes,
           )}
         >
           {type === 'search' ? (
@@ -90,16 +99,33 @@ export function Aside({
             </button>
           ) : (
             <header
-              className={`relative wrapper flex items-center justify-between ${type == 'cart' ? 'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]' : ''}`}
+              className={classNames(
+                'relative shrink-0 wrapper flex items-center justify-between w-full',
+                type === 'cart' &&
+                  'border-b border-secondary cart-header py-[15px] md:py-[18px] lg:py-[23px] !h-auto px-[18px] md:px-[20px] lg:px-[34px]',
+                type === 'mobile' &&
+                  'justify-center border-b border-secondary h-16 px-5',
+              )}
             >
-              {type == 'cart' && (
+              {type === 'cart' && (
                 <h3 className="leading-normal text-[1.7rem] md:text-[2.5rem] tracking-[.02em] lg:text-[3.6rem] md:leading-normal relative top-[4px]">
                   {heading}
                 </h3>
               )}
-              {type == 'cart' ? (
+              {type === 'mobile' && (
+                <NavLink
+                  to="/"
+                  prefetch="intent"
+                  className="flex items-center"
+                  aria-label="Home"
+                  onClick={close}
+                >
+                  <Wheel className="h-[52px] w-[80px] p-[6px]" />
+                </NavLink>
+              )}
+              {type === 'cart' ? (
                 <button
-                  className={`cursor-pointer close reset absolute right-[18px] md:right-[18px] lg:right-[35px] top-[50%] translate-y-[-50%]`}
+                  className="cursor-pointer close reset absolute right-[18px] md:right-[18px] lg:right-[35px] top-[50%] translate-y-[-50%]"
                   onClick={close}
                   aria-label="Close"
                 >
@@ -110,7 +136,12 @@ export function Aside({
                 </button>
               ) : (
                 <button
-                  className={`close reset absolute ${type == 'mobile' ? 'left-[21px] bottom-[2px]' : 'right-[18px] top-[15px]'}`}
+                  className={classNames(
+                    'close reset absolute',
+                    type === 'mobile'
+                      ? 'right-[18px] top-1/2 -translate-y-1/2'
+                      : 'right-[18px] top-[15px]',
+                  )}
                   onClick={close}
                   aria-label="Close"
                 >
@@ -122,7 +153,13 @@ export function Aside({
               )}
             </header>
           )}
-          <main>{children}</main>
+          <main
+            className={classNames(
+              type === 'mobile' && 'flex min-h-0 flex-1 flex-col overflow-hidden',
+            )}
+          >
+            {children}
+          </main>
         </aside>
       </Aside.Provider>
     </div>

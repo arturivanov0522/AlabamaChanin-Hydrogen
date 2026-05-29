@@ -171,7 +171,7 @@ export function HeaderMenu({
     setExpandedIds((prev) => ({...prev, [id]: !prev[id]}));
   };
 
-  return (
+  const mobileMenuContent = (
     <>
       <nav
         className={classNames(
@@ -182,9 +182,10 @@ export function HeaderMenu({
           'text-[1.1rem]',
           'tracking-[1.5px]',
           'uppercase',
-          'bg-white lg+1:bg-transparent scrollable',
+          'bg-white lg+1:bg-transparent',
           viewport === 'desktop' && 'hidden',
-          viewport === 'mobile' && 'px-8 pt-8 pb-16',
+          viewport === 'mobile' &&
+            'min-h-0 flex-1 overflow-y-auto overscroll-y-contain px-8 pt-8 pb-8',
         )}
         role="navigation"
       >
@@ -325,7 +326,7 @@ export function HeaderMenu({
 
       {viewport === 'mobile' && (
         <div
-          className={`block flex-1 lg+1:hidden px-10 pt-[47px] sm:pr-5 pb-10 lg+1:p-0 bg-secondary text-11px leading-normal font-secondary`}
+          className="block shrink-0 px-10 pt-6 sm:pr-5 pb-10 bg-secondary text-11px leading-normal font-secondary lg+1:hidden lg+1:p-0"
         >
           <p
             className={classNames(
@@ -369,6 +370,16 @@ export function HeaderMenu({
       )}
     </>
   );
+
+  if (viewport === 'mobile') {
+    return (
+      <div className="flex min-h-0 flex-1 flex-col overflow-hidden">
+        {mobileMenuContent}
+      </div>
+    );
+  }
+
+  return mobileMenuContent;
 }
 
 function HeaderCtas({

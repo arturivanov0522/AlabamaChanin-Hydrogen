@@ -71,11 +71,19 @@ export function ProductExtras() {
   const ProductCardSimple = ({p}: {p: any}) => {
     const imageData = p.featuredImage ?? p.images?.nodes?.[0];
     return (
-      <Link to={`/products/${p.handle}`} className="block max-w-[340px] w-full">
+      <Link
+        to={`/products/${p.handle}`}
+        className="block min-w-0 w-full max-w-full sm:max-w-[340px]"
+      >
         {imageData ? (
-          <Image data={imageData} width={400} className="w-full" />
+          <Image
+            data={imageData}
+            width={400}
+            sizes="(min-width: 1024px) 200px, 42vw"
+            className="w-full h-auto object-cover"
+          />
         ) : (
-          <div className="flex items-center justify-center w-48 h-48 bg-gray-100">
+          <div className="flex items-center justify-center w-full aspect-square bg-gray-100">
             <span className="text-gray-500 txt-sm">No image available</span>
           </div>
         )}
@@ -91,8 +99,11 @@ export function ProductExtras() {
   };
 
   const buttonClasses = 'txt-title-caps tracking-[.16em] cursor-pointer';
-  const tabClasses =
-    'grid grid-cols-2 gap-x-8 gap-y-8 sm:grid-cols-3 sm:max-w-[88%] lg:max-w-[48%] mx-auto';
+  const getTabGridClass = (count: number) => {
+    const cols =
+      count >= 3 ? 'grid-cols-3' : count === 2 ? 'grid-cols-2' : 'grid-cols-1';
+    return `grid ${cols} gap-x-2 gap-y-8 min-w-0 sm:gap-x-8 sm:max-w-[88%] lg:max-w-[48%] mx-auto`;
+  };
 
   return (
     <section className="mb-2 mt-30 lg:mt-16 md:my-32 wrapper">
@@ -124,21 +135,21 @@ export function ProductExtras() {
       </div>
       <div className="my-8">
         {activeTab === 'related' && relatedProducts.length > 0 && (
-          <div className={tabClasses}>
+          <div className={getTabGridClass(relatedProducts.length)}>
             {relatedProducts.map((p: any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'recent' && recentProducts.length > 0 && (
-          <div className={tabClasses}>
+          <div className={getTabGridClass(recentProducts.length)}>
             {recentProducts.map((p: any) => (
-              <ProductCardSimple key={p.id} p={p} />
+              <ProductCardSimple key={p.id ?? p.handle} p={p} />
             ))}
           </div>
         )}
         {activeTab === 'material' && materialProducts.length > 0 && (
-          <div className={tabClasses}>
+          <div className={getTabGridClass(materialProducts.length)}>
             {materialProducts.map((p: any) => (
               <ProductCardSimple key={p.id} p={p} />
             ))}
