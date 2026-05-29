@@ -1,3 +1,8 @@
+@import 'swiper/css';
+@import 'swiper/css/navigation';
+@import 'swiper/css/pagination';
+@import 'swiper/css/scrollbar';
+
 :root {
   --aside-width: 400px;
   --aside-width: 970px;
@@ -34,7 +39,7 @@ h6 a::after {
 
 /*
 * --------------------------------------------------
-* Image Zoom Functionality - Large screens only
+* Image Zoom Functionality
 * --------------------------------------------------
 */
 .zoom-cursor {
