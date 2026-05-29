@@ -1,5 +1,3 @@
-// TODO: add zoom
-
 import {type LoaderFunctionArgs} from '@shopify/remix-oxygen';
 import {
   Link,
@@ -32,12 +30,8 @@ import {ProductExtras} from '~/components/ProductExtras';
 import {Carousel} from '~/components/Carousel';
 import {TwoBlockContent} from '~/components/TwoBlockContent';
 import {Modal} from '~/components/Modal';
-import {useEffect, useState} from 'react';
+import {useEffect, useMemo, useState} from 'react';
 import Swiper from '../components/Swiper';
-import zoomInCursor from '~/assets/zoom-in.png';
-import zoomInCursor2x from '~/assets/zoom-in@2x.png';
-import zoomOutCursor from '~/assets/zoom-out.png';
-import zoomOutCursor2x from '~/assets/zoom-out@2x.png';
 
 export const meta: MetaFunction<typeof loader> = ({data}) => {
   // TODO: change
@@ -139,12 +133,6 @@ export default function Product() {
   const sizeGuideHtml =
     sizeGuideObj?.fields?.find((f: any) => f.key === 'html')?.value || '';
 
-  // If there are fewer than 3 items, duplicate them for a continuous loop
-  const carouselDisplayItems =
-    carouselItems.length > 0 && carouselItems.length < 3
-      ? [...carouselItems, ...carouselItems]
-      : carouselItems;
-
   // Access global settings loaded at the root
   const {globalSettings} = useRouteLoaderData<RootLoader>('root');
 
@@ -160,6 +148,17 @@ export default function Product() {
         !img.altText?.toLowerCase().includes('double') &&
         img.id !== selectedVariant?.image?.id,
     ) || [];
+
+  const mobileGallerySlides = useMemo(() => {
+    const variantImage = selectedVariant?.image;
+    if (!variantImage?.url) {
+      return galleryImages;
+    }
+    if (galleryImages.some((img: {id?: string}) => img.id === variantImage.id)) {
+      return galleryImages;
+    }
+    return [variantImage, ...galleryImages];
+  }, [galleryImages, selectedVariant?.image]);
 
   // Sets the search param to the selected variant without navigation
   // only when no search params are set in the url
@@ -199,6 +198,20 @@ export default function Product() {
   const handleZoomClose = () => {
     setZoomedImage(null);
   };
+
+  useEffect(() => {
+    if (!zoomedImage) return;
+
+    const mediaQuery = window.matchMedia('(max-width: 1023px)');
+    if (!mediaQuery.matches) return;
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = previousOverflow;
+    };
+  }, [zoomedImage]);
 
   // On mount, update localStorage and pull recently viewed
   useEffect(() => {
@@ -250,13 +263,16 @@ export default function Product() {
   return (
     <>
       <div className="lg:hidden">
-        {galleryImages?.length > 0 && (
+        {mobileGallerySlides.length > 0 && (
           <Swiper
-            items={galleryImages}
-            extraImage={selectedVariant?.image}
+            key={selectedVariant?.id ?? product.id}
+            items={mobileGallerySlides}
             config={{
               centeredSlides: true,
-              loop: true,
+              loop: mobileGallerySlides.length > 1,
+              watchOverflow: true,
+              preventClicks: false,
+              preventClicksPropagation: false,
               pagination: {
                 el: '.swiper-pagination-pdp',
                 clickable: true,
@@ -264,10 +280,10 @@ export default function Product() {
               breakpoints: {
                 0: {
                   spaceBetween: 20,
-                  slidesPerView: 1.5, // For mobile screens
+                  slidesPerView: 1.5,
                 },
                 768: {
-                  slidesPerView: 1.75, // For tablets and up
+                  slidesPerView: 1.75,
                   spaceBetween: 120,
                 },
               },
@@ -276,7 +292,7 @@ export default function Product() {
               <div key={idx}>
                 {item.url && (
                   <button
-                    className="w-full p-0 bg-transparent border-none zoom-cursor"
+                    className="w-full p-0 bg-transparent border-none zoom-cursor touch-manipulation"
                     onClick={() => handleImageClick(item.url)}
                     type="button"
                   >
@@ -295,6 +311,21 @@ export default function Product() {
         )}
         <div className="mt-4 swiper-pagination-pdp" />
       </div>
+
+      {zoomedImage && (
+        <button
+          className="fixed inset-0 z-[1000] flex items-start justify-center p-0 border-none bg-white/95 lg:hidden"
+          onClick={handleZoomClose}
+          type="button"
+          aria-label="Close zoom view"
+        >
+          <img
+            src={zoomedImage}
+            alt="Product detail view"
+            className="w-full h-auto object-contain"
+          />
+        </button>
+      )}
 
       <div className="flex flex-col product wrapper lg:flex-row px-[20px]">
         <div className="hidden relative lg:flex flex-col justify-center w-full pb-16 product-media lg:flex-row lg:w-[73%] xl:w-[80%]">
@@ -514,10 +545,10 @@ export default function Product() {
         />
       )}
 
-      {carouselDisplayItems.length > 0 && (
+      {carouselItems.length > 0 && (
         <Carousel
           title={carouselTitle}
-          items={carouselDisplayItems}
+          items={carouselItems}
           loop={true}
           useArrows={true}
           type={'pdp'}

@@ -1,10 +1,6 @@
 import React from 'react';
-import {Navigation, Pagination, Scrollbar, A11y} from 'swiper/modules';
+import {Navigation, Pagination, Scrollbar, A11y} from 'swiper';
 import {Swiper, SwiperSlide, SwiperProps} from 'swiper/react';
-import 'swiper/css';
-import 'swiper/css/navigation';
-import 'swiper/css/pagination';
-import 'swiper/css/scrollbar';
 
 export interface DynamicSwiperProps<T> {
   items: T[];
@@ -19,12 +15,20 @@ export default function DynamicSwiper<T>({
   renderSlide,
   extraImage,
 }: DynamicSwiperProps<T>) {
+  const slides = extraImage ? [extraImage, ...items] : items;
+  const slideCount = slides.length;
+  const enableLoop = config.loop === true && slideCount > 1;
+  const enableRewind = config.rewind === true && slideCount > 1;
+
   return (
-    <Swiper modules={[Navigation, Pagination, Scrollbar, A11y]} {...config}>
-      {extraImage && (
-        <SwiperSlide key={99}>{renderSlide(extraImage, 99)}</SwiperSlide>
-      )}
-      {items.map((item, index) => (
+    <Swiper
+      modules={[Navigation, Pagination, Scrollbar, A11y]}
+      watchOverflow
+      {...config}
+      loop={enableLoop}
+      rewind={enableRewind}
+    >
+      {slides.map((item, index) => (
         <SwiperSlide key={index}>{renderSlide(item, index)}</SwiperSlide>
       ))}
     </Swiper>
