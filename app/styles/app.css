@@ -576,6 +576,7 @@ button.reset:hover:not(:has(> *)) {
 
 .pdp-carousel .swiper-slide {
   opacity: 0.3;
+  transition: .3s all;
 }
 
 .pdp-carousel .swiper-slide.swiper-slide-active {
