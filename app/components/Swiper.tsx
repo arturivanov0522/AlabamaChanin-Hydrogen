@@ -1,5 +1,5 @@
 import React from 'react';
-import {Navigation, Pagination, Scrollbar, A11y} from 'swiper/modules';
+import {Navigation, Pagination, Scrollbar, A11y} from 'swiper';
 import {Swiper, SwiperSlide, SwiperProps} from 'swiper/react';
 
 export interface DynamicSwiperProps<T> {
