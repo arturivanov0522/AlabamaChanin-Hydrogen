@@ -43,12 +43,31 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
   // Page View
   useEffect(() => {
     if (!containerId) return;
-    window.dataLayer.push({
+
+    const searchParams = new URLSearchParams(location.search);
+    const utmSource = searchParams.get('utm_source');
+    const utmMedium = searchParams.get('utm_medium');
+    const utmCampaign = searchParams.get('utm_campaign');
+    const utmId = searchParams.get('utm_id');
+    const utmTerm = searchParams.get('utm_term');
+    const kx = searchParams.get('_kx');
+
+    const pageViewData: any = {
       event: 'page_view',
       page_location: window.location.href,
       page_path: location.pathname,
       page_title: document.title,
-    });
+    };
+
+    // Add Klaviyo / UTM parameters if present
+    if (utmSource) pageViewData.campaign_source = utmSource;
+    if (utmMedium) pageViewData.campaign_medium = utmMedium;
+    if (utmCampaign) pageViewData.campaign_name = utmCampaign;
+    if (utmId) pageViewData.campaign_id = utmId;
+    if (utmTerm) pageViewData.campaign_term = utmTerm;
+    if (kx) pageViewData.klaviyo_profile_id = kx;
+
+    window.dataLayer.push(pageViewData);
   }, [location, containerId]);
 
   // Event Subscriptions
