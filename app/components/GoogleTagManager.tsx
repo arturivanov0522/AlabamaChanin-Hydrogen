@@ -50,7 +50,15 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
     const utmCampaign = searchParams.get('utm_campaign');
     const utmId = searchParams.get('utm_id');
     const utmTerm = searchParams.get('utm_term');
+    const utmContent = searchParams.get('utm_content');
     const kx = searchParams.get('_kx');
+    
+    // Additional common Klaviyo custom parameters
+    const flowId = searchParams.get('flow_id');
+    const messageId = searchParams.get('message_id');
+    const variationId = searchParams.get('variation_id');
+    const campaignId = searchParams.get('campaign_id');
+    const discount = searchParams.get('discount');
 
     const pageViewData: any = {
       event: 'page_view',
@@ -59,13 +67,21 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
       page_title: document.title,
     };
 
-    // Add Klaviyo / UTM parameters if present
+    // Add standard UTM parameters
     if (utmSource) pageViewData.campaign_source = utmSource;
     if (utmMedium) pageViewData.campaign_medium = utmMedium;
     if (utmCampaign) pageViewData.campaign_name = utmCampaign;
     if (utmId) pageViewData.campaign_id = utmId;
     if (utmTerm) pageViewData.campaign_term = utmTerm;
+    if (utmContent) pageViewData.campaign_content = utmContent;
+    
+    // Add Klaviyo specific parameters
     if (kx) pageViewData.klaviyo_profile_id = kx;
+    if (flowId) pageViewData.klaviyo_flow_id = flowId;
+    if (messageId) pageViewData.klaviyo_message_id = messageId;
+    if (variationId) pageViewData.klaviyo_variation_id = variationId;
+    if (campaignId && !utmId) pageViewData.campaign_id = campaignId; // Fallback if campaign_id is used instead of utm_id
+    if (discount) pageViewData.discount_code = discount;
 
     window.dataLayer.push(pageViewData);
   }, [location, containerId]);
