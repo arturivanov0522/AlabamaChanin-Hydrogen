@@ -46,7 +46,7 @@ export function ProductForm({
     }
   });
 
-  const attributes = [];
+  const attributes: {key: string; value: string}[] = [];
   if (preorderValue) {
     attributes.push({key: 'Shipping time', value: preorderValue});
   }

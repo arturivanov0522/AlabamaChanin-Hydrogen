@@ -53,6 +53,7 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
       'utm_term',
       'utm_content',
       'utm_id',
+      '_kx',
     ];
 
     utmKeys.forEach((key) => {
@@ -150,6 +151,7 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
         'utm_term',
         'utm_content',
         'utm_id',
+        '_kx',
       ];
 
       utmKeys.forEach((key) => {
