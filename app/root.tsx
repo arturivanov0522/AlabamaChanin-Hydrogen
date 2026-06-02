@@ -119,10 +119,26 @@ export async function loader(args: LoaderFunctionArgs) {
       )
     : {};
 
+  const url = new URL(args.request.url);
+  const customData: Record<string, any> = {};
+  
+  const utmSource = url.searchParams.get('utm_source');
+  const utmMedium = url.searchParams.get('utm_medium');
+  const utmCampaign = url.searchParams.get('utm_campaign');
+  const utmTerm = url.searchParams.get('utm_term');
+  const utmContent = url.searchParams.get('utm_content');
+
+  if (utmSource) customData.utm_source = utmSource.toLowerCase();
+  if (utmMedium) customData.utm_medium = utmMedium.toLowerCase();
+  if (utmCampaign) customData.utm_campaign = utmCampaign.toLowerCase();
+  if (utmTerm) customData.utm_term = utmTerm.toLowerCase();
+  if (utmContent) customData.utm_content = utmContent.toLowerCase();
+
   return {
     ...deferredData,
     ...criticalData,
     globalSettings,
+    customData,
     publicStoreDomain: args.context.env.PUBLIC_STORE_DOMAIN,
     publicGtmContainerId: args.context.env.PUBLIC_GTM_ID ?? null,
     shop: getShopAnalytics({
@@ -211,6 +227,7 @@ export default function App() {
       cart={data?.cart}
       shop={data?.shop}
       consent={data?.consent}
+      customData={data?.customData}
     >
       <GoogleTagManager containerId={data?.publicGtmContainerId ?? null} />
       <Outlet />
