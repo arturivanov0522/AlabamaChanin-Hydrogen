@@ -30,9 +30,30 @@ export async function action({request, context}: ActionFunctionArgs) {
   let result: CartQueryDataReturn;
 
   switch (action) {
-    case CartForm.ACTIONS.LinesAdd:
+    case CartForm.ACTIONS.LinesAdd: {
       result = await cart.addLines(inputs.lines);
+      
+      // Automatically attach UTM parameters to the cart as attributes
+      const session = context.session;
+      const utmSource = session.get('utm_source');
+      const utmMedium = session.get('utm_medium');
+      const utmCampaign = session.get('utm_campaign');
+      const utmTerm = session.get('utm_term');
+      const utmContent = session.get('utm_content');
+
+      if (utmSource || utmMedium || utmCampaign || utmTerm || utmContent) {
+        const attributes = [];
+        if (utmSource) attributes.push({key: 'utm_source', value: utmSource});
+        if (utmMedium) attributes.push({key: 'utm_medium', value: utmMedium});
+        if (utmCampaign) attributes.push({key: 'utm_campaign', value: utmCampaign});
+        if (utmTerm) attributes.push({key: 'utm_term', value: utmTerm});
+        if (utmContent) attributes.push({key: 'utm_content', value: utmContent});
+
+        // Update the cart with the UTM attributes
+        result = await cart.updateAttributes(attributes);
+      }
       break;
+    }
     case CartForm.ACTIONS.LinesUpdate:
       result = await cart.updateLines(inputs.lines);
       break;
