@@ -119,10 +119,44 @@ export async function loader(args: LoaderFunctionArgs) {
       )
     : {};
 
+  const url = new URL(args.request.url);
+  const session = args.context.session;
+  const customData: Record<string, any> = {};
+  
+  // 1. Extract UTMs from URL
+  const utmSource = url.searchParams.get('utm_source');
+  const utmMedium = url.searchParams.get('utm_medium');
+  const utmCampaign = url.searchParams.get('utm_campaign');
+  const utmTerm = url.searchParams.get('utm_term');
+  const utmContent = url.searchParams.get('utm_content');
+
+  // 2. If UTMs exist in URL, save them to the session so they persist across the entire site
+  if (utmSource || utmMedium || utmCampaign || utmTerm || utmContent) {
+    if (utmSource) session.set('utm_source', utmSource.toLowerCase());
+    if (utmMedium) session.set('utm_medium', utmMedium.toLowerCase());
+    if (utmCampaign) session.set('utm_campaign', utmCampaign.toLowerCase());
+    if (utmTerm) session.set('utm_term', utmTerm.toLowerCase());
+    if (utmContent) session.set('utm_content', utmContent.toLowerCase());
+  }
+
+  // 3. Populate customData from the session (this ensures UTMs are tracked internally on EVERY page/event)
+  const sessionUtmSource = session.get('utm_source');
+  const sessionUtmMedium = session.get('utm_medium');
+  const sessionUtmCampaign = session.get('utm_campaign');
+  const sessionUtmTerm = session.get('utm_term');
+  const sessionUtmContent = session.get('utm_content');
+
+  if (sessionUtmSource) customData.utm_source = sessionUtmSource;
+  if (sessionUtmMedium) customData.utm_medium = sessionUtmMedium;
+  if (sessionUtmCampaign) customData.utm_campaign = sessionUtmCampaign;
+  if (sessionUtmTerm) customData.utm_term = sessionUtmTerm;
+  if (sessionUtmContent) customData.utm_content = sessionUtmContent;
+
   return {
     ...deferredData,
     ...criticalData,
     globalSettings,
+    customData,
     publicStoreDomain: args.context.env.PUBLIC_STORE_DOMAIN,
     publicGtmContainerId: args.context.env.PUBLIC_GTM_ID ?? null,
     shop: getShopAnalytics({
@@ -211,6 +245,7 @@ export default function App() {
       cart={data?.cart}
       shop={data?.shop}
       consent={data?.consent}
+      customData={data?.customData}
     >
       <GoogleTagManager containerId={data?.publicGtmContainerId ?? null} />
       <Outlet />
