@@ -1,4 +1,4 @@
-import {Link, useNavigate} from 'react-router';
+import {Link, useNavigate, useLocation} from 'react-router';
 import {useState} from 'react';
 import {type MappedProductOptions} from '@shopify/hydrogen';
 import type {
@@ -20,11 +20,37 @@ export function ProductForm({
   product?: ProductFragment;
 }) {
   const navigate = useNavigate();
+  const location = useLocation();
   const {open} = useAside();
   const [quantity, setQuantity] = useState<number>(1);
   
   // Get preorder metafield value
   const preorderValue = product?.preorder?.value;
+
+  const searchParams = new URLSearchParams(location.search);
+  const utmAttributes: {key: string; value: string}[] = [];
+  const utmKeys = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_term',
+    'utm_content',
+    'utm_id',
+    '_kx',
+  ];
+  
+  utmKeys.forEach((key) => {
+    const value = searchParams.get(key);
+    if (value) {
+      utmAttributes.push({key: `_${key}`, value});
+    }
+  });
+
+  const attributes = [];
+  if (preorderValue) {
+    attributes.push({key: 'Shipping time', value: preorderValue});
+  }
+  attributes.push(...utmAttributes);
 
   return (
     <div className="product-form">
@@ -163,16 +189,7 @@ export function ProductForm({
                     merchandiseId: selectedVariant.id,
                     quantity,
                     selectedVariant,
-                    ...(preorderValue
-                      ? {
-                          attributes: [
-                            {
-                              key: 'Shipping time',
-                              value: preorderValue,
-                            },
-                          ],
-                        }
-                      : {}),
+                    ...(attributes.length > 0 ? {attributes} : {}),
                   },
                 ]
               : []

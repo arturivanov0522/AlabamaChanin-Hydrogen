@@ -43,11 +43,31 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
   // Page View
   useEffect(() => {
     if (!containerId) return;
+
+    const searchParams = new URLSearchParams(location.search);
+    const utms: Record<string, string> = {};
+    const utmKeys = [
+      'utm_source',
+      'utm_medium',
+      'utm_campaign',
+      'utm_term',
+      'utm_content',
+      'utm_id',
+    ];
+
+    utmKeys.forEach((key) => {
+      const value = searchParams.get(key);
+      if (value) {
+        utms[key] = value;
+      }
+    });
+
     window.dataLayer.push({
       event: 'page_view',
       page_location: window.location.href,
       page_path: location.pathname,
       page_title: document.title,
+      ...utms,
     });
   }, [location, containerId]);
 
@@ -121,8 +141,27 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
 
     // Add to Cart -> add_to_cart
     subscribe('product_added_to_cart', (data: any) => {
+      const searchParams = new URLSearchParams(window.location.search);
+      const utms: Record<string, string> = {};
+      const utmKeys = [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_term',
+        'utm_content',
+        'utm_id',
+      ];
+
+      utmKeys.forEach((key) => {
+        const value = searchParams.get(key);
+        if (value) {
+          utms[key] = value;
+        }
+      });
+
       window.dataLayer.push({
         event: 'add_to_cart',
+        ...utms,
         ecommerce: {
           currency: data.currencyCode || 'USD',
           value: data.merchandise?.price?.amount * data.quantity,
