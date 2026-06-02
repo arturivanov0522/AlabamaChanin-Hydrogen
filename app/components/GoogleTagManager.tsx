@@ -1,5 +1,6 @@
 import {useEffect} from 'react';
 import {useAnalytics} from '@shopify/hydrogen';
+import {useLocation} from 'react-router';
 
 declare global {
   interface Window {
@@ -9,6 +10,7 @@ declare global {
 
 export function GoogleTagManager({containerId}: {containerId: string | null}) {
   const {subscribe} = useAnalytics();
+  const location = useLocation();
 
   useEffect(() => {
     if (!containerId) return;
