@@ -1,6 +1,5 @@
 import {useEffect} from 'react';
 import {useAnalytics} from '@shopify/hydrogen';
-import {useLocation} from 'react-router';
 
 declare global {
   interface Window {
@@ -10,7 +9,6 @@ declare global {
 
 export function GoogleTagManager({containerId}: {containerId: string | null}) {
   const {subscribe} = useAnalytics();
-  const location = useLocation();
 
   useEffect(() => {
     if (!containerId) return;
@@ -40,55 +38,30 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
     }
   }, [containerId]);
 
-  // Page View
-  useEffect(() => {
-    if (!containerId) return;
-
-    const searchParams = new URLSearchParams(location.search);
-    const utmSource = searchParams.get('utm_source');
-    const utmMedium = searchParams.get('utm_medium');
-    const utmCampaign = searchParams.get('utm_campaign');
-    const utmId = searchParams.get('utm_id');
-    const utmTerm = searchParams.get('utm_term');
-    const utmContent = searchParams.get('utm_content');
-    const kx = searchParams.get('_kx');
-    
-    // Additional common Klaviyo custom parameters
-    const flowId = searchParams.get('flow_id');
-    const messageId = searchParams.get('message_id');
-    const variationId = searchParams.get('variation_id');
-    const campaignId = searchParams.get('campaign_id');
-    const discount = searchParams.get('discount');
-
-    const pageViewData: any = {
-      event: 'page_view',
-      page_location: window.location.href,
-      page_path: location.pathname,
-      page_title: document.title,
-    };
-
-    // Add standard UTM parameters
-    if (utmSource) pageViewData.campaign_source = utmSource;
-    if (utmMedium) pageViewData.campaign_medium = utmMedium;
-    if (utmCampaign) pageViewData.campaign_name = utmCampaign;
-    if (utmId) pageViewData.campaign_id = utmId;
-    if (utmTerm) pageViewData.campaign_term = utmTerm;
-    if (utmContent) pageViewData.campaign_content = utmContent;
-    
-    // Add Klaviyo specific parameters
-    if (kx) pageViewData.klaviyo_profile_id = kx;
-    if (flowId) pageViewData.klaviyo_flow_id = flowId;
-    if (messageId) pageViewData.klaviyo_message_id = messageId;
-    if (variationId) pageViewData.klaviyo_variation_id = variationId;
-    if (campaignId && !utmId) pageViewData.campaign_id = campaignId; // Fallback if campaign_id is used instead of utm_id
-    if (discount) pageViewData.discount_code = discount;
-
-    window.dataLayer.push(pageViewData);
-  }, [location, containerId]);
-
   // Event Subscriptions
   useEffect(() => {
     if (!containerId) return;
+
+    // Page Viewed -> page_view
+    subscribe('page_viewed', (data: any) => {
+      const pageViewData: any = {
+        event: 'page_view',
+        page_location: window.location.href,
+        page_path: window.location.pathname,
+        page_title: document.title,
+      };
+
+      // Add customData (like UTM parameters) from Hydrogen Analytics
+      if (data.customData) {
+        if (data.customData.utm_source) pageViewData.campaign_source = data.customData.utm_source;
+        if (data.customData.utm_medium) pageViewData.campaign_medium = data.customData.utm_medium;
+        if (data.customData.utm_campaign) pageViewData.campaign_name = data.customData.utm_campaign;
+        if (data.customData.utm_term) pageViewData.campaign_term = data.customData.utm_term;
+        if (data.customData.utm_content) pageViewData.campaign_content = data.customData.utm_content;
+      }
+
+      window.dataLayer.push(pageViewData);
+    });
 
     // Product Viewed -> view_item
     subscribe('product_viewed', (data: any) => {
