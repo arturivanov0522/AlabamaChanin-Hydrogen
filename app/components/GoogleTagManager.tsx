@@ -72,24 +72,12 @@ export function GoogleTagManager({containerId}: {containerId: string | null}) {
     });
   }, [location, containerId]);
 
-  // Event Subscriptions
-  useEffect(() => {
-    if (!containerId) return;
-
-    // Page Viewed -> page_view
-    subscribe('page_viewed', (data: any) => {
-      const pageViewData: any = {
-        event: 'page_view',
-        page_location: window.location.href,
-        page_path: window.location.pathname,
-        page_title: document.title,
-      };
-
-      window.dataLayer.push(pageViewData);
-    });
-
-    // Product Viewed -> view_item
-    subscribe('product_viewed', (data: any) => {
+    // Event Subscriptions
+    useEffect(() => {
+      if (!containerId) return;
+  
+      // Product Viewed -> view_item
+      subscribe('product_viewed', (data: any) => {
       const product = data.products?.[0] || data.product;
       window.dataLayer.push({
         event: 'view_item',
