@@ -219,6 +219,19 @@
     @apply text-[1.6rem] leading-[2.4rem] tracking-normal;
   }
 
+  .journal-article a:hover,
+  .press-article a:hover,
+  .blog-richtext a:hover {
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .blog-menu a,
+  .blog-tags-menu a {
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
   .header-submenu-item.active span {
     @apply underline underline-offset-[5px];
   }
