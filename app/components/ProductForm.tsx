@@ -101,10 +101,14 @@ export function ProductForm({
                         replace
                         to={`/products/${handle}?${variantUriQuery}`}
                         className={`product-options-item border pr-3 mr-4 py-2 border-none ${
-                          selected ? 'opacity-100' : 'opacity-60'
-                        } ${exists && !selected ? ' link' : ''}`}
+                          exists && !selected ? ' link' : ''
+                        }`}
                       >
-                        <ProductOptionSwatch swatch={swatch} name={name} />
+                        <ProductOptionSwatch
+                          swatch={swatch}
+                          name={name}
+                          selected={selected}
+                        />
                       </Link>
                     );
                   } else {
@@ -117,8 +121,8 @@ export function ProductForm({
                       <button
                         type="button"
                         className={`product-options-item border pr-3 mr-4 py-2 border-none ${
-                          selected ? 'opacity-100' : 'opacity-60'
-                        } ${exists && !selected ? ' link' : ''}`}
+                          exists && !selected ? ' link' : ''
+                        }`}
                         key={option.name + name}
                         disabled={!exists}
                         onClick={() => {
@@ -130,7 +134,11 @@ export function ProductForm({
                           }
                         }}
                       >
-                        <ProductOptionSwatch swatch={swatch} name={name} />
+                        <ProductOptionSwatch
+                          swatch={swatch}
+                          name={name}
+                          selected={selected}
+                        />
                       </button>
                     );
                   }
@@ -205,16 +213,22 @@ export function ProductForm({
 function ProductOptionSwatch({
   swatch,
   name,
+  selected,
 }: {
   swatch?: Maybe<ProductOptionValueSwatch> | undefined;
   name: string;
+  selected: boolean;
 }) {
   const image = swatch?.image?.previewImage?.url;
   const color = swatch?.color;
 
   if (!image && !color)
     return (
-      <span className="text-[1.3rem] md:text-xs font-book lg:!text-[1.1rem]">
+      <span
+        className={`text-[1.3rem] md:text-xs font-book lg:!text-[1.1rem] ${
+          selected ? 'underline' : ''
+        }`}
+      >
         {name}
       </span>
     );
@@ -222,12 +236,20 @@ function ProductOptionSwatch({
   return (
     <div
       aria-label={name}
-      className="product-option-label-swatch w-16 h-16 m-[1px] p-0 "
-      style={{
-        backgroundColor: color || 'transparent',
-      }}
+      className={`w-16 h-16 m-[1px] box-border p-0.5 border ${
+        selected ? 'border-black' : 'border-transparent'
+      }`}
     >
-      {!!image && <img src={image} alt={name} />}
+      <div
+        className="product-option-label-swatch w-full h-full overflow-hidden"
+        style={{
+          backgroundColor: color || 'transparent',
+        }}
+      >
+        {!!image && (
+          <img src={image} alt={name} className="w-full h-full object-cover" />
+        )}
+      </div>
     </div>
   );
 }
